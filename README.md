@@ -1,0 +1,174 @@
+# Extremal eigenvalues and singular values of sparse matrices related to the prime number theorem
+
+This repository resolves both conjectures posed in Section 5 of
+
+> J. Kline, *On the eigenstructure of sparse matrices related to the prime
+> number theorem*, Linear Algebra Appl. **584** (2020) 409–430
+
+— one proved with an explicit convergence rate, the other refuted as stated
+and replaced by the correct expansion — and then goes substantially further.
+The two conjectures are the starting point, not the endpoint: the paper
+develops the full extremal spectral theory of the underlying matrices. It
+introduces a one-parameter interpolating family with a phase transition at
+`σ = 1`, determines both extreme singular values and their singular vectors
+at complex parameter, quantifies the matrices' non-normality, derives several
+new equivalences to the prime number theorem, proves an exact inner-product
+identity, and delimits precisely what this matrix-analytic method can and
+cannot establish (the `λ = 0` boundary of an underlying resolvent, with a
+named obstruction beyond it).
+
+The self-contained paper is
+[`paper/extremal-eigenvalues.pdf`](paper/extremal-eigenvalues.pdf) (44 pp.);
+the human-readable proof sources are in [`proofs/`](proofs/), and the
+numerical checks that guard every result are in [`code/`](code/).
+
+## How to use this repository
+
+This repository was written with substantial assistance from large language models
+and is designed, in part, for other language models to ingest. The intended
+workflow is:
+
+1. Give an AI agent access to the repository.
+2. Ask it to trace definitions, proofs, computations, and dependencies across the
+   paper, proof notes, code, and audit records.
+3. Interrogate its answers as a human reader—request derivations, file references,
+   counterexamples, assumptions, and supporting evidence.
+
+The proof notes occupy a space somewhere between prose and source code: they are
+structured precisely enough for an agent to navigate and analyze, while remaining
+readable by humans. They should not be treated as an automatic guarantee of
+correctness; the repository includes audit records and reproducibility checks so
+that claims can be examined rather than merely accepted.
+
+### Quick start
+
+Point your agent to this repository and try questions such as:
+
+- What are the main results, and which are proved, cited, conjectural, or
+  numerically corroborated?
+- What is the dependency chain for a particular theorem?
+- Where does the proof use the prime number theorem or the Riemann hypothesis?
+- Do the paper and proof notes state the same hypotheses and conclusions?
+- Which scripts test this claim, and what do those tests actually establish?
+- What are the strongest unresolved limitations or publication risks?
+
+For important conclusions, ask the agent to cite exact files, theorem labels, and
+line numbers—and verify the answer against the underlying source.
+
+## Setup
+
+Let `h(k) = 1/k` and let `H = A(h)` be the sparse lower-triangular arithmetic
+matrix built from `h`. Write `m(n) := Σ_{k≤n} μ(k)/k`. Two row-one
+modifications appear in the 2020 paper:
+
+- `H̄ₙ` — `H` with its first row replaced by the all-ones vector `1`;
+- `H̃ₙ` — `H` with its first row replaced by `|μ|`.
+
+Both satisfy `det H̄ₙ = det H̃ₙ = m(n)`.
+
+## The two conjectures
+
+- **C-EIG.** The smallest-modulus eigenvalues `ηₙ` of `H̃ₙ` and `λₙ` of `H̄ₙ`
+  satisfy `ηₙ / det H̃ₙ → 1` and `λₙ / det H̄ₙ → 1` — the smallest eigenvalue
+  is asymptotic to the determinant.
+- **C-VEC.** The eigenvector `vₙ` of `H̄ₙ` for `λₙ`, normalized `vₙ(1) = 1`,
+  satisfies `vₙ(i) = μ(i)/i + o(1/n)` for `1 ≤ i ≤ n`.
+
+## Settling the two conjectures
+
+- **C-EIG, proved with a rate** (Theorems 1–2). For both `H̄ₙ` and `H̃ₙ` the
+  smallest-modulus eigenvalue is real, simple, and equals
+  `m(n)·(1 + O(exp(−c√log n)))`.
+- **C-VEC, refuted and replaced** (Theorems 3–5). The conjecture is false as
+  stated: the error at `i = 2` has order `|m(n)|`, and no bound `O(n^{−θ})`
+  with `θ > 1/2` can hold. The correct statement is the two-term expansion
+  `j·vₙ(j) = μ(j) + λₙ[(μ∗μ)(j) − μ(j)] + O(λₙ²(log₂ 2j)² A(j))`,
+  where `A(j)` counts ordered factorizations of `j`.
+
+## Beyond the conjectures
+
+- **Redheffer companion** (Theorem 6). For the classical Redheffer matrix
+  (`det = M(n)`, the Mertens function), the product of the small eigenvalues
+  is `~ −M(n)/n`.
+- **The interpolating family** `H̄^{(σ)}ₙ = Ā(k^{−σ})ₙ` (Theorems 7–11). It
+  connects the Redheffer matrix (`σ = 0`) to `H̄ₙ` (`σ = 1`). The
+  determinant-scale eigenvalue is precisely the `σ = 1` boundary phenomenon;
+  for every `σ ∈ [0,1)` the *product* of the small eigenvalues tends to `0` at
+  scale `(1−σ)m_σ(n)/n^{1−σ}`, and "product → 0" is equivalent to the prime
+  number theorem at each fixed `σ`; a geometric-mean kink appears at `σ = 1/2`.
+- **Singular values and vectors at complex parameter `s`** (Theorems 12+).
+  For `Re s ∈ (1/2, 1]`, `σ_max ~ √(n−1)` and `σ_min ≍ |m_s(n)|/√n` with
+  explicit constants; the minimal singular pair is asymptotically the Möbius
+  vector (right) and the Mertens-profile vector (left). This quantifies the
+  non-normality — a `Θ(√n)` gap between smallest eigenvalue and smallest
+  singular value — and yields a further prime-number-theorem equivalence via
+  the condition number, together with the exact identity
+  `⟨g_s, w̄⟩ = M₂^{(s)}(n) − 1`.
+- **The method delimited.** Every provable statement here sits at the point
+  `λ = 0` of the resolvent family `(ζ−1)/(λ−ζ)`. For fixed `λ ∉ {0,1}` the
+  underlying partial sums diverge unconditionally (via the value distribution
+  of `ζ`); the paper records this obstruction rather than proposing
+  fixed-`λ` limit laws as theorems.
+
+## Relationship to the prime number theorem
+
+This is a study of the spectra of the matrices `H̄ₙ`, `H̃ₙ` and their family,
+**not** an attack on the prime number theorem or the Riemann hypothesis. The
+analytic inputs are quoted as black boxes at classical, de la Vallée
+Poussin–Landau strength (the one modern import is a section-norm theorem of
+Hilberdink, itself resting on the same classical inputs). Where a spectral
+identity merely re-encodes a classical criterion, it is labeled an encoding
+rather than new leverage.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `paper/extremal-eigenvalues.tex`, `.pdf` | The paper (44 pp.). |
+| `proofs/E1-conjecture1.md` | C-EIG, proved with rate (Theorems 1–2). |
+| `proofs/E2-conjecture2.md` | C-VEC refuted and the corrected expansion (Theorems 3–5). |
+| `proofs/E3-redheffer-product.md` | Redheffer small-eigenvalue product (Theorem 6). |
+| `proofs/E5-family.md` | The `H̄^{(σ)}` family and the `σ = 1` phase transition. |
+| `proofs/E7-singular-values.md` | Extreme singular values at complex `s`. |
+| `proofs/E8-singular-vectors.md` | Singular vectors, spectrum trichotomy, exact identity. |
+| `code/probe*.py`, `code/out/` | Numerical guards for each result, with saved outputs. |
+
+The proof notes are labeled by result (E1–E8); they are the LaTeX-ready
+sources behind the corresponding sections of the paper.
+
+## Building the paper
+
+```
+cd paper
+pdflatex extremal-eigenvalues.tex
+pdflatex extremal-eigenvalues.tex   # second pass resolves cross-references
+```
+
+The bibliography is inline (`thebibliography`), so no BibTeX run is needed.
+Expect 44 pages, with no errors and no undefined references.
+
+## Reproducing the numerics
+
+The probes use only NumPy.
+
+```
+python3 -m venv .venv
+.venv/bin/pip install numpy
+.venv/bin/python code/probe1.py     # ~15 s; prints PASS lines and the P3–P5 tables
+```
+
+`code/probe1.py`–`probe8b.py` guard, respectively: the smallest-eigenvalue
+asymptotics (probe1/probe2), the corrected eigenvector expansion (probe3),
+the Redheffer product (probe4), the `σ`-family (probe5), the singular values
+(probe6/probe7), and the singular vectors and identities (probe8/probe8b).
+Saved reference outputs are in `code/out/`. The numerics **verify**; they do
+not prove — a zero of `ζ` at large height is invisible at any computable `n`.
+
+## License
+
+Copyright (C) 2026 Jeffery Kline. Released under the GNU General Public
+License, version 3 (GPL-3.0); see [`LICENSE`](LICENSE). This program is free
+software: you can redistribute it and/or modify it under the terms of the GPL
+as published by the Free Software Foundation, either version 3 of the License,
+or (at your option) any later version. It is distributed without any warranty;
+see the license for details.

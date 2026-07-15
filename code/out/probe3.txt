@@ -1,0 +1,14 @@
+[  0.2s] sieves + T(j,k) done, K = 12
+G4 A(2^t)=2^(t-1), t=1..11: PASS; T(12,.)==T(18,.)==T(50,.): PASS   [A(12)=8, A(18)=8, A(50)=8]
+G5 pair lemma: min over squarefree n<=2e5 of 2n*max(|m(n)|,|m(n-1)|) = 1.000288 at n=163829  ->  PASS (>=1)
+n=1500: lam=-3.048066e-04  m(n)=-3.002884e-04
+  G1 max|j*v - W_j(lam)|          = 3.487e-13   PASS
+  G2 max ratio (E2.1a, want <=1)  = 0.2499 at j=2   PASS
+  G3 max ratio (E2.1b, want <=1)  = 0.4998 at j=2   PASS
+  disproof scale: n*|v(2)+1/2| = 0.2285
+n=2500: lam=+4.666349e-04  m(n)=+4.632580e-04
+  G1 max|j*v - W_j(lam)|          = 4.199e-13   PASS
+  G2 max ratio (E2.1a, want <=1)  = 0.2501 at j=2   PASS
+  G3 max ratio (E2.1b, want <=1)  = 0.5002 at j=2   PASS
+  disproof scale: n*|v(2)+1/2| = 0.5836
+[ 12.2s] total

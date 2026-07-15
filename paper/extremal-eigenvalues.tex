@@ -1,0 +1,2907 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hmargin=1in]{geometry}
+\usepackage{hyperref}
+
+% is indented; render it at full text width instead.
+\renewenvironment{abstract}{%
+  \small
+  \begin{center}\bfseries\abstractname\end{center}
+  \noindent\ignorespaces
+}{\par\medskip}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{fact}{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Extremal eigenvalues and singular values of sparse matrices related
+to the prime number theorem}
+% sparse matrices related to the prime number theorem, and its eigenvector".
+\author{Jeffery Kline}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $m(n) := \sum_{k\le n}\mu(k)/k$. We prove the first conjecture of
+Kline (Linear Algebra Appl.\ 584 (2020) 409--430): the sparse matrices
+$\overline{H}_n$ and $\widetilde{H}_n$ introduced there, whose determinants
+both equal $m(n)$, each have a unique smallest-modulus eigenvalue; it is
+real, simple, and equal to $m(n)\bigl(1+O(\exp(-c\sqrt{\log n}))\bigr)$ ---
+the smallest eigenvalue is asymptotic to the determinant, with an explicit
+rate. The paper's second conjecture, $v_n(i) = \mu(i)/i + o(1/n)$ for the
+associated eigenvector, is false as stated --- the error at $i=2$ has order
+$|m(n)|$, and no bound $O(n^{-\theta})$ with $\theta>1/2$ can hold --- and
+we prove the correct replacement, the two-term expansion
+$j\,v_n(j) = \mu(j) + \lambda_n[(\mu*\mu)(j)-\mu(j)] +
+O(\lambda_n^2(\log_2 2j)^2 A(j))$, $A(j)$ the number of ordered
+factorizations of $j$. Both matrices embed in the one-parameter family
+$\overline H^{(\sigma)}_n := \overline{A(k^{-\sigma})}_n$ interpolating the
+classical Redheffer matrix ($\sigma=0$, determinant the Mertens function);
+the determinant-scale eigenvalue is precisely the boundary phenomenon
+$\sigma=1$ of this family, while for every $\sigma\in[0,1)$ the
+\emph{product} of the small eigenvalues tends to $0$ at the scale
+$(1-\sigma)m_\sigma(n)/n^{1-\sigma}$, and ``product $\to 0$'' is equivalent
+to the prime number theorem at each fixed $\sigma$. For complex parameter
+$s$ with $\operatorname{Re}s\in(1/2,1]$ we determine both extreme singular
+values, $\sigma_{\max}(\overline H^{(s)}_n)\sim\sqrt{n-1}$ and
+$\sigma_{\min}(\overline H^{(s)}_n)\asymp|m_s(n)|/\sqrt{n}$ with explicit
+constant, together with their singular vectors --- the minimal pair is
+asymptotically the M\"obius vector on the right and the Mertens-profile
+vector on the left --- quantifying the non-normality (a $\Theta(\sqrt n)$
+gap between smallest eigenvalue and smallest singular value) and yielding
+a further prime-number-theorem equivalence via the condition number. The
+zeta-function inputs throughout are classical, of de la Vall\'ee
+Poussin--Landau strength; the one modern import is a section-norm theorem
+of Hilberdink, itself resting on the same classical inputs. We also
+delimit the method: the provable statements are exactly
+those attached to the point $\lambda=0$ of an underlying resolvent family
+$(\zeta-1)/(\lambda-\zeta)$, and we record the obstruction, via the value
+distribution of $\zeta$, to any statement beyond that point.
+\end{abstract}
+
+\section{Introduction and statement of results}
+
+Throughout, ``the paper'' refers to J.\ Kline, \emph{On the eigenstructure of
+sparse matrices related to the prime number theorem}, Linear Algebra
+Appl.\ 584 (2020) 409--430 \cite{kline2020}. That paper studies sparse lower
+triangular arithmetic matrices $A(f)$ built from an arithmetic function $f$,
+and two row-one modifications $\overline{H}_n$, $\widetilde{H}_n$ of
+$H := A(h)$, $h(k):=1/k$. It conjectures (C-EIG) that the eigenvalue of smallest
+modulus of $\overline{H}_n$ (respectively $\widetilde{H}_n$) is asymptotic to
+$\det\overline{H}_n$ (respectively $\det\widetilde{H}_n$), both of which equal
+$m(n) := \sum_{k\le n}\mu(k)/k$. This note proves that conjecture with an
+explicit convergence rate, modulo one classical unconditional estimate on
+$m(n)$ and three structural facts quoted verbatim from the paper. The
+paper's second conjecture (C-VEC), concerning the eigenvector $v_n$
+associated with $\lambda_n$, is also settled here, in the opposite
+direction: we show C-VEC is false as stated, and prove a corrected two-term
+asymptotic expansion in its place. Thus both conjectures of the paper are
+settled: the first is proved, the second is disproved and replaced. As a
+companion, Section~\ref{sec:redheffer} treats the classical Redheffer matrix
+$R_n$ itself (row weight $1$ rather than the harmonic weight $h$ used
+throughout): there the determinant-scale law fails for the individual
+smallest eigenvalue, and the correct analogue of Theorems~\ref{thm:main1}
+and~\ref{thm:main2} concerns instead the product of the small eigenvalues.
+
+Both $\overline H_n$ (harmonic weight $h$) and $R_n$ (unweighted, i.e.\
+weight $1$) are the two endpoints, $\sigma=1$ and $\sigma=0$ respectively,
+of a one-parameter family $\overline H^{(\sigma)}_n$, $\sigma\in[0,1]$,
+built from the completely multiplicative weight $k^{-\sigma}$
+(Section~\ref{sec:family}); from this vantage the determinant-scale
+minimal-eigenvalue phenomenon of Theorems~\ref{thm:main1}--\ref{thm:main2}
+is revealed as a phase transition occurring exactly at the boundary
+$\sigma=1$.
+
+Extending $\overline H^{(\sigma)}_n$ to complex parameter $s=\sigma_0+i\tau$
+(Section~\ref{sec:svd}), we determine its extreme singular values, giving an
+explicit measure of the non-normality of these matrices and a further
+equivalence to the prime number theorem via the condition number.
+
+\subsection{Notation and standing facts}
+
+\begin{itemize}
+\item $h(k) := 1/k$, completely multiplicative; $H := A(h)$, i.e.\ $H(i,j) =
+j/i$ when $j \mid i$ and $H(i,j)=0$ otherwise (lower triangular, unit
+diagonal).
+\item $\overline{H}_n$ := the $n\times n$ matrix agreeing with $H_n$ except
+that its first row is $(1,1,\ldots,1)$; $\widetilde{H}_n$ := the $n\times n$
+matrix agreeing with $H_n$ except that its first row is
+$(|\mu(1)|,\ldots,|\mu(n)|)$.
+\item $m(x) := \sum_{k\le x}\mu(k)/k$.
+\item $T(j,k) :=$ the number of ordered factorizations of $j$ into exactly
+$k$ factors, each $\ge 2$; $T(j,k)=0$ when $k>\log_2 j$. As a formal Dirichlet
+series, $\sum_j T(j,k)\,j^{-s} = (\zeta(s)-1)^k$.
+\item $\mu^{*i} :=$ the Dirichlet coefficients of $\zeta(s)^{-i}$ ($i$-fold
+M\"obius convolution), with $\mu^{*0}=\delta$, $\mu^{*1}=\mu$, and
+$\mu^{*i}(1)=1$ for all $i\ge 0$.
+\item $M_i(n) := \sum_{j\le n}\mu^{*i}(j)/j$. Thus $M_0(n)=1$ and
+$M_1(n)=m(n)$.
+\item $d_i :=$ the coefficients of $\zeta(s)^i$ ($i$-fold divisor function);
+$d_i \ge 0$.
+\item $m := \lfloor \log_2 n\rfloor + 1$ (context distinguishes it from
+$m(\cdot)$).
+\item $\beta(n) :=$ the largest number of prime factors of a squarefree
+integer $\le n$ (the paper's largest $k$ with $\pi'_k(n)\ne 0$). Since a
+squarefree integer with $b$ prime factors is $\ge 2\cdot 3\cdots \ge 2^b$,
+$\beta(n) \le \lfloor\log_2 n\rfloor = m-1$.
+\item $L := 2e^{\gamma}\log n$.
+\item $\operatorname{ord} j$ := the set of ordered factorizations of $j$
+into factors $\ge 2$ ($\operatorname{ord} 1 = \{()\}$, the empty
+factorization); $\operatorname{len} s$ := the number of factors of
+$s\in\operatorname{ord} j$. So $\#\{s\in\operatorname{ord} j :
+\operatorname{len} s = k\} = T(j,k)$.
+\item $A(j) := |\operatorname{ord} j| = \sum_{k\ge 0} T(j,k)$ ($A(1)=1$;
+$A(j) = \sum_{k\ge 1} T(j,k)$ for $j\ge 2$).
+\item $\operatorname{sig} j$ := the prime signature of $j$ (multiset of
+exponents); $P$ := the set of smallest representatives of each signature
+(paper \S4); $i(j)$ := the element of $P$ with $\operatorname{sig} i(j) =
+\operatorname{sig} j$.
+\end{itemize}
+
+\begin{remark}[on the double use of the letter $m$]
+The letter $m$ denotes two different objects in this paper: the function
+$m(n) = \sum_{k\le n}\mu(k)/k$, always written with an explicit argument, and
+the integer $m := \lfloor \log_2 n\rfloor + 1$, always written without an
+argument (as the degree of the reduced characteristic polynomial $Q$ below,
+or as an upper summation limit). This double use is already present in the
+source draft of this note and is retained here; the presence or absence of an
+argument disambiguates every occurrence.
+\end{remark}
+
+\begin{fact}[F1]
+\emph{(paper, Thms.\ 9--10 and proof of Thm.\ 12, with $f=h$.)} The
+characteristic polynomial of $\overline{H}_n$ is
+\[
+p_n(s) = (s-1)^n - \sum_{k=1}^{m-1} d_{nk}(s-1)^{n-k-1}, \qquad
+d_{nk} = \sum_{2\le j\le n} \frac{T(j,k)}{j}
+\]
+(each $k$-list $[1,i_1,\ldots,i_k]$ contributes
+$h(i_1)h(i_2/i_1)\cdots h(i_k/i_{k-1})\cdot 1 = 1/i_k$, the trailing $1$
+being the first-row entry at column $i_k$). Hence, writing
+\[
+Q(s) := (s-1)^m - \sum_{k=1}^{m-1} d_{nk}(s-1)^{m-k-1},
+\]
+we have $p_n(s) = (s-1)^{n-m}Q(s)$, the eigenvalue set of $\overline{H}_n$ is
+$\{1\}\cup\{\text{roots of } Q\}$, and a number $\lambda\ne 1$ is an
+eigenvalue iff $Q(\lambda)=0$, with algebraic multiplicity equal to its
+multiplicity as a root of $Q$. \cite{kline2020}
+\end{fact}
+
+\begin{fact}[F2]
+\emph{(paper, Lemma 7.)} $\det\overline{H}_n = \det\widetilde{H}_n = m(n)$.
+\cite{kline2020}
+\end{fact}
+
+\begin{fact}[F3]
+\emph{(paper, Thm.\ 11, with $f=h$.)} The characteristic polynomial of
+$\widetilde{H}_n$ has the same form as in Fact~F1:
+\[
+\det(sI-\widetilde{H}_n) = (s-1)^n - \sum_{k=1}^{\beta(n)}
+\widetilde{d}_{nk}(s-1)^{n-k-1}
+\]
+for some scalars $\widetilde{d}_{nk}$, with $\widetilde d_{nk}=0$ for
+$k>\beta(n)$ (the paper's proof: the closing first-row entry is $|\mu(i_k)|$,
+which forces the top of the divisor chain -- hence the whole chain -- to be
+squarefree). The paper proves \emph{existence} of the $\widetilde d_{nk}$
+only; the explicit identification
+\[
+\widetilde{d}_{nk} = \sum_{2\le j\le n} \frac{|\mu(j)|\,T(j,k)}{j}
+\]
+is not carried out there (the analogous computation, in Thm.\ 12's proof,
+covers only the $\overline{H}$ case). We derive it below as
+Lemma~\ref{lem:dtilde}. \cite{kline2020}
+% coefficient-wise difference).
+\end{fact}
+
+\begin{fact}[CL]
+\emph{(classical.)} There are absolute constants $c_0\in(0,1)$, $x_0$ such
+that $|m(x)| \le \exp(-c_0\sqrt{\log x})$ for all $x\ge x_0$. [Unconditional.
+Standard route: the classical zero-free region gives the Mertens-function
+bound $M(x) \ll x\exp(-c\sqrt{\log x})$ (de la Vall\'ee Poussin--Landau,
+textbook material), and since $\sum_{k\ge 1}\mu(k)/k = 0$ (Landau), Abel
+summation on the \emph{tail} gives
+$m(x) = -\sum_{k>x}\mu(k)/k = M(x)/x - \int_x^\infty M(t)t^{-2}\,dt$, whence
+\[
+|m(x)| \ll \exp(-c\sqrt{\log x}) + \int_{\log x}^{\infty} e^{-c\sqrt{u}}\,du
+\ll (1+\sqrt{\log x})\,e^{-c\sqrt{\log x}} \le \exp(-c_0\sqrt{\log x})
+\]
+for any $c_0<c$ and $x\ge x_0$. (Caution: head-form Abel summation,
+$m(x) = M(x)/x + \int_1^x M(t)t^{-2}\,dt$, shows only $m(x) = I + o(1)$
+with $I := \int_1^\infty M(t)t^{-2}\,dt$; the identification $I=0$ \emph{is}
+Landau's theorem, and subtracting it yields precisely the tail form above
+--- the head form alone carries no rate.) Walfisz-type zero-free
+regions \cite{walfisz} give the stronger exponent
+$(\log x)^{3/5}(\log\log x)^{-1/5}$; explicit constants of exponential shape
+for $M(x)$: Lee--Leong \cite{leeleong}. Only the $\sqrt{\log}$-form is used
+below.]
+% exp(-c sqrt(log x)) -- corrected.
+\end{fact}
+
+\begin{fact}[V]
+\emph{(paper, Thm.\ 12, with $f=h$; proved there --- pp.\ 420--423.)} Let $f$
+be completely multiplicative and $\lambda\ne 1$ an eigenvalue of
+$\overline{A(f)}_n$.
+% $A(f)$ by the all-ones row, generalizing the $\overline{H}_n=\overline{A(h)}_n$
+% construction above to a general completely multiplicative $f$; this is the
+% that also carries the $f=h$-only $\overline{H}_n$ notation.
+Define
+\[
+v(j) := f(j) \sum_{i\in P} \sum_{s\in\operatorname{ord} i} (\lambda-1)^{-\operatorname{len} s}\, \chi_{\operatorname{sig} i}(j).
+\]
+Then $v_n := (v(1),\ldots,v(n))$ satisfies $\overline{A(f)}_n v_n = \lambda
+v_n$. (Note $v(1)=1$: the $i=1$ term contributes the empty factorization,
+$(\lambda-1)^0=1$; all other $\chi_{\operatorname{sig} i}$ vanish at $1$.)
+Unlike the situation of Fact~F3 above (existence of the $\widetilde d_{nk}$
+proved in the paper, but the explicit coefficient formula not carried out
+there), this theorem \emph{is} proved in the paper for the $\overline A$
+(bar) case, which is the case used below. \cite{kline2020}
+\end{fact}
+
+\begin{fact}[Z]
+\emph{(classical.)} $\zeta$ has at least one nontrivial zero (indeed
+infinitely many --- Riemann--von Mangoldt; Hardy proved infinitely many lie
+on $\operatorname{Re} w = 1/2$ \cite{hardy}, though existence alone suffices
+below). \cite{titchmarsh}
+\end{fact}
+
+C-VEC (below) concerns $\overline{H}_n = \overline{A(h)}_n$, so Fact~V
+applies with $f=h$, $f(j)=1/j$.
+
+\subsection{Statement of results}
+
+\begin{theorem}\label{thm:main1}
+There are absolute constants $c>0$ and $n_0$ such that for every $n\ge n_0$
+the matrix $\overline{H}_n$ has a unique eigenvalue $\lambda_n$ in the disk
+$\{|\lambda|\le \exp(-(c_0/2)\sqrt{\log n})\}$, where $c_0$ is the constant
+of Fact~CL. This $\lambda_n$ is real and
+simple, satisfies
+\[
+\lambda_n = m(n)\cdot\bigl(1+O(\exp(-c\sqrt{\log n}))\bigr)
+          = \det\overline{H}_n \cdot \bigl(1+O(\exp(-c\sqrt{\log n}))\bigr),
+\]
+and every other eigenvalue of $\overline{H}_n$ has strictly larger modulus.
+In particular $\lambda_n$ is the eigenvalue of smallest modulus, and
+\[
+\lim_{n} \lambda_n / \det\overline{H}_n = 1
+\]
+along every sequence of $n$ with $m(n)\ne 0$ (if $m(n)=0$ then $\lambda_n = 0
+= \det\overline{H}_n$).
+\end{theorem}
+
+\begin{theorem}\label{thm:main2}
+The statement of Theorem~\ref{thm:main1} holds verbatim for $\widetilde{H}_n$
+(with its smallest-modulus eigenvalue $\eta_n$): $\eta_n$ is real, simple,
+isolated in the disk of radius $\exp(-(c_0/2)\sqrt{\log n})$, and
+$\eta_n = m(n)\bigl(1+O(\exp(-\widetilde c\,\sqrt{\log n}))\bigr)$, where
+$\widetilde c := \min(\min(c_0,c_1''),\,c_0/4)/2$ is the constant produced by
+the proof of Lemma~\ref{lem:rouche} with $c_1$ replaced by the $c_1''$ of
+Lemma~\ref{lem:cancel-tilde}; in particular
+$\eta_n/\det\widetilde{H}_n \to 1$.
+\end{theorem}
+
+The paper's second conjecture (Section~5, denoted here C-VEC) concerns the
+eigenvector $v_n$ of $\overline{H}_n$ associated with the smallest-modulus
+eigenvalue $\lambda_n$, normalized $v_n(1)=1$: it asserts
+\[
+v_n(i) = \mu(i)/i + o(n^{-1}) \qquad (1\le i\le n). \tag{C-VEC}
+\]
+The following three theorems settle C-VEC: the correct replacement is a
+two-term expansion (Theorem~\ref{thm:expansion}); C-VEC is nonetheless false
+as stated (Theorem~\ref{thm:disproof}); and it is false even in the weaker
+form $O(n^{-\theta})$ for every $\theta>1/2$ (Theorem~\ref{thm:nopower}).
+
+\begin{theorem}\label{thm:expansion}
+There is an absolute $n_1$ such that for all $n\ge n_1$ and all $2\le j\le
+n$:
+\[
+\bigl| j\cdot v_n(j) - \mu(j) - \lambda_n[(\mu*\mu)(j)-\mu(j)] \bigr| \le
+\lambda_n^2 (\log_2 2j)^2 A(j), \tag{E2.1a}
+\]
+\[
+\bigl| j\cdot v_n(j) - \mu(j) \bigr| \le 2|\lambda_n| (\log_2 j) A(j).
+\tag{E2.1b}
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:disproof}
+There are infinitely many $n$ with $n\cdot|v_n(2)-\mu(2)/2|\ge 1/10$. In
+particular $\sup_{1\le i\le n} n\cdot|v_n(i)-\mu(i)/i|$ does not tend to $0$,
+and C-VEC fails --- already at $i=2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:nopower}
+For every $\theta>1/2$: $m(x)=O(x^{-\theta})$ is false; hence (via
+$v_n(2)+1/2 = \lambda_n/(2(\lambda_n-1))$ and $\lambda_n\sim m(n)$) the
+estimate $v_n(2)-\mu(2)/2 = O(n^{-\theta})$ is false for every $\theta>1/2$.
+\end{theorem}
+
+We now turn to the companion result for the classical Redheffer matrix $R_n$
+(Section~\ref{sec:redheffer}): the $n\times n$ matrix with $R(i,j)=1$ if
+$j\mid i$, plus first row all ones (weight $1$ in place of the harmonic
+weight $h$ used above). Write $M(n) := \sum_{k\le n}\mu(k)$ for the Mertens
+function, $m := \lfloor\log_2 n\rfloor+1$ as before, $s_+, s_-$ for the two
+dominant eigenvalues of $R_n$, and call the remaining $m-2$ nontrivial
+eigenvalues of $R_n$ (i.e.\ those other than $1, s_+, s_-$) the \emph{small
+eigenvalues}.
+
+\begin{theorem}\label{thm:redheffer}
+For $n\ge n_0$, the product of the $m-2$ small eigenvalues of $R_n$ (with
+multiplicity) satisfies
+\[
+\prod_i \lambda_i = \frac{M(n)}{s_+s_-} = -\frac{M(n)}{n}\bigl(1+O(\log^2n/n)\bigr).
+\]
+\end{theorem}
+
+The family $\overline H^{(\sigma)}_n$ introduced above (Section~\ref{sec:family})
+places Theorem~\ref{thm:redheffer} and Theorems~\ref{thm:main1}--\ref{thm:main2}
+on a single continuum. Write $m_\sigma(x):=\sum_{k\le x}\mu(k)k^{-\sigma}$ (so
+$m_0=M$, $m_1=m$), let $\delta\in(0,1)$ be fixed, and let
+$\Pi_{\rm small}^{(\sigma)}$ denote the product of the small eigenvalues of
+$\overline H^{(\sigma)}_n$ (Theorem~\ref{thm:famdom} below identifies the two
+dominant eigenvalues whose complement defines ``small''; at $\sigma=0$ this
+is the $\Pi_{\rm small}$ of Theorem~\ref{thm:redheffer}).
+
+\begin{theorem}\label{thm:family}
+Fix $\sigma\in[0,1-\delta]$. Then
+\[
+\Pi_{\rm small}^{(\sigma)} = \frac{m_\sigma(n)}{s_+s_-}
+= -(1-\sigma)\frac{m_\sigma(n)}{n^{1-\sigma}}
+\bigl(1+O((\log n)^2 n^{-(1-\sigma)/2})\bigr)
+\ll C_\delta\exp(-c_1\sqrt{\log n}) \to 0
+\]
+unconditionally, where $s_+,s_-$ are the two dominant eigenvalues of
+$\overline H^{(\sigma)}_n$. Moreover, for each fixed $\sigma\in[0,1)$:
+\[
+\Pi_{\rm small}^{(\sigma)} \to 0 \iff M(n)=o(n) \iff \text{the prime number
+theorem.}
+\]
+\end{theorem}
+
+\begin{proposition}\label{prop:vertline}
+Fix $\sigma_0\in(1/2,1)$.
+\begin{enumerate}
+\item[(a)] If $\det\overline H^{(\sigma_0)}_n = m_{\sigma_0}(n)$ converges as
+$n\to\infty$, then $\zeta(s)\ne0$ on the half-plane
+$\operatorname{Re}s>\sigma_0$, and the limit is $1/\zeta(\sigma_0)$.
+\item[(b)] Conversely, if $\zeta(s)\ne0$ for $\operatorname{Re}s>\sigma_0$,
+then $m_\sigma(n)\to1/\zeta(\sigma)$ for every $\sigma>\sigma_0$ (classical:
+Perron plus the standard growth bounds for $1/\zeta$ in a zero-free
+half-plane; Littlewood-type, cf.\ \cite{titchmarsh}).
+\item[(c)] Hence: $\det\overline H^{(\sigma)}_n$ converges for every
+$\sigma>1/2$ $\iff$ RH; and at the single level $\sigma_0=0.9$, convergence
+of the determinants is (by (a)) already sufficient for ``$\zeta\ne0$ on
+$\operatorname{Re}s>0.9$''.
+\end{enumerate}
+\end{proposition}
+
+The family $\overline H^{(\sigma)}_n$ extends naturally to complex parameter
+$s=\sigma_0+i\tau$ (writing $\overline H^{(s)}_n := \overline{A(f_s)}_n$,
+$f_s(k):=k^{-s}$, so that $\overline H^{(\sigma)}_n$ above is the case
+$\tau=0$, $\sigma_0=\sigma$); Section~\ref{sec:svd} determines its extreme
+singular values.
+
+\begin{theorem}\label{thm:svd}
+Fix $s=\sigma_0+i\tau$ with $\sigma_0=\operatorname{Re}s\in(1/2,1]$. For
+$n\ge n_1(s)$ with $m_s(n)\ne0$,
+\[
+\sigma_{\min}(\overline H^{(s)}_n) = \frac{|m_s(n)|}{\|g_s\|\,\|w\|}\cdot
+(1+O(\theta_n)) = |m_s(n)|\cdot B_{\sigma_0}^{-1/2}(K_sn)^{-1/2}\cdot(1+o(1)),
+\]
+where $\theta_n := \|A(g_s)\|\cdot|m_s(n)|/(\|g_s\|\,\|w\|) = o(1)$,
+$g_s,w,K_s,B_{\sigma_0}$ as defined in Section~\ref{sec:svd} below. If
+$m_s(n)=0$ then $\sigma_{\min}(\overline H^{(s)}_n)=0$.
+
+For fixed $s$ with $\sigma_0\in(0,1]$ and $n\ge n_0(s)$,
+\[
+\sigma_{\max}(\overline H^{(s)}_n) = \sqrt{n-1}\cdot
+\bigl(1+O(n^{-\sigma_0/2+o(1)})\bigr);
+\]
+for $\sigma_0\in[1/2,1]$ the error term improves to
+$O(\Phi_{\sigma_0}(n)/\sqrt n)$ with $\Phi_{\sigma_0}(n)=n^{o(1)}$ as in
+Fact~\ref{fact:hilberdink} and Lemma~\ref{lem:phinorm} below.
+
+In particular, at $s=1$ (real): $\sigma_{\max}(\overline H_n)\sim\sqrt n \gg
+|\lambda_n|\sim|m(n)|\sim\sigma_{\min}(\overline H_n)$, quantifying the
+non-normality of $\overline H_n$ (Corollary~\ref{cor:nonnormality} below),
+and $\kappa(\overline H^{(s)}_n) := \sigma_{\max}/\sigma_{\min}$ yields a
+further PNT equivalence (Corollary~\ref{cor:condition} below).
+\end{theorem}
+
+The extreme singular \emph{vectors} are determined as well; write
+$\hat g := g_s/\|g_s\|$ (the normalized M\"obius vector), $\hat w :=
+\bar w/\|w\|$ (the conjugated, normalized Mertens-profile vector), and
+$\hat t := (1-e_1)/\sqrt{n-1}$.
+
+\begin{theorem}\label{thm:singvec}
+Fix $s$ with $\sigma_0\in(1/2,1]$, $n\ge n_1(s)$, $m_s(n)\ne0$. The
+smallest singular value of $\overline H^{(s)}_n$ is simple, and its
+singular pair $(u_n,v_n)$ satisfies, up to unimodular phases,
+\[
+\sin\angle(v_n,\hat g)\le 2\theta_n, \qquad
+\sin\angle(u_n,\hat w)\le 2\theta_n, \qquad
+\theta_n = O\bigl(|m_s(n)|\,n^{-1/2+o(1)}\bigr)
+\]
+(if $m_s(n)=0$ the alignments are
+exact: $\ker\overline H^{(s)}_n=\operatorname{span}(g_s)$ and
+$\ker(\overline H^{(s)}_n)^*=\operatorname{span}(\bar w)$). The largest
+singular value is simple for $\sigma_0\in(0,1]$, with pair aligned to
+$(e_1,\hat t)$ within $O(n^{-\sigma_0/2+o(1)})$, improved to
+$O(n^{-1/2+o(1)})$ for $\sigma_0\in[1/2,1]$. Proofs in
+Section~\ref{sec:svd} (subsection ``Singular vectors''), where the shape
+of the whole singular spectrum is also determined
+(Corollary~\ref{cor:trichotomy}).
+\end{theorem}
+
+Theorem~\ref{thm:main1} is proved in Section~\ref{sec:localization}, after
+the kernel identity (Section~\ref{sec:kernel}), the series form of the
+eigencondition (Section~\ref{sec:series}), and the bounds needed for the
+Rouch\'e argument (Section~\ref{sec:bounds}). Theorem~\ref{thm:main2} is
+proved in Section~\ref{sec:tilde} by running the same argument with a
+different first-row weight. Theorem~\ref{thm:expansion} is proved in
+Section~\ref{sec:expansion-proof}, building on the scalar eigenvector
+functions $W_j$ developed in Section~\ref{sec:wfunctions}. Theorems
+\ref{thm:disproof} and~\ref{thm:nopower} are proved in
+Section~\ref{sec:disproof}. Theorem~\ref{thm:redheffer} is proved in
+Section~\ref{sec:redheffer}, which is logically independent of
+Sections~\ref{sec:kernel}--\ref{sec:disproof} apart from quoting the kernel
+identity of Lemma~\ref{lem:kernel}. Theorem~\ref{thm:family} and
+Proposition~\ref{prop:vertline} are proved in Section~\ref{sec:family},
+which develops the interpolating family $\overline H^{(\sigma)}_n$ in full
+and is logically independent of Sections~\ref{sec:kernel}--\ref{sec:redheffer}
+apart from reusing the kernel identity of Lemma~\ref{lem:kernel} and the
+mechanisms of Lemma~\ref{lem:redheffer-det} and Theorem~\ref{thm:nopower}.
+Theorem~\ref{thm:svd} is proved in Section~\ref{sec:svd}, which extends
+$\overline H^{(\sigma)}_n$ to complex $s=\sigma_0+i\tau$ and reuses the
+determinant and row-computation identities of Theorem~\ref{thm:famdet}(a)
+and Fact~G1 (in complex form) but is otherwise self-contained. Numerical
+checks are collected in
+Section~\ref{sec:numerics}.
+
+\section{The kernel identity}\label{sec:kernel}
+
+\begin{lemma}[kernel identity]\label{lem:kernel}
+For every $j\ge 1$ and every integer $i\ge 0$,
+\[
+\sum_{k\ge 1} (-1)^k \binom{k-1+i}{i} T(j,k) = \mu^{*(i+1)}(j) - \mu^{*i}(j),
+\]
+the sum being finite (terms vanish for $k>\log_2 j$).
+\end{lemma}
+
+\begin{proof}
+Work in the ring $D$ of formal Dirichlet series with the filtration by
+``support above $N$'': $E := \zeta - 1$ has coefficient $0$ at $j=1$, so
+$E^k$ has vanishing coefficients at all $j<2^k$; consequently, for any formal
+power series $G(y) = \sum_k g_k y^k$ with $g_0=0$, the substitution
+$G(E) := \sum_k g_k E^k$ is a well-defined element of $D$ (each Dirichlet
+coefficient is a finite sum), and $G\mapsto G(E)$ is a ring homomorphism.
+
+For $i\ge 0$ one has the formal power series identity
+\[
+\sum_{k\ge 1} \binom{k-1+i}{i} y^k = y(1-y)^{-(i+1)}.
+\]
+Substituting $y=-E$:
+\[
+\sum_{k\ge 1} (-1)^k \binom{k-1+i}{i} E^k
+= -E\cdot(1+E)^{-(i+1)}
+= \frac{1-\zeta}{\zeta^{i+1}}
+= \zeta^{-(i+1)} - \zeta^{-i}.
+\]
+
+(Here $1+E=\zeta$ is a unit of $D$ -- its coefficient at $j=1$ equals
+$1\ne 0$ -- so $\zeta^{-1}$ exists in $D$ and the identity is read entirely
+inside $D$.)
+
+The $j$-th Dirichlet coefficient of $E^k$ is $T(j,k)$ (for $j\ge 2$; $0$ for
+$j=1$), and of the right-hand side is $\mu^{*(i+1)}(j) - \mu^{*i}(j)$.
+Comparing coefficients gives the claim for $j\ge 2$; at $j=1$ both sides
+vanish.
+\end{proof}
+
+As a special case, taking $i=0$ gives $\sum_k (-1)^k T(j,k) = \mu(j)$ for
+$j\ge 2$ (classical). [This identity is verified numerically in exact
+integer arithmetic for $i=0,1,2,3$ and $j\le 4000$; see
+Section~\ref{sec:numerics}, item P1.]
+
+\section{The series form of the eigencondition}\label{sec:series}
+
+\begin{lemma}[series eigencondition]\label{lem:series}
+Fix $n\ge 2$. For every $\lambda$ with $|\lambda|<1$,
+\[
+\sum_{k=1}^{m-1} d_{nk}(\lambda-1)^{-k} = \sum_{i\ge 0} \lambda^i
+\bigl(M_{i+1}(n)-M_i(n)\bigr),
+\]
+the right side converging absolutely. Consequently, defining on $|\lambda|<1$
+the analytic function
+\[
+\Phi_n(\lambda) := \lambda - m(n) - \sum_{i\ge 1} \lambda^i
+\bigl(M_{i+1}(n)-M_i(n)\bigr),
+\]
+we have $Q(\lambda) = (\lambda-1)^{m-1}\Phi_n(\lambda)$ on $|\lambda|<1$. In
+particular, for $|\lambda|<1$: $\lambda$ is an eigenvalue of $\overline
+H_n$ if and only if $\Phi_n(\lambda)=0$, and the algebraic multiplicity of
+such an eigenvalue equals its order as a zero of $\Phi_n$.
+\end{lemma}
+
+\begin{proof}
+For $|\lambda|<1$ and $k\ge 1$ the binomial series
+\[
+(\lambda-1)^{-k} = (-1)^k(1-\lambda)^{-k} = (-1)^k \sum_{i\ge 0}
+\binom{k-1+i}{i}\lambda^i
+\]
+converges absolutely. Insert this and $d_{nk} = \sum_{2\le j\le n} T(j,k)/j$
+into the left side; the resulting triple sum is absolutely convergent, since
+\[
+\sum_{k=1}^{m-1}\sum_{2\le j\le n}\sum_{i\ge 0}
+\frac{T(j,k)}{j}\binom{k-1+i}{i}|\lambda|^i
+= \sum_{k=1}^{m-1} d_{nk}(1-|\lambda|)^{-k} < \infty
+\]
+(finitely many $k$, finitely many $j$). By Fubini's theorem we may sum in
+the order $i$, then $j$, then $k$. For each fixed $j\le n$ we have $T(j,k)=0$
+for $k>\log_2 j$, and $\log_2 j \le \log_2 n < m$, so the $k$-sum
+$\sum_{k=1}^{m-1}$ may be replaced by $\sum_{k\ge 1}$; Lemma~\ref{lem:kernel}
+then evaluates the inner sums:
+\begin{align*}
+\sum_{2\le j\le n} \frac{1}{j} \sum_{k\ge 1} (-1)^k \binom{k-1+i}{i} T(j,k)
+&= \sum_{2\le j\le n} \frac{\mu^{*(i+1)}(j) - \mu^{*i}(j)}{j} \\
+&= (M_{i+1}(n)-1) - (M_i(n)-1) \\
+&= M_{i+1}(n) - M_i(n),
+\end{align*}
+using $\mu^{*i}(1)=1$. This proves the displayed identity, with absolute
+convergence inherited from the triple sum. Moreover, on any closed disk
+$|\lambda|\le\rho<1$ the $i$-series is dominated termwise by the convergent
+majorant obtained by replacing $|\lambda|$ with $\rho$, so convergence is
+locally uniform and $\Phi_n$ is analytic on $|\lambda|<1$ (Weierstrass
+$M$-test). The $i=0$ term is $M_1-M_0 = m(n)-1$.
+
+For the second claim: for $|\lambda|<1$, $\lambda\ne 1$, so dividing $Q$ by
+$(\lambda-1)^{m-1}$,
+\begin{align*}
+\frac{Q(\lambda)}{(\lambda-1)^{m-1}}
+&= (\lambda-1) - \sum_{k=1}^{m-1} d_{nk}(\lambda-1)^{-k} \\
+&= (\lambda-1) - (m(n)-1) - \sum_{i\ge 1}\lambda^i(M_{i+1}-M_i)
+= \Phi_n(\lambda).
+\end{align*}
+Since $(\lambda-1)^{m-1}$ is nonvanishing on $|\lambda|<1$, zeros of $Q$ in
+the open unit disk coincide with zeros of $\Phi_n$, with equal orders; Fact
+F1 converts this into the eigenvalue statement.
+\end{proof}
+
+[This identity, aggregated at $i=0$, is verified numerically to $10^{-11}$;
+the resulting root of $\Phi_n$ matches dense eigensolves to machine
+precision; see Section~\ref{sec:numerics}, items P2--P4.]
+
+\section{Bounds on the partial sums $M_i(n)$}\label{sec:bounds}
+
+\begin{lemma}[trivial bound; no cancellation]\label{lem:trivial}
+There is an absolute $n_1$ such that for all $n\ge n_1$ and all $i\ge 1$,
+\[
+|M_i(n)| \le \sum_{j\le n} \frac{d_i(j)}{j}
+\le \prod_{p\le n} (1-1/p)^{-i}
+\le L^i, \qquad L = 2e^{\gamma}\log n.
+\]
+\end{lemma}
+
+\begin{proof}
+$|\mu^{*i}(j)| \le \sum_{a_1\cdots a_i=j} |\mu(a_1)\cdots\mu(a_i)| \le
+d_i(j)$, giving the first inequality. Every $j\le n$ has all prime factors
+$\le n$, and $d_i\ge 0$, so
+\[
+\sum_{j\le n} \frac{d_i(j)}{j} \le \prod_{p\le n}\Bigl(\sum_{v\ge 0}
+d_i(p^v)p^{-v}\Bigr) = \prod_{p\le n} (1-1/p)^{-i},
+\]
+the local factor being the Euler factor of $\zeta^i$ at $s=1$ truncated to
+$p\le n$ (all series absolutely convergent since $d_i(p^v) =
+\binom{v+i-1}{i-1}$ grows polynomially in $v$). Mertens' third theorem gives
+\[
+\prod_{p\le n}(1-1/p)^{-1} = e^{\gamma}\log n\,(1+o(1)) \le 2e^{\gamma}\log n
+\]
+for $n\ge n_1$ (explicitly $n_1=285$ works, Rosser--Schoenfeld
+\cite{rosser}). Raise to the $i$-th power.
+\end{proof}
+
+\begin{lemma}[the two cancellation inputs]\label{lem:cancel}
+With $c_0$ from Fact~CL, there are absolute $c_1>0$, $n_2$ such that for
+$n\ge n_2$:
+\begin{enumerate}
+\item[(a)] $|M_1(n)| = |m(n)| \le \exp(-c_0\sqrt{\log n})$;
+\item[(b)] $|M_2(n)| \le 2(\log n)\sup_{x\ge \sqrt n}|m(x)| + m(\sqrt n)^2
+\le \exp(-c_1\sqrt{\log n})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is Fact~CL. (b): $\mu*\mu$ is the Dirichlet square, so by the hyperbola
+identity with both weights $\mu(a)/a$,
+\[
+M_2(n) = \sum_{ab\le n} \frac{\mu(a)\mu(b)}{ab}
+= 2\sum_{a\le \sqrt n} \frac{\mu(a)}{a}\,m(n/a) - m(\sqrt n)^2.
+\]
+For $a\le \sqrt n$ we have $n/a \ge \sqrt n$, so $|m(n/a)| \le
+\sup_{x\ge\sqrt n}|m(x)|$, and $\sum_{a\le\sqrt n} 1/a \le 1+\log\sqrt n \le
+\log n$ ($n\ge 8$). Enlarge $n_2$ if necessary so that $n_2 \ge x_0^2$ (then
+every point $x\ge\sqrt n\ge x_0$ lies where Fact~CL applies). By (a),
+\[
+\sup_{x\ge\sqrt n}|m(x)| \le \exp\bigl(-c_0\sqrt{\tfrac12\log n}\bigr)
+= \exp\bigl(-(c_0/\sqrt2)\sqrt{\log n}\bigr),
+\]
+so
+\begin{align*}
+|M_2(n)| &\le 2(\log n)\exp\bigl(-(c_0/\sqrt2)\sqrt{\log n}\bigr)
++ \exp\bigl(-c_0\sqrt2\cdot\sqrt{\log n}\bigr) \\
+&\le \exp(-c_1\sqrt{\log n})
+\end{align*}
+for any fixed $c_1 < c_0/\sqrt2$ and $n$ large.
+\end{proof}
+
+[The prediction $M_2(n)-M_1(n)$ derived from this lemma matches the measured
+second-order ratio; see Section~\ref{sec:numerics}, item P3.]
+
+\section{Localization via Rouch\'e's theorem, and proof of Theorem~\ref{thm:main1}}\label{sec:localization}
+
+Set
+\[
+r = r_n := \exp\bigl(-(c_0/2)\sqrt{\log n}\bigr).
+\]
+
+\begin{lemma}[Rouch\'e: localization, uniqueness, realness, simplicity]\label{lem:rouche}
+There are absolute $c_2>0$, $n_3$ such that for all $n\ge n_3$:
+\begin{enumerate}
+\item[(i)] On $|\lambda|=r$: $|\Phi_n(\lambda) - (\lambda-m(n))| \le r\,
+\varepsilon_n$, where
+\[
+\varepsilon_n := |M_2(n)| + |M_1(n)| + 4L^3 r \le \exp(-c_2\sqrt{\log n}) <
+\tfrac12.
+\]
+\item[(ii)] $\Phi_n$ has exactly one zero $\lambda^*$ in $\{|\lambda|\le
+r\}$, counted with multiplicity; $\lambda^*$ is real; $\lambda^*$ is a
+simple eigenvalue of $\overline{H}_n$; every other eigenvalue of
+$\overline{H}_n$ has modulus $>r$.
+\item[(iii)] $|\lambda^*-m(n)| \le |\lambda^*|\varepsilon_n$; hence
+$\lambda^* = m(n)\bigl(1+O(\exp(-c_2\sqrt{\log n}))\bigr)$, and $\lambda^*=0$
+iff $m(n)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First note $L\ge 1$ ($n\ge 3$; used below as $L^{i+1}+L^i \le 2L^{i+1}$),
+$rL \le \tfrac12$ for $n$ large, and $|m(n)| \le
+\exp(-c_0\sqrt{\log n}) = r^2 \le r/2$.
+
+(i) For $|\lambda|\le r$, using Lemma~\ref{lem:trivial} for $i\ge 2$ and
+splitting off $i=1$:
+\begin{align*}
+\Bigl|\sum_{i\ge 1}\lambda^i(M_{i+1}-M_i)\Bigr|
+&\le |\lambda|\,|M_2-M_1| + \sum_{i\ge 2}|\lambda|^i\bigl(L^{i+1}+L^i\bigr) \\
+&\le |\lambda|\bigl(|M_2|+|M_1|\bigr) + 2L^3|\lambda|^2 \sum_{i\ge 2}
+(L|\lambda|)^{i-2} \\
+&\le |\lambda|\bigl(|M_2|+|M_1|\bigr) + 4L^3|\lambda|^2
+\qquad (\text{since } L|\lambda|\le \tfrac12) \\
+&\le |\lambda|\,\varepsilon_n. \tag{$\star$}
+\end{align*}
+On $|\lambda|=r$ this is (i). The size of $\varepsilon_n$: by
+Lemma~\ref{lem:cancel}, $|M_2|+|M_1| \le 2\exp(-c_1'\sqrt{\log n})$ with
+$c_1' = \min(c_0,c_1)$, while
+\[
+4L^3 r = 4(2e^{\gamma}\log n)^3 \exp\bigl(-(c_0/2)\sqrt{\log n}\bigr)
+\le \exp\bigl(-(c_0/4)\sqrt{\log n}\bigr)
+\]
+for $n$ large. Take $c_2 := \min(c_1',c_0/4)/2$, say.
+
+(ii) On $|\lambda|=r$: $|\lambda-m(n)| \ge r-|m(n)| \ge r/2 > r\varepsilon_n$.
+By Rouch\'e's theorem (applicable: $\Phi_n$ analytic on $|\lambda|<1
+\supset$ closed disk of radius $r$), $\Phi_n$ and $\lambda\mapsto
+\lambda-m(n)$ have the same number of zeros in $|\lambda|<r$, namely exactly
+one, counted with multiplicity; and $\Phi_n$ has no zero on $|\lambda|=r$
+since $|\Phi_n| \ge |\lambda-m(n)| - r\varepsilon_n > 0$ there.
+
+The Taylor coefficients of $\Phi_n$ at $0$ are real, so
+$\Phi_n(\bar\lambda) = \overline{\Phi_n(\lambda)}$; zeros come in conjugate
+pairs, and a nonreal $\lambda^*$ would force a second zero $\bar\lambda^*
+\ne \lambda^*$ in the disk, contradicting the count. Hence $\lambda^* \in
+\mathbb{R}$.
+
+Since the Rouch\'e count is with multiplicity, $\lambda^*$ is a simple zero
+of $\Phi_n$; by Lemma~\ref{lem:series}, $\lambda^*$ is an eigenvalue of
+$\overline{H}_n$ of algebraic multiplicity $1$. Conversely any eigenvalue
+$\lambda$ of $\overline{H}_n$ with $|\lambda|\le r$ satisfies $\lambda\ne 1$
+(as $r<1$) and hence $\Phi_n(\lambda)=0$ (Lemma~\ref{lem:series}), so
+$\lambda=\lambda^*$. Thus all other eigenvalues, including the eigenvalue
+$1$, have modulus $>r$.
+
+(iii) $\Phi_n(\lambda^*)=0$ reads $\lambda^*-m(n) =
+\sum_{i\ge 1}(\lambda^*)^i(M_{i+1}-M_i)$; apply $(\star)$ with
+$\lambda=\lambda^*$ ($|\lambda^*|\le r$): $|\lambda^*-m(n)| \le
+|\lambda^*|\varepsilon_n$. Then $|\lambda^*|(1-\varepsilon_n) \le |m(n)|$, so
+$|\lambda^*| \le 2|m(n)|$ (and $\lambda^*=0$ if $m(n)=0$; conversely if
+$\lambda^*=0$ then $\Phi_n(0)=-m(n)=0$), and
+\[
+|\lambda^*-m(n)| \le 2|m(n)|\varepsilon_n,
+\quad\text{i.e.}\quad
+\lambda^* = m(n)\bigl(1+O(\exp(-c_2\sqrt{\log n}))\bigr).
+\]
+(When $m(n)=0$ this multiplicative form degenerates to the dichotomy
+$\lambda^*=0$ just proved.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}]
+Combine Lemma~\ref{lem:rouche} (with $c=c_2$) and Fact~F2
+($\det\overline{H}_n = m(n)$). Since $|\lambda_n| \le 2|m(n)| \le 2r^2 < r$
+for $n$ large, $\lambda_n$ has strictly smaller modulus than every other
+eigenvalue (all of modulus $>r$).
+\end{proof}
+
+\begin{remark}\label{rem:main1}\leavevmode
+\begin{enumerate}
+\item The error is multiplicative; no lower bound on $|m(n)|$ is used
+anywhere. This matters because no useful lower bounds on $|m(n)|$ are known
+(and $m(n)\to 0$).
+\item Second-order term: from $\Phi_n(\lambda^*)=0$,
+$\lambda^* = m(n)\bigl[1+(M_2(n)-M_1(n))+O(\varepsilon_n^2)\bigr]$.
+Derivation: $\Phi_n(\lambda^*)=0$ gives $\lambda^* = m(n) +
+\lambda^*(M_2-M_1) + T$ with $|T| \le 4L^3|\lambda^*|^2$ as in $(\star)$.
+Substitute $\lambda^* = m(n)(1+O(\varepsilon_n))$ (Lemma~\ref{lem:rouche},
+part (iii)) in the middle term; for the tail use $|\lambda^*|\le 2|m(n)|$ and
+$16L^3|m(n)| \le 16L^3r^2 \le \varepsilon_n^2$ (valid since $\varepsilon_n
+\ge 4L^3r \ge 4r$ and $L\ge 1$). The claim is checked numerically
+(Section~\ref{sec:numerics}, item P3: agreement $\approx 1\%$ at
+$n=10^5, 2\times10^5$).
+\item With Walfisz's form of Fact~CL the rate improves throughout, by the
+same proof, to
+\[
+\exp\bigl(-c(\log n)^{3/5}(\log\log n)^{-1/5}\bigr).
+\]
+\item The theorem also yields: all nontrivial eigenvalues $\ne\lambda_n$
+lie in
+\[
+\exp\bigl(-(c_0/2)\sqrt{\log n}\bigr) < |\lambda| \le \|\overline{H}_n\|;
+\]
+nothing here needs their finer structure.
+\item Effectivity: the result is asymptotic and, as proved, ineffective in
+practice -- with a realistic de la Vall\'ee Poussin constant ($c_0 \approx
+0.1$) the proof's constraints ($rL\le\tfrac12$, $\varepsilon_n<\tfrac12$)
+are first satisfied only around $n \approx 10^{3.9\times 10^5}$. An
+explicit-constant version is a separate project.
+\end{enumerate}
+\end{remark}
+
+\section{The $\widetilde{H}_n$ variant (Theorem~\ref{thm:main2})}\label{sec:tilde}
+
+\begin{definition}
+$\widetilde{M}_i(n) := \sum_{j\le n} |\mu(j)|\mu^{*i}(j)/j$ (so
+$\widetilde{M}_0=1$ and, since $|\mu|\mu=\mu$, $\widetilde{M}_1(n)=m(n)$).
+\end{definition}
+
+\begin{lemma}[coefficient identification for $\widetilde{H}_n$]\label{lem:dtilde}
+In the notation of Fact~F3, for $1\le k\le\beta(n)$:
+$\widetilde{d}_{nk} = \sum_{2\le j\le n} |\mu(j)|\,T(j,k)/j$.
+\end{lemma}
+
+\begin{proof}
+% existence of the tilde coefficients but performs the coefficient
+% computation only for the H-bar case.
+Expand $\det(sI-\widetilde{H}_n) = \sum_\sigma \operatorname{sgn}(\sigma)
+\prod_{i=1}^n Q(\sigma(i),i)$ with $Q := sI - \widetilde{H}_n$. As in the
+paper (comments following Thm.\ 8, used in the proofs of Thms.\ 9, 11, 12),
+the nonvanishing terms are indexed by the identity permutation, contributing
+$(s-1)^n$, and by permutations expressible as $(k+1)$-cycles
+$\sigma = (1, i_1, \ldots, i_k)$ with $1 < i_1 \mid i_2 \mid \cdots \mid i_k
+\le n$: in any other permutation some nontrivial cycle avoids index $1$, and
+its indices would have to satisfy a cyclic chain of proper divisibilities
+$i \mid i' \mid \cdots \mid i$, which is impossible.
+
+Fix such a $\sigma$. Its term factors as $(s-1)^{n-k-1}$ from the $n-k-1$
+fixed points, times $\operatorname{sgn}(\sigma) = (-1)^k$, times the cycle
+product
+\begin{align*}
+Q(i_1,1)\,Q(i_2,i_1)\cdots Q(i_k,i_{k-1})\cdot Q(1,i_k)
+&= (-1)^{k+1}\, h(i_1)\,h(i_2/i_1)\cdots h(i_k/i_{k-1})\cdot|\mu(i_k)| \\
+&= (-1)^{k+1}\,\frac{|\mu(i_k)|}{i_k},
+\end{align*}
+using $Q = -\widetilde{H}$ off the diagonal, the first-row entry
+$\widetilde{H}(1,i_k) = |\mu(i_k)|$, and the telescoping
+$h(i_1)h(i_2/i_1)\cdots h(i_k/i_{k-1}) = h(i_k) = 1/i_k$ ($h$ completely
+multiplicative). The total contribution is
+$-(s-1)^{n-k-1}\,|\mu(i_k)|/i_k$. The chains $1 < i_1 \mid \cdots \mid i_k
+= j$ with fixed top $j$ correspond bijectively to the ordered factorizations
+of $j$ into $k$ factors $\ge 2$ (take consecutive ratios), so there are
+$T(j,k)$ of them. Summing over all such cycles,
+\[
+\det(sI-\widetilde{H}_n) = (s-1)^n - \sum_{k\ge 1} (s-1)^{n-k-1}
+\sum_{2\le j\le n} \frac{|\mu(j)|\,T(j,k)}{j},
+\]
+where the $k$-sum terminates at $\beta(n)$: non-squarefree $j$ are killed by
+$|\mu(j)|$, and for squarefree $j$, $T(j,k)=0$ once $k>\omega(j)$, while
+$\omega(j)\le\beta(n)$. Comparing with the form in Fact~F3 (the polynomials
+$(s-1)^{n-k-1}$ have distinct degrees, hence are linearly independent) gives
+the claim.
+\end{proof}
+
+[The resulting formula was independently confirmed in exact rational
+arithmetic: zero coefficient-wise difference at $n=8,\ldots,64$; see
+Section~\ref{sec:numerics}.]
+
+\begin{lemma}[series eigencondition for $\widetilde{H}_n$; source Lemma
+2$'$]\label{lem:series-tilde}
+For $|\lambda|<1$: $\lambda$ is an eigenvalue of $\widetilde{H}_n$ iff
+\[
+\widetilde\Phi_n(\lambda) := \lambda - m(n) - \sum_{i\ge 1} \lambda^i
+\bigl(\widetilde M_{i+1}(n)-\widetilde M_i(n)\bigr) = 0,
+\]
+with multiplicities as in Lemma~\ref{lem:series}.
+\end{lemma}
+
+\begin{proof}
+As Lemma~\ref{lem:series}, with two bookkeeping changes made explicit.
+First, the reduction: Fact~F3's $k$-sum stops at $\beta(n) \le
+\lfloor\log_2 n\rfloor = m-1$ (see the notation block). Setting
+$\widetilde{d}_{nk} := 0$ for $\beta(n) < k \le m-1$, the characteristic
+polynomial reads $(s-1)^n - \sum_{k=1}^{m-1}\widetilde{d}_{nk}(s-1)^{n-k-1}$,
+and dividing by $(s-1)^{n-m}$ exactly as in Lemma~\ref{lem:series} gives
+$\widetilde{Q}(s) := (s-1)^m - \sum_{k=1}^{m-1}\widetilde{d}_{nk}
+(s-1)^{m-k-1}$, with eigenvalue set $\{1\}\cup\{\text{roots of }
+\widetilde{Q}\}$ and the same multiplicity transfer for $\lambda\ne 1$.
+Second, the $k$-extension for fixed $j\le n$: $|\mu(j)|\,T(j,k) = 0$ for
+every $k\ge m$ -- if $j$ is not squarefree the weight vanishes, and if $j$
+is squarefree then $T(j,k)=0$ for $k>\omega(j)$, while $\omega(j)\le\beta(n)
+\le m-1$. So $\sum_{k=1}^{m-1}$ may again be replaced by $\sum_{k\ge 1}$.
+With $\widetilde{d}_{nk}$ identified by Lemma~\ref{lem:dtilde}, the
+computation of Lemma~\ref{lem:series} carries the weight $|\mu(j)|/j$
+through Lemma~\ref{lem:kernel} per fixed $j$:
+\begin{align*}
+\sum_{2\le j\le n} \frac{|\mu(j)|}{j} \sum_k (-1)^k \binom{k-1+i}{i} T(j,k)
+&= \sum_{2\le j\le n} \frac{|\mu(j)|\bigl(\mu^{*(i+1)}(j)-\mu^{*i}(j)\bigr)}{j} \\
+&= \widetilde M_{i+1}(n) - \widetilde M_i(n)
+\end{align*}
+(the $j=1$ terms again cancel: $|\mu(1)|\mu^{*i}(1)=1$ for all $i$).
+Constant term: $\widetilde M_1 - \widetilde M_0 = m(n)-1$, consistent with
+$\det\widetilde{H}_n = m(n)$ (Fact~F2).
+\end{proof}
+
+\begin{lemma}[trivial bound for $\widetilde{H}_n$; source Lemma
+3$'$]\label{lem:trivial-tilde}
+$|\widetilde M_i(n)| \le \sum_{j\le n} d_i(j)/j \le L^i$ (since $|\mu|\le 1$;
+Lemma~\ref{lem:trivial}).
+\end{lemma}
+
+\begin{lemma}[the two cancellation inputs for $\widetilde{H}_n$; source
+Lemma 4$'$]\label{lem:cancel-tilde}
+$\widetilde M_2(n) \ll \exp(-c_1''\sqrt{\log n})$ for an absolute
+$c_1''>0$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu := |\mu|\cdot(\mu*\mu)$ (pointwise product), a multiplicative
+function with $\nu(p) = (\mu*\mu)(p) = -2$ and $\nu(p^a)=0$ for $a\ge 2$.
+Define $g := \nu*d_2$ where $d_2 = 1*1$ is the Dirichlet inverse of
+$\mu*\mu$; then $\nu = (\mu*\mu)*g$ and $g$ is multiplicative with
+\begin{align*}
+g(p) &= \nu(1)d_2(p) + \nu(p) = 2-2 = 0, \\
+g(p^a) &= d_2(p^a) + \nu(p)d_2(p^{a-1}) = (a+1)-2a = 1-a \quad (a\ge 2).
+\end{align*}
+So $g$ is supported on squarefull numbers and $|g|\le d_2$ pointwise
+($|1-a|\le a+1$). Both $\sum_a |g(a)|/a$ and its tails converge fast:
+\[
+\sum_a \frac{|g(a)|}{a} = \prod_p \Bigl(1+\sum_{a\ge 2}(a-1)p^{-a}\Bigr)
+\le \prod_p (1+4p^{-2}) =: C_g < \infty,
+\]
+and since there are $O(\sqrt x)$ squarefull $a\le x$ and $|g(a)| \le
+d_2(a) \ll a^{1/4}$ (say),
+\[
+\sum_{a>y} \frac{|g(a)|}{a} \ll y^{-1/4}. \tag{$\dagger$}
+\]
+
+Now $\widetilde M_2(n) = \sum_{ab\le n} g(a)(\mu*\mu)(b)/(ab) =
+\sum_{a\le n} (g(a)/a)\,M_2(n/a)$. Split at $\sqrt n$:
+\begin{itemize}
+\item $a\le\sqrt n$: $n/a\ge\sqrt n$, so
+$|M_2(n/a)| \le \sup_{x\ge\sqrt n}|M_2(x)|
+\le \exp\bigl(-c_1\sqrt{\tfrac12\log n}\bigr)$
+by Lemma~\ref{lem:cancel}(b); multiplied by $\sum |g(a)|/a \le C_g$.
+\item $a>\sqrt n$: for every $1\le x\le n$,
+$|M_2(x)| \le \sum_{j\le x} d_2(j)/j \le A_0 + L^2$, where
+$A_0 := \sum_{j\le 285} d_2(j)/j$ is an absolute constant ($x\ge 285$:
+Lemma~\ref{lem:trivial} with $\log x\le\log n$; $x<285$: the sum is at most
+$A_0$). Multiplied by $(\dagger)$ with $y=\sqrt n$: $\ll n^{-1/8}(L^2+A_0)$.
+\end{itemize}
+Both are $\le \exp(-c_1''\sqrt{\log n})$ for $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}]
+Lemma~\ref{lem:rouche} verbatim with $(\widetilde\Phi_n, \widetilde M_i)$ in
+place of $(\Phi_n, M_i)$: step $(\star)$ uses Lemma~\ref{lem:trivial-tilde}
+for $i\ge 2$ and Lemma~\ref{lem:cancel-tilde} together with $\widetilde M_1
+= m(n)$ for $i=1$; the Rouch\'e comparison function is again
+$\lambda-m(n)$, and the constant produced is $\widetilde c$ as defined in
+the statement. Fact~F2 supplies $\det\widetilde{H}_n = m(n)$.
+\end{proof}
+
+[The $g$-values ($g(p)=0$, $g(p^a)=1-a$, squarefull support) are verified in
+exact integer arithmetic, and the $\widetilde{H}_n$ second-order prediction
+$\eta_n/m(n)-1 \approx \widetilde M_2(n)-\widetilde M_1(n)$ is checked
+numerically; see Section~\ref{sec:numerics}, item G4.]
+
+\section{The eigenvector functions $W_j$}\label{sec:wfunctions}
+
+\begin{lemma}[signature invariance]\label{lem:siginv}
+$T(j,k)$, and hence $A(j)$, depends on $j$ only through
+$\operatorname{sig} j$.
+\end{lemma}
+
+\begin{proof}
+Write $j = \prod_l p_l^{a_l}$ and $j' = \prod_l q_l^{a_l}$ with the same
+exponent multiset. The bijection $p_l\leftrightarrow q_l$ on primes induces
+a multiplicative bijection between divisors of $j$ and divisors of $j'$
+preserving factorization structure; it maps ordered factorizations of $j$ of
+length $k$ bijectively onto those of $j'$ of length $k$.
+\end{proof}
+
+\begin{lemma}[$W$-formula]\label{lem:wformula}
+For $n\ge n_0$ (Theorem~\ref{thm:main1}) the eigenvector $v$ of
+$\overline{H}_n$ for $\lambda_n$ with $v(1)=1$ exists, is unique, and
+satisfies
+\[
+j\cdot v_n(j) = W_j(\lambda_n) \qquad (1\le j\le n), \quad\text{where}
+\]
+\[
+W_j(\lambda) := \sum_{k\ge 1} T(j,k)(\lambda-1)^{-k} \quad (j\ge 2), \qquad
+W_1 := 1,
+\]
+a finite sum ($T(j,k)=0$ for $k>\log_2 j$).
+\end{lemma}
+
+\begin{proof}
+$\lambda_n\ne 1$ (Theorem~\ref{thm:main1}: $|\lambda_n|<1$), so Fact~V
+applies at $\lambda=\lambda_n$ and yields an eigenvector with $v(1)=1$.
+Since $\lambda_n$ is simple (Theorem~\ref{thm:main1}), the eigenspace is
+one-dimensional, so the eigenvector normalized at the first coordinate is
+unique and equals Fact~V's $v$. For $j\ge 2$, the only nonvanishing term of
+the $i$-sum in Fact~V is $i=i(j)$, and
+\[
+\sum_{s\in\operatorname{ord} i(j)} (\lambda-1)^{-\operatorname{len} s} =
+\sum_k T(i(j),k)(\lambda-1)^{-k} = \sum_k T(j,k)(\lambda-1)^{-k}
+\]
+by Lemma~\ref{lem:siginv}. With $f(j)=1/j$ this is $v(j) =
+W_j(\lambda_n)/j$.
+\end{proof}
+
+[The identity $j\cdot v_n(j) = W_j(\lambda_n)$ was checked against dense
+eigensolves at $n=1500, 2500$; see Section~\ref{sec:numerics}, item G1.]
+
+\begin{lemma}[Taylor data for $W_j$]\label{lem:taylor}
+Let $j\ge 2$.
+\begin{enumerate}
+\item[(a)] For $|\lambda|<1$: $W_j(\lambda) = \sum_{i\ge 0} \lambda^i
+\bigl(\mu^{*(i+1)}(j) - \mu^{*i}(j)\bigr)$.
+\item[(b)] $W_j(0) = \mu(j)$ and $W_j'(0) = (\mu*\mu)(j) - \mu(j)$.
+\item[(c)] If $0\le\rho\le 1/4$ and $(\log_2 j + 2)\rho \le 1/4$, then for
+all real $t$ with $|t|\le\rho$:
+\[
+|W_j'(t)| \le 2(\log_2 j) A(j) \qquad\text{and}\qquad |W_j''(t)| \le
+2(\log_2 2j)^2 A(j).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Expand $(\lambda-1)^{-k} = (-1)^k \sum_i \binom{k-1+i}{i}\lambda^i$
+(absolutely convergent, $|\lambda|<1$; the $k$-sum is finite) and apply
+Lemma~\ref{lem:kernel} per fixed $j$: $\sum_k (-1)^k \binom{k-1+i}{i}
+T(j,k) = \mu^{*(i+1)}(j) - \mu^{*i}(j)$.
+
+(b) The $i=0$ and $i=1$ coefficients of (a): $\mu^{*1}(j) - \mu^{*0}(j) =
+\mu(j)$ ($j\ge 2$, so $\delta(j)=0$) and $\mu^{*2}(j) - \mu^{*1}(j) =
+(\mu*\mu)(j) - \mu(j)$.
+
+(c) Differentiate the finite sum directly:
+\[
+W_j'(t) = -\sum_k k\,T(j,k)(t-1)^{-k-1}, \qquad
+W_j''(t) = \sum_k k(k+1)\,T(j,k)(t-1)^{-k-2}.
+\]
+For real $|t|\le\rho\le 1/4$: $|t-1|^{-1} = (1-t)^{-1} \le (1-\rho)^{-1} \le
+e^{2\rho}$ (valid for $\rho\le 1/2$), so $(1-t)^{-(k+2)} \le e^{2\rho(k+2)}
+\le e^{1/2} < 2$ using $\rho(k+2) \le \rho(\log_2 j + 2) \le 1/4$. Hence
+\[
+|W_j''(t)| \le 2\sum_k k(k+1) T(j,k) \le 2(\log_2 j)(\log_2 j + 1)A(j) \le
+2(\log_2 2j)^2 A(j),
+\]
+and similarly $|W_j'(t)| \le 2(\log_2 j)A(j)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:expansion}}\label{sec:expansion-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansion}]
+Set $\rho := |\lambda_n|$. By Theorem~\ref{thm:main1}, $\rho \le
+2\exp(-c_0\sqrt{\log n})$, so $(\log_2 n + 2)\rho \to 0$; take $n_1\ge n_0$
+so large that $(\log_2 n+2)\rho \le 1/4$ and $\rho\le 1/4$ for $n\ge n_1$.
+Since $\lambda_n$ is real, Taylor--Lagrange on the real segment
+$[0,\lambda_n]$ applies to the rational function $W_j$ (analytic there):
+\[
+W_j(\lambda_n) = W_j(0) + \lambda_n W_j'(0) + \frac{\lambda_n^2}{2}
+W_j''(\xi)
+\]
+for some $\xi$ between $0$ and $\lambda_n$. Lemma~\ref{lem:taylor}(b)
+supplies the first two terms and Lemma~\ref{lem:taylor}(c) (with
+$|\xi|\le\rho$ and $\log_2 j \le \log_2 n$) bounds the remainder by
+$(\lambda_n^2/2)\cdot 2(\log_2 2j)^2 A(j)$. Lemma~\ref{lem:wformula}
+converts $W_j(\lambda_n)$ into $j\cdot v_n(j)$. For (E2.1b): the mean value
+theorem together with Lemma~\ref{lem:taylor}(c).
+\end{proof}
+
+[The ratios $|\text{LHS}|/(\lambda_n^2(\log_2 2j)^2 A(j))$ for (E2.1a),
+resp.\ $|\text{LHS}|/(2|\lambda_n|(\log_2 j)A(j))$ for (E2.1b), stay below
+$1$ across all $j$ at $n=1500, 2500$; see Section~\ref{sec:numerics}, items
+G2, G3.]
+
+\begin{corollary}\label{cor:expansion}\leavevmode
+\begin{enumerate}
+\item (Fixed $j$.) $v_n(j) = \mu(j)/j + \lambda_n[(\mu*\mu)(j)-\mu(j)]/j +
+O_j(\lambda_n^2)$; when $(\mu*\mu)(j)\ne\mu(j)$, the second term is exact to
+first order: $v_n(j) - \mu(j)/j \sim m(n)[(\mu*\mu)(j)-\mu(j)]/j$ (using
+$\lambda_n\sim m(n)$, Theorem~\ref{thm:main1}).
+\item (Uniform range.) On $\{j\le n : (\log_2 2j)^2 A(j) \le
+|\lambda_n|^{-1/2}\}$ the error in (E2.1a) is at most $|\lambda_n|^{3/2}$,
+i.e.\ smaller than the first-order term's scale $|\lambda_n|$ by a factor
+$|\lambda_n|^{1/2}$.
+\item (The $A(j)$-weight is necessary.) No bound of the $A$-free shape
+$\lambda_n^2(\log 2j)^C$ can replace (E2.1a) uniformly in $j$: at a
+primorial $j = p_1\cdots p_r$ (fixed, $n\to\infty$), the
+$\lambda^2$-coefficient of $W_j$ is $(\mu^{*3}-\mu^{*2})(j) = (-3)^r -
+(-2)^r$, of absolute value $3^r - 2^r$, so the remainder is
+$\lambda_n^2(3^r-2^r)(1+o(1))$; along primorials $3^r =
+j^{\log 3/\log\log j}$ beats every fixed power of $\log j$. (Caution:
+powers of two are \emph{not} a witness, despite $A(2^t) = 2^{t-1}$: the
+closed form $W_{2^t}(\lambda) = \lambda^{t-1}/(\lambda-1)^t$ makes the
+remainder at $j = 2^t$ of size $O(\lambda_n^{t-1})$, negligible.)
+% a non-sequitur; corrected primorial claim numerically verified
+% (|R_j|/lambda^2 tracks 3^r - 2^r: 19, 211, 2059 at P_3, P_5, P_7).
+\item (Fig.~3 of the paper explained.) By (E2.1a), $j\cdot v_n(j) - \mu(j)
+\approx \lambda_n[(\mu*\mu)(j)-\mu(j)]$, and $\mu*\mu - \mu$ is a function
+of $\operatorname{sig} j$ only (Lemma~\ref{lem:siginv} applied to its
+convolution structure --- both $\mu$ and $\mu*\mu$ are signature
+functions); the observed horizontal ``levels'', scalar multiples of
+$\chi_{\operatorname{sig} i}$, are exactly these values, with scalar
+$\lambda_n$.
+\end{enumerate}
+\end{corollary}
+
+[Item 3 ($A(2^t)=2^{t-1}$) is checked in exact integer arithmetic for
+$t=1,\ldots,11$; see Section~\ref{sec:numerics}, item G4.]
+
+\begin{remark}[C-VEC$'$, proposed replacement statement]
+For $n\ge n_1$ and $1\le i\le n$: $v_n(i) = \mu(i)/i +
+\lambda_n[(\mu*\mu)(i)-\mu(i)]/i + E(i,n)$ with $|E(i,n)| \le
+\lambda_n^2(\log_2 2i)^2 A(i)/i$ --- a theorem (E2.1a), not a conjecture.
+The error scale replacing the false $o(n^{-1})$ is
+$|m(n)|\cdot|(\mu*\mu)(i)-\mu(i)|/i$.
+\end{remark}
+
+\section{Disproof of the eigenvector conjecture}\label{sec:disproof}
+
+\begin{lemma}[adjacent squarefree pair]\label{lem:pair}
+For every squarefree $n\ge 2$, $\max(|m(n)|,|m(n-1)|) \ge 1/(2n)$.
+Consequently there are infinitely many $n'$ with $|m(n')| \ge 1/(3n')$.
+\end{lemma}
+
+\begin{proof}
+$m(n)-m(n-1) = \mu(n)/n = \pm 1/n$, so the two values cannot both lie in
+$(-1/(2n), 1/(2n))$. Given squarefree $n\ge 3$, choose $n'\in\{n-1,n\}$
+realizing the max: $|m(n')| \ge 1/(2n) \ge 1/(3n')$ ($n'\ge n-1$ and
+$3(n-1)\ge 2n$ for $n\ge 3$). There are infinitely many squarefree $n$, and $n'\ge
+n-1\to\infty$, so infinitely many distinct $n'$ occur.
+\end{proof}
+
+[Verified numerically: the minimum over squarefree $n\le 2\times10^5$ of
+$2n\cdot\max(|m(n)|,|m(n-1)|)$ is $\ge 1$, with near-equality attained; see
+Section~\ref{sec:numerics}, item G5.]
+
+\begin{proof}[Proof of Theorem~\ref{thm:disproof}]
+$\operatorname{ord} 2 = \{(2)\}$, so $W_2(\lambda) = (\lambda-1)^{-1}$
+exactly and (Lemma~\ref{lem:wformula}) $v_n(2) = 1/(2(\lambda_n-1))$.
+Hence
+\[
+v_n(2) - \mu(2)/2 = v_n(2) + 1/2 = \frac{\lambda_n}{2(\lambda_n-1)},
+\]
+and for $n$ large ($|\lambda_n|\le 1/2$): $|v_n(2)+1/2| \ge |\lambda_n|/3$.
+Take the infinitely many $n'$ of Lemma~\ref{lem:pair}. By
+Theorem~\ref{thm:main1}, $|\lambda_{n'}| = |m(n')|(1+o(1)) \ge
+(1-o(1))/(3n')$. Therefore
+\[
+n'\cdot|v_{n'}(2)+1/2| \ge n'|\lambda_{n'}|/3 \ge (1-o(1))/9 \ge 1/10
+\]
+for $n'$ large.
+\end{proof}
+
+\begin{remark}
+The paper's own data already shows this scale: at $n=10^4$,
+$\lambda_n\approx -0.00204$ gives $n\cdot|v_n(2)+1/2| \approx 10.2$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nopower}]
+Suppose $|m(x)| \le C x^{-\theta}$ for all $x\ge 1$ (the real- and
+integer-argument $O$-statements are equivalent: $m(x) = m(\lfloor x\rfloor)$
+and $\lfloor x\rfloor \ge x/2$ for $x\ge 1$, so an integer bound
+$Cn^{-\theta}$ gives $2^{\theta}Cx^{-\theta}$). For $\operatorname{Re}
+s > 0$, Abel summation gives
+\[
+\sum_{k\le X} \mu(k)k^{-1-s} = m(X)X^{-s} + s\int_1^X m(x)x^{-s-1}\,dx,
+\]
+and letting $X\to\infty$: $1/\zeta(1+s) = s\cdot G(s)$ with $G(s) :=
+\int_1^\infty m(x)x^{-s-1}\,dx$. Under the hypothesis, $G$ converges
+absolutely and locally uniformly on $\operatorname{Re} s > -\theta$, hence
+is analytic there (Weierstrass: it is the locally uniform limit of the
+entire functions $\int_1^X m(x)x^{-s-1}\,dx$); so $s\cdot G(s)$ furnishes an
+analytic continuation of
+$1/\zeta(1+s)$ to $\operatorname{Re} s > -\theta$, i.e.\ of $1/\zeta(w)$ to
+$\operatorname{Re} w > 1-\theta$. On that region $\zeta$ is analytic except
+for the pole at $w=1$, and $\zeta(w)\cdot(1/\zeta)(w)=1$ persists by
+analytic continuation, so $\zeta$ has no zeros with $\operatorname{Re} w >
+1-\theta$. By the functional-equation symmetry ($\zeta(\rho)=0 \iff
+\zeta(1-\rho)=0$ for nontrivial $\rho$, together with conjugation
+symmetry), every nontrivial zero would also have $\operatorname{Re}\rho \ge
+\theta > 1/2 > 1-\theta$ --- leaving no nontrivial zeros at all,
+contradicting Fact~Z.
+\end{proof}
+
+\noindent\textit{Consequences.} The true error at $i=2$ exceeds $n^{-\theta}$
+infinitely often for every $\theta>1/2$; under RH it is $n^{-1/2+o(1)}$
+infinitely often. So C-VEC's $o(n^{-1})$ is not just false --- no power
+better than $n^{-1/2}$ can hold.
+
+\section{The classical Redheffer matrix: the product of the small
+eigenvalues}\label{sec:redheffer}
+
+$R_n := \overline{A(\mathbf{1})}_n$ --- the $n\times n$ matrix with
+$R(i,j)=1$ if $j\mid i$, plus first row all ones. (Observation, ours rather
+than the paper's: by inspection of the definitions, $R(i,j) =
+A_{\mathrm{cl}}(j,i)$, where $A_{\mathrm{cl}}$ is the classical Redheffer
+matrix --- $A_{\mathrm{cl}}(i,j) = 1$ iff $j=1$ or $i\mid j$ --- so $R_n$ is
+its transpose and has the same spectrum.) $m := \lfloor\log_2n\rfloor+1$ as
+before; $T(j,k)$ and $\mu^{*i}$ as defined in Section~1.1 above.
+
+\begin{fact}[R1]
+\emph{(paper, Thm.\ 8, quoting Barrett--Forcade--Pollington and
+Barrett--Jarvis.)} The characteristic polynomial of $R_n$ is
+\[
+p_n(s) = (s-1)^n - \sum_{k=1}^{m-1} c_{nk}(s-1)^{n-k-1},
+\]
+where $c_{nk}$ is the number of $k$-lists (Thm.\ 8, part 2 --- verbatim).
+Derived restatement (ours): regrouping the $k$-lists $[1,i_1,\ldots,i_k]$
+by their top element $j = i_k$ --- the chains with top $j$ correspond
+bijectively to the ordered factorizations of $j$ into $k$ factors $\ge 2$,
+via consecutive ratios, exactly as in the proof of
+Lemma~\ref{lem:dtilde} --- gives
+\[
+c_{nk} = \sum_{2\le j\le n} T(j,k).
+\]
+Consequently $p_n(s) = (s-1)^{n-m}Q_R(s)$ with
+\[
+Q_R(s) := (s-1)^m - \sum_{k=1}^{m-1} c_{nk}(s-1)^{m-k-1},
+\]
+and the eigenvalues of $R_n$ are $1$ (with multiplicity $\ge n-m$) together
+with the multiset of the $m$ roots of $Q_R$ (the \emph{nontrivial
+eigenvalues}). \cite{bfp,barrettjarvis,kline2020}
+\end{fact}
+
+\begin{fact}[R2]
+\emph{(Barrett--Jarvis; paper's display (5).)} The two dominant eigenvalues
+$s_+, s_-$ of $R_n$ satisfy
+\[
+s_{\pm} = \pm\sqrt n + \tfrac12\log n + \gamma - \tfrac12 +
+O\!\left(\frac{\log^2 n}{\sqrt n}\right).
+\]
+\cite{barrettjarvis}
+% s_pm, and none is needed below (Lemma dominant-product works for complex
+% error terms); s_+ is real anyway by Perron-Frobenius (R_n nonnegative).
+\end{fact}
+
+\begin{definition}
+The \emph{small eigenvalues} of $R_n$ are the $m-2$ elements of the root
+multiset of $Q_R$ other than $s_+, s_-$ (for $n\ge n_0$ so that $|s_\pm|>2$
+and $s_\pm$ are indeed roots of $Q_R$, being eigenvalues $\ne 1$).
+\end{definition}
+
+\begin{lemma}[determinant through the kernel identity]\label{lem:redheffer-det}
+$Q_R(0) = (-1)^m M(n)$, where $M(n) = \sum_{k\le n}\mu(k)$. Hence the
+product of the $m$ nontrivial eigenvalues (with multiplicity) equals
+$M(n)$, and $\det R_n = M(n)$ (Redheffer's theorem, re-derived).
+\end{lemma}
+
+\begin{proof}
+\[
+Q_R(0) = (-1)^m - \sum_{k=1}^{m-1} c_{nk}(-1)^{m-k-1}
+= (-1)^m\Bigl[1+\sum_k(-1)^k c_{nk}\Bigr].
+\]
+By Lemma~\ref{lem:kernel} with $i=0$ (per fixed $j$, then summed over $2\le
+j\le n$ with weight $1$, the $k$-sum being complete since $T(j,k)=0$ for
+$k\ge m$):
+\[
+\sum_k (-1)^k c_{nk} = \sum_{2\le j\le n}\sum_k (-1)^k T(j,k)
+= \sum_{2\le j\le n}\mu(j) = M(n)-1.
+\]
+So $Q_R(0) = (-1)^m M(n)$. The root product is $(-1)^m Q_R(0) = M(n)$, and
+$\det R_n = 1^{n-m}\cdot M(n)$.
+\end{proof}
+
+[Numerical check (\texttt{probe4}): the internal identity
+$\Pi_{\rm small}\cdot s_+s_- = M(n)$ holds across the grid; $M(10^6)=212$,
+the classical value.]
+
+\begin{remark}[exact multiplicity]\label{rem:redheffer-mult}
+$Q_R(1) = -c_{n,m-1} \ne 0$ (the $k=m-1$ term is the only one with exponent
+$0$, and $c_{n,m-1} \ge T(2^{m-1},m-1) = 1$ since $2^{m-1}\le n$). So $1$ is
+not a root of $Q_R$, and the eigenvalue $1$ of $R_n$ has multiplicity
+exactly $n-m$. This also explains the numerically ``scattered''
+unit-eigenvalue cluster seen in dense computations: the eigenvalue is
+defective ($R_n$ is non-normal), not multiplicity-deficient.
+\end{remark}
+
+\begin{lemma}[dominant product]\label{lem:dominant-product}
+$s_+s_- = -n + O(\log^2 n) = -n\bigl(1+O(\log^2n/n)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Write $s_\pm = \pm\sqrt n + a_n + \delta_\pm$ with $a_n = O(\log n)$ and
+$|\delta_\pm|\le C\log^2n/\sqrt n$ (Fact~R2). Then
+\begin{align*}
+s_+s_- &= (\sqrt n+a_n+\delta_+)(-\sqrt n+a_n+\delta_-) \\
+&= -n + \sqrt n(\delta_- - \delta_+) + (a_n+\delta_+)(a_n+\delta_-) \\
+&= -n + O(\log^2 n).
+\end{align*}
+\end{proof}
+
+[Numerical check (\texttt{probe4}): at $n=10^6$, $s_+s_- = -999909.9$,
+deviation $90.1$ versus $\log^2n\approx190.7$.]
+
+\begin{proof}[Proof of Theorem~\ref{thm:redheffer}]
+Lemma~\ref{lem:redheffer-det} gives the product over all $m$ nontrivial
+eigenvalues $=M(n)$; divide by $s_+s_-$ (nonzero for $n\ge n_0$ by
+Lemma~\ref{lem:dominant-product}, writing $\Pi_{\rm small}:=\prod_i\lambda_i$
+for the product of the small eigenvalues) and apply
+Lemma~\ref{lem:dominant-product}:
+\[
+\frac{1}{s_+s_-} = -\frac1n\bigl(1+O(\log^2n/n)\bigr).
+\]
+\end{proof}
+
+[Numerical check (\texttt{probe4}): $\Pi_{\rm small}/(-M(n)/n) = 1.0223,
+1.0099, 1.0039, 1.0016, 1.0006, 1.0002, 1.0001$ at $n = 10^3, 3\times10^3,
+10^4, 3\times10^4, 10^5, 3\times10^5, 10^6$ --- converging at the predicted
+rate.]
+
+\begin{corollary}[PNT at spectral scale]\label{cor:redheffer-pnt}
+The following are equivalent: (i) $\Pi_{\rm small}\to 0$; (ii) $M(n)=o(n)$;
+(iii) the prime number theorem. Quantitatively (classical
+$M(n)\ll n\exp(-c\sqrt{\log n})$):
+\[
+|\Pi_{\rm small}| \ll \exp(-c\sqrt{\log n}).
+\]
+\end{corollary}
+
+\begin{corollary}[one eigenvalue must be small-ish]\label{cor:redheffer-min}
+At least one small eigenvalue has modulus
+\[
+\le \left|\frac{M(n)}{n}\right|^{1/(m-2)}(1+o(1)) \le 1 -
+\frac{c'}{\sqrt{\log n}}
+\]
+unconditionally; under RH the bound is $2^{-1/2}+o(1)$.
+\end{corollary}
+
+\begin{proof}
+$\min_i|\lambda_i| \le |\Pi_{\rm small}|^{1/(m-2)}$, and $m-2\le\log_2 n$;
+with $|M(n)/n|\le\exp(-c\sqrt{\log n})$:
+\[
+\exp\bigl(-c\sqrt{\log n}/\log_2 n\bigr)
+= \exp\bigl(-c\log2/\sqrt{\log n}\bigr)
+= 1 - \frac{c'}{\sqrt{\log n}} + O(1/\log n).
+\]
+Under RH, $|M(n)/n|\le n^{-1/2+\varepsilon}$ gives
+$(n^{-1/2+\varepsilon})^{1/\log_2 n} = 2^{-1/2+\varepsilon'}$ (note
+$n^{1/\log_2 n} = 2$ exactly). (If $M(n)=0$ the statement is trivial: the
+product vanishes, so some small eigenvalue is $0$.)
+\end{proof}
+
+\begin{remark}[why $R_n$ has no E1-type theorem]\label{rem:redheffer-1}
+The machinery of Sections~\ref{sec:kernel}--\ref{sec:localization} applies
+verbatim to $R_n$ and yields the eigencondition
+\[
+\lambda = M(n) + \sum_{i\ge1}\lambda^i\bigl(S_{i+1}(n)-S_i(n)\bigr), \qquad
+S_i(n) := \sum_{j\le n}\mu^{*i}(j),
+\]
+the \emph{unweighted} analogue of $M_i(n)$ above. Since $S_1(n)=M(n)$ does
+not tend to $0$ (it oscillates at $\sqrt n$ scale), there is no near-zero
+eigenvalue at determinant scale, and no Rouch\'e localization at the origin
+is possible. The harmonic weight $f=h$ is exactly what converts the
+unweighted sums into the convergent $m(n)$, $M_2(n)$ --- this is the
+structural reason the minimal-eigenvalue theorem exists for
+$\overline{H}_n$, $\widetilde{H}_n$ but not for $R_n$.
+\end{remark}
+
+\begin{remark}[sharpness of the comparison]\label{rem:redheffer-2}
+The exact identity is $\Pi_{\rm small} = M(n)/(s_+s_-)$; all error in
+Theorem~\ref{thm:redheffer} comes from Lemma~\ref{lem:dominant-product},
+i.e.\ from the dominant eigenvalues, not from the small ones.
+\end{remark}
+
+\begin{remark}[out of scope: individual small eigenvalues]\label{rem:redheffer-3}
+Empirically (\texttt{probe4}, $n\le10^6$) the minimal-modulus eigenvalue of
+$R_n$ is $\Theta(1)$ and erratic (moduli $0.07$--$0.28$ across the grid, no
+decay, no $c/\log n$ law). Known results are upper bounds: Vaughan
+\cite{vaughanI,vaughanII} made a detailed study of the small eigenvalues
+--- reported bounds include $\ll(\log n)^{2/5}$ unconditionally and
+$\ll\log\log n$ under RH, with nontrivial eigenvalues approaching $1$;
+Cardon disproved a naive modulus conjecture \cite{cardon}. Individual
+asymptotics remain open and are not pursued here.
+% cited from secondary accounts; verify against Vaughan I/II primary papers.
+\end{remark}
+
+\section{The interpolating family $\overline{H}^{(\sigma)}_n$}\label{sec:family}
+
+Fix $\sigma\in[0,1]$ and let $f_\sigma(k) := k^{-\sigma}$, a completely
+multiplicative arithmetic function with $f_\sigma(1)=1$. Define
+\[
+\overline{H}^{(\sigma)}_n := \overline{A(f_\sigma)}_n,
+\]
+the row-one modification (all-ones first row) of the lower-triangular matrix
+$A(f_\sigma)$ with entries
+\[
+A(f_\sigma)(i,j) = f_\sigma(i/j) = (i/j)^{-\sigma} = (j/i)^{\sigma}
+\quad (j\mid i), \qquad A(f_\sigma)(i,j)=0 \text{ otherwise}.
+\]
+Thus $\sigma=0$ gives $R_n$, the Redheffer matrix of Section~\ref{sec:redheffer}
+(transposed, per the observation there), and $\sigma=1$ gives
+$\overline{H}_n$ of Section~\ref{sec:localization}. As before,
+$m:=\lfloor\log_2n\rfloor+1$, and $T(j,k)$, $\mu^{*i}$ are as in Section~1.1.
+Throughout this section, $\delta\in(0,1)$ is fixed and $\sigma$ ranges over
+$[0,1-\delta]$ unless stated otherwise; constants below may depend on
+$\delta$ but never on $\sigma$ within that range, except where displayed
+explicitly. Write
+\[
+m_\sigma(x) := \sum_{k\le x}\mu(k)k^{-\sigma} \qquad
+(m_0=M,\ m_1=m\text{ of Section~1.1}),
+\]
+\[
+d_{nk}(\sigma) := \sum_{2\le j\le n} T(j,k)\,j^{-\sigma}, \qquad
+D := d_{n1}(\sigma) = \sum_{2\le j\le n} j^{-\sigma},
+\]
+\[
+M_i^{(\sigma)}(n) := \sum_{j\le n} \mu^{*i}(j)\,j^{-\sigma}.
+\]
+
+\begin{fact}[G1]
+\emph{(paper, Thm.\ 9 + proof of Thm.\ 12, with $f=f_\sigma$; same scope as
+Fact~F1 above, verified for general completely multiplicative
+$f$.)} The characteristic polynomial of $\overline{H}^{(\sigma)}_n$ is
+$(s-1)^{n-m}Q_\sigma(s)$ with
+\[
+Q_\sigma(s) = (s-1)^m - \sum_{k=1}^{m-1} d_{nk}(\sigma)(s-1)^{m-k-1},
+\]
+the $k$-list coefficient identified as $d_{nk}(\sigma) = \sum_{2\le j\le n}
+T(j,k)j^{-\sigma}$ (telescoping of $f_\sigma$ along divisor chains; chains
+$\leftrightarrow$ ordered-factorizations bijection as in the proof of
+Lemma~\ref{lem:dtilde} above). The eigenvalue set of $\overline
+H^{(\sigma)}_n$ is $\{1\}\cup\{\text{roots of }Q_\sigma\}$, with
+multiplicity transfer for $\lambda\ne1$. \cite{kline2020}
+\end{fact}
+
+\begin{fact}[G2]
+\emph{(paper, Lemma 7.)} $\det\overline{H}^{(\sigma)}_n = \sum_{k\le n}
+g_\sigma(k)$, where $g_\sigma$ is the Dirichlet inverse of $f_\sigma$.
+\cite{kline2020}
+\end{fact}
+
+\begin{fact}[CL$'$]
+\emph{(classical; the $M(x)$-form already quoted within Fact~CL's
+derivation above.)} $M(x) \ll x\exp(-c\sqrt{\log x})$ unconditionally, for
+the same absolute constant $c$ as in Fact~CL.
+\end{fact}
+
+\subsection{The determinant}
+
+\begin{theorem}\label{thm:famdet}\leavevmode
+\begin{enumerate}
+\item[(a)] $\det\overline{H}^{(\sigma)}_n = m_\sigma(n)$ for every
+$\sigma\ge0$ and $n\ge1$.
+\item[(b)] For $\sigma\in[0,1-\delta]$ and $n\ge n_0(\delta)$:
+\[
+|m_\sigma(n)| \le C_\delta\, n^{1-\sigma}\exp(-c_1\sqrt{\log n}), \qquad
+c_1 = c/\sqrt2
+\]
+($c$ from Fact~CL$'$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The Dirichlet inverse of a completely multiplicative $f$ is $\mu f$:
+\[
+(\mu f * f)(n) = \sum_{d\mid n}\mu(d)f(d)f(n/d) = f(n)\sum_{d\mid n}\mu(d)
+= f(n)\delta_{n,1} = \delta_{n,1}.
+\]
+So $g_\sigma(k)=\mu(k)k^{-\sigma}$, and Fact~G2 gives
+$\det\overline H^{(\sigma)}_n = \sum_{k\le n}\mu(k)k^{-\sigma} = m_\sigma(n)$.
+
+(b) Abel summation against $M$:
+\[
+m_\sigma(n) = M(n)n^{-\sigma} + \sigma\int_1^n M(t)t^{-\sigma-1}\,dt.
+\]
+By Fact~CL$'$ (and $|M(t)|\le t$ for $t$ below the Fact-CL$'$ threshold,
+absorbed into $C_\delta$):
+\[
+|m_\sigma(n)| \le Cn^{1-\sigma}e^{-c\sqrt{\log n}}
++ \sigma C\int_1^n t^{-\sigma}e^{-c\sqrt{\log t}}\,dt + O_\delta(1).
+\]
+Split the integral at $\sqrt n$: on $[1,\sqrt n]$ bound
+$e^{-c\sqrt{\log t}}\le1$ to get
+\[
+\le \frac{n^{(1-\sigma)/2}}{1-\sigma} \le \frac{n^{1-\sigma}n^{-(1-\sigma)/2}}{\delta}
+\le \frac{n^{1-\sigma}n^{-\delta/2}}{\delta};
+\]
+on $[\sqrt n,n]$ bound $e^{-c\sqrt{\log t}}\le e^{-(c/\sqrt2)\sqrt{\log n}}$
+to get $\le n^{1-\sigma}e^{-(c/\sqrt2)\sqrt{\log n}}/\delta$. Since
+$n^{-\delta/2}\le e^{-(c/\sqrt2)\sqrt{\log n}}$ for $n\ge n_0(\delta)$,
+collecting the three terms gives the claim.
+\end{proof}
+
+\subsection{The uniform coefficient bound (Rankin's trick)}
+
+\begin{lemma}[Rankin bound]\label{lem:rankin}
+For all $n\ge3$, $k\ge1$, and $\sigma\in[0,1]$:
+\[
+d_{nk}(\sigma) \le e\cdot n^{1-\sigma}(\log n+1)^k.
+\]
+\end{lemma}
+
+\begin{proof}
+For any $\sigma'>1$ and any tuple $a_1\cdots a_k\le n$ (each $a_i\ge2$),
+\[
+\prod a_i^{-\sigma} = \prod a_i^{-\sigma'}\cdot\Bigl(\prod a_i\Bigr)^{\sigma'-\sigma}
+\le \prod a_i^{-\sigma'}\cdot n^{\sigma'-\sigma}.
+\]
+Dropping the constraint $\prod a_i\le n$ and summing each factor
+independently,
+\[
+d_{nk}(\sigma) \le n^{\sigma'-\sigma}(\zeta(\sigma')-1)^k.
+\]
+Take $\sigma' = 1+1/\log n$: then $n^{\sigma'-\sigma} = e\cdot n^{1-\sigma}$,
+and
+\[
+\zeta(1+\varepsilon)-1 \le \sum_{a\ge2}a^{-1-\varepsilon}
+\le \int_1^\infty x^{-1-\varepsilon}\,dx = 1/\varepsilon = \log n
+\le \log n+1.
+\]
+\end{proof}
+
+\begin{remark}
+At $\sigma=1$ this gives $d_{nk}(1)\le e(\log n+1)^k$, consistent with the
+polylog world of Sections~\ref{sec:kernel}--\ref{sec:disproof}; the
+$n^{1-\sigma}$ factor present for $\sigma<1$ is exactly what destroys the
+Rouch\'e-at-the-origin mechanism of Lemma~\ref{lem:rouche} once $\sigma<1$.
+\end{remark}
+
+\subsection{The dominant pair}
+
+\begin{theorem}\label{thm:famdom}
+Fix $\delta$ and let $\sigma\in[0,1-\delta]$, $n\ge n_1(\delta)$. Write
+$D=d_{n1}(\sigma)$ (so $D = n^{1-\sigma}/(1-\sigma) + \zeta(\sigma)-1+O(n^{-\sigma})$
+for $0<\sigma<1$ by Euler--Maclaurin; $D=n-1$ at $\sigma=0$). Then
+$Q_\sigma$ has exactly two roots $s_\pm$ with $|s-1|>\sqrt D/2$; they
+satisfy
+\[
+s_\pm = 1\pm\sqrt D + O((\log n)^2) \qquad \text{(uniformly in }
+\sigma\in[0,1-\delta]\text{)},
+\]
+and consequently
+\[
+s_+s_- = -D\bigl(1+O((\log n)^2 n^{-(1-\sigma)/2})\bigr).
+\]
+The remaining $m-2$ roots (the \emph{small eigenvalues}) satisfy
+$|s-1|<\sqrt D/2$.
+\end{theorem}
+
+\begin{proof}
+Work in $u=s-1$; set
+\[
+\widetilde Q(u) := u^m - \sum_{k=1}^{m-1} d_{nk}u^{m-k-1}
+\qquad (d_{nk}=d_{nk}(\sigma)),
+\]
+and $P(u) := \sum_{k=2}^{m-1} d_{nk}u^{1-k}$, so that
+$\widetilde Q(u) = u^{m-2}(u^2-D-P(u))$ for $u\ne0$.
+
+\emph{(i) Bound on $P$.} For $|u|\ge\sqrt D/2$ and $n\ge n_1(\delta)$ (so
+that $D\ge n^{1-\sigma}/2$ and $n^{\delta/2}\ge8(\log n+1)^2$ eventually),
+Lemma~\ref{lem:rankin} gives, with $x:=2(\log n+1)/\sqrt D\le1/2$,
+\begin{align*}
+|P(u)| &\le e\,n^{1-\sigma}\sum_{k\ge2}(\log n+1)^k(\sqrt D/2)^{1-k} \\
+&= e\,n^{1-\sigma}(\sqrt D/2)\sum_{k\ge2} x^k \\
+&\le e\,n^{1-\sigma}(\sqrt D/2)\cdot2x^2
+= 4e\cdot n^{1-\sigma}(\log n+1)^2/\sqrt D \\
+&\le 8e(\log n+1)^2\sqrt D \qquad (\text{using } n^{1-\sigma}\le2D).
+\end{align*}
+
+\emph{(ii) Three Rouch\'e circles} for the comparison polynomial
+$u^{m-2}(u^2-D)$, whose zeros are $0$ (multiplicity $m-2$) and $\pm\sqrt D$:
+\begin{itemize}
+\item On $|u|=2\sqrt D$: $|u^2-D|\ge3D>|P(u)|$ (by (i):
+$8e(\log n+1)^2\sqrt D\le3D \iff (\log n+1)^2\le3\sqrt D/(8e)$, true for
+$n\ge n_1(\delta)$). So $\widetilde Q$ and the comparison have the same
+number of zeros inside: all $m$. Hence every root has $|u|<2\sqrt D$.
+\item On $|u|=\sqrt D/2$: $|u^2-D|\ge3D/4>|P(u)|$ likewise. So exactly
+$m-2$ roots of $\widetilde Q$ (matching the zero of multiplicity $m-2$ at
+the origin) lie in $|u|<\sqrt D/2$.
+\item On $|u\mp\sqrt D|=\sqrt D/2$: $|u^2-D| = |u-\sqrt D||u+\sqrt D|
+\ge (\sqrt D/2)(3\sqrt D/2) = 3D/4 > |P(u)|$. Exactly one root in each disk.
+\end{itemize}
+Counting, the two roots $u_\pm$ in the $\pm\sqrt D$ disks are precisely the
+roots with $|u|>\sqrt D/2$.
+
+\emph{(iii) Location.} $u_\pm^2-D = P(u_\pm)$, so
+\[
+|u_\pm\mp\sqrt D| = \frac{|P(u_\pm)|}{|u_\pm\pm\sqrt D|}
+\le \frac{4e\,n^{1-\sigma}(\log n+1)^2/\sqrt D}{\sqrt D}
+\le 8e(\log n+1)^2,
+\]
+i.e.\ $u_\pm = \pm\sqrt D+O((\log n)^2)$. Then
+$u_+u_- = -D+O(\sqrt D(\log n)^2)$, $u_++u_- = O((\log n)^2)$, and
+\[
+s_+s_- = 1+(u_++u_-)+u_+u_-
+= -D\bigl(1+O((\log n)^2D^{-1/2})\bigr)
+= -D\bigl(1+O((\log n)^2n^{-(1-\sigma)/2})\bigr).
+\]
+\end{proof}
+
+\begin{remark}[onset; matches probe5]
+The additive error $(\log n)^2$ competes with $\sqrt D\approx
+n^{(1-\sigma)/2}/\sqrt{1-\sigma}$; the asymptotic bites only once
+$n^{(1-\sigma)/2}\gg\log^2n$. At $\sigma=0.75$, $n=10^6$ one has
+$\sqrt D\approx11<\log^2n\approx191$ -- hence probe5's dominant-pair-ratio
+$1.46$ there; at $\sigma\le0.25$ the ratio is already $1.007$--$1.03$.
+\end{remark}
+
+\subsection{The small-eigenvalue product, and proof of
+Theorem~\ref{thm:family}}
+
+\begin{lemma}\label{lem:famdet0}
+$Q_\sigma(0) = (-1)^m m_\sigma(n)$; hence the product of all $m$ nontrivial
+eigenvalues of $\overline H^{(\sigma)}_n$ equals $m_\sigma(n)$ (consistent
+with Theorem~\ref{thm:famdet}(a)).
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:redheffer-det} above, with weight
+$j^{-\sigma}$ in place of weight $1$:
+$Q_\sigma(0) = (-1)^m\bigl[1+\sum_k(-1)^kd_{nk}(\sigma)\bigr]$, and by
+Lemma~\ref{lem:kernel} with $i=0$,
+\[
+\sum_k(-1)^kd_{nk}(\sigma) = \sum_{2\le j\le n} j^{-\sigma}\sum_k(-1)^kT(j,k)
+= \sum_{2\le j\le n}\mu(j)j^{-\sigma} = m_\sigma(n)-1,
+\]
+the $k$-sum being complete since $T(j,k)=0$ for $k\ge m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+The identity is Lemma~\ref{lem:famdet0} divided by $s_+s_-\ne0$
+(Theorem~\ref{thm:famdom}), and
+\[
+\frac1{s_+s_-} = -\frac1D\bigl(1+O(\cdot)\bigr), \qquad
+D = \frac{n^{1-\sigma}}{1-\sigma}\bigl(1+O(n^{\sigma-1}\vee n^{-\sigma})\bigr);
+\]
+the unconditional decay is Theorem~\ref{thm:famdet}(b). For the
+equivalence: ($\Rightarrow$PNT direction) $\Pi_{\rm small}^{(\sigma)}\to0$
+with the identity gives $m_\sigma(n)=o(n^{1-\sigma})$; Abel back,
+\[
+M(n) = m_\sigma(n)n^\sigma - \sigma\int_1^n m_\sigma(t)t^{\sigma-1}\,dt,
+\]
+and splitting the integral at a large constant $T$: given $\varepsilon$,
+choose $T$ with $|m_\sigma(t)|\le\varepsilon t^{1-\sigma}$ for $t\ge T$;
+then $\bigl|\int_T^n m_\sigma(t)\sigma t^{\sigma-1}\,dt\bigr|
+\le \varepsilon\sigma\int_T^n dt \le \varepsilon\sigma n$. Hence
+$M(n)=o(n)$, equivalent to PNT (Landau). ($\Leftarrow$) PNT
+$\Rightarrow M(x)=o(x) \Rightarrow m_\sigma(n)=o(n^{1-\sigma})$ by the same
+split as in the proof of Theorem~\ref{thm:famdet}(b) with $o$ in place of
+the exponential $\Rightarrow \Pi_{\rm small}^{(\sigma)}\to0$.
+\end{proof}
+
+[NUM-GUARD probe5:
+$\Pi_{\rm small}^{(\sigma)}/(-(1-\sigma)m_\sigma(n)/n^{1-\sigma}) = 1.0000$
+at display precision ($\sigma=0$; the exact-ratio run of probe4 gives
+$1.0001$), $1.002$ ($\sigma=0.25$), $1.04$ ($\sigma=0.5$) at $n=10^6$;
+slow onset at $\sigma=0.75/0.9$ exactly as the $(\log n)^2n^{-(1-\sigma)/2}$
+error predicts.]
+
+\subsection{The geometric mean; the $\sigma=1/2$ kink}
+
+\begin{theorem}\label{thm:geomean}
+Fix $\sigma\in[0,1-\delta]$ and set $G_n := |\Pi_{\rm small}^{(\sigma)}|^{1/(m-2)}$
+(defined when $m_\sigma(n)\ne0$). Then, unconditionally,
+\[
+\log_2 G_n = -(1-\sigma) + \frac{\log|m_\sigma(n)|}{\log n} + o(1),
+\]
+the $o(1)$ uniform over $n$ with $|m_\sigma(n)| \ge \exp(-o(\log^2 n))$
+(near zeros of $m_\sigma$ the middle term degenerates; the consequences
+below are unaffected).
+Consequences:
+\begin{enumerate}
+\item[(a)] Unconditionally $G_n \le 1-c_3/\sqrt{\log n}$ (from
+Theorem~\ref{thm:famdet}(b)).
+\item[(b)] Under RH: for $\sigma\in(1/2,1-\delta]$,
+$m_\sigma(n)\to1/\zeta(\sigma)\ne0$, so $G_n\to2^{-(1-\sigma)}$; for
+$\sigma\in[0,1/2)$, $\limsup\log|m_\sigma(n)|/\log n = 1/2-\sigma$, so
+$\limsup G_n = 2^{-1/2}$ -- the geometric-mean law has a kink at
+$\sigma=1/2$.
+\item[(c)] The lower half of (b) is unconditional:
+$\limsup_n \log|m_\sigma(n)|/\log n \ge 1/2-\sigma$ for every
+$\sigma\in[0,1/2)$ -- by the mechanism of the proof of
+Theorem~\ref{thm:nopower} verbatim: if $m_\sigma(x)\ll x^\beta$ with
+$\beta<1/2-\sigma$ then Abel summation gives an analytic continuation of
+$1/\zeta(w)$ to $\operatorname{Re}w>\sigma+\beta$, and the
+functional-equation reflection empties the nontrivial zero set,
+contradicting Fact~Z. Hence $\limsup G_n\ge2^{-1/2}$ unconditionally
+($\sigma<1/2$), and ``$\limsup G_n=2^{-1/2}$'' at level $\sigma$ encodes
+zero-freeness right of $\sigma+1/2-\sigma=1/2$ -- an RH encoding, flagged
+as such (packaging, not leverage).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+From Theorem~\ref{thm:family}, $\log|\Pi_{\rm small}^{(\sigma)}| =
+\log|m_\sigma(n)| - \log D + O(1)$, and $\log D = (1-\sigma)\log n +
+O_\delta(1)$; divide by $m-2 = \log n/\log2 + O(1)$.
+
+(a) Theorem~\ref{thm:famdet}(b) gives $\log|m_\sigma(n)| \le
+(1-\sigma)\log n - c_1\sqrt{\log n} + O_\delta(1)$, so
+\[
+\log_2 G_n \le -\frac{c_1}{\log2}\cdot\frac1{\sqrt{\log n}}
++ o\Bigl(\frac1{\sqrt{\log n}}\Bigr).
+\]
+
+(b) The convergence $m_\sigma(n)\to1/\zeta(\sigma)$ for $\sigma>1/2$ under
+RH is the classical Littlewood-type statement that partial sums of
+$1/\zeta$ converge right of the critical line under RH \cite{titchmarsh};
+the $\sigma<1/2$ upper bound is the RH Perron estimate
+$|m_\sigma(n)|\ll n^{1/2-\sigma+\varepsilon}$.
+
+(c) As stated above.
+\end{proof}
+
+[NUM-GUARD probe5: $G$ at $n=10^6$: $0.625$ ($\sigma=0$, vs
+$2^{-1/2}\approx0.707$ slowly from below -- the $e^{-c\sqrt{\log n}}$
+transient), $0.608$ ($\sigma=0.25$), $0.631$ ($\sigma=0.5$), $0.740$
+($\sigma=0.75$, target $2^{-0.25}=0.841$), $0.649$ ($\sigma=0.9$, target
+$0.933$): direction and ordering consistent; convergence is
+$1/\sqrt{\log n}$-slow, as (a) predicts.]
+
+\subsection{The vertical-line encoding: proof of
+Proposition~\ref{prop:vertline}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:vertline}(a)]
+A Dirichlet series convergent at a point $s_0$ converges locally uniformly
+on $\operatorname{Re}s>\operatorname{Re}s_0$ and is analytic there
+(classical). So $F(s):=\sum\mu(k)k^{-s}$ is analytic on
+$\operatorname{Re}s>\sigma_0$ and agrees with $1/\zeta(s)$ on
+$\operatorname{Re}s>1$. Then $\zeta(s)F(s)$ is analytic on
+$\{\operatorname{Re}s>\sigma_0\}\setminus\{1\}$ and equals $1$ on
+$\operatorname{Re}s>1$, hence $\equiv1$ on the connected punctured
+half-plane (identity theorem; the point $s=1$ is removable since the
+product is $1$ in a punctured neighborhood). A zero of $\zeta$ with
+$\operatorname{Re}>\sigma_0$ would force $\zeta F=0\ne1$ there. The limit
+value is $F(\sigma_0)=1/\zeta(\sigma_0)$ (the boundary value at
+$s=\sigma_0$ itself via Abel's theorem for Dirichlet series ---
+convergence at $\sigma_0$ gives continuity of $F$ on $[\sigma_0,\infty)$
+along the real axis --- together with $\zeta(\sigma_0)\ne0$, $\zeta$ being
+real and nonvanishing on $(1/2,1)$).
+\end{proof}
+
+[Same punctured-domain pattern as the proof of Theorem~\ref{thm:nopower}
+above.]
+
+\begin{remark}[Scope and caveats for Proposition~\ref{prop:vertline},
+binding]\label{rem:vertline-scope}\leavevmode
+\begin{enumerate}
+\item This is an ENCODING of the classical abscissa-of-convergence
+criterion in determinant language -- packaging, not leverage. It assigns to each vertical line $\operatorname{Re}s=\sigma_0$
+a concrete matrix-analytic equivalent, nothing more.
+\item The $\lambda_{\min}$ version is CONJECTURAL only: under
+Conjecture~\ref{conj:F6}, $\lambda_{\min}$ convergence to $\lambda_c(\sigma_0)$
+sits in the same regime, but no implication ``$\lambda_{\min}$ converges
+$\Rightarrow$ zero-free'' is claimed -- the minimal eigenvalue is a single
+root of $\Phi_n$ and its stability does not obviously force coefficient
+convergence. Proving $\lambda_{\min}\to\lambda_c(0.9)$ unconditionally
+would be quasi-RH-grade and is not pursued here.
+\item Numerical caveat: probe5's numerical stability
+of $m_{0.9}(n)$ at $n\le10^6$ is structurally incapable of supporting (a)'s
+hypothesis: a zero $\rho=\beta+i\gamma$ with $\beta>0.9$ perturbs
+$m_{0.9}(n)$ by $\asymp n^{\beta-0.9}/|\rho\zeta'(\rho)|$, and since RH is
+verified to height $\approx3\times10^{12}$, any hypothetical violation has
+astronomical $\gamma$, hence a contribution invisible until
+$n\gtrsim\gamma^{1/(\beta-0.9)}$. The numerics illustrate the encoding;
+they can never certify it.
+\end{enumerate}
+\end{remark}
+
+\subsection{Conjectures: the limit law}
+
+Let $z:=1/\zeta(\sigma)$. Under RH, $M_i^{(\sigma)}(n)\to z^i$ for each
+fixed $i$ ($\sigma>1/2$), and the eigencondition
+\[
+\Phi_n^{(\sigma)}(\lambda) = \lambda-1-\sum_{i\ge0}\lambda^i
+(M_{i+1}^{(\sigma)}-M_i^{(\sigma)})(n)
+\]
+(E1 Lemma-2 form, weight $j^{-\sigma}$) converges coefficientwise to
+\[
+\Phi_\infty^{(\sigma)}(\lambda) = \lambda-1-\frac{z-1}{1-\lambda z},
+\]
+whose zeros solve the palindromic quadratic
+\[
+z\lambda^2-(1+z)\lambda+z=0
+\]
+(roots in reciprocal pairs; discriminant $(1+3z)(1-z)$).
+
+\begin{conjecture}\label{conj:F6}
+For $\sigma\in(\sigma^*,1-\delta]$, $\sigma^*:=\zeta^{-1}(-3)=0.718814\ldots$,
+the smallest-modulus eigenvalue of $\overline H^{(\sigma)}_n$ converges to
+the inside root
+\[
+\lambda_c(\sigma) = \frac{(1+z)-\sqrt{(1+3z)(1-z)}}{2z} \in (-1,0).
+\]
+\end{conjecture}
+
+[probe5: $\sigma=0.9$: $\lambda_{\min} = 0.1218, 0.1208, 0.1199$ at
+$n=10^4,10^5,10^6$ vs $\lambda_c=-0.120340$; $\sigma=0.75$ (near
+threshold): not yet converged at $10^6$.]
+
+\begin{conjecture}\label{conj:F7}
+For $\sigma\in(1/2,\sigma^*)$: the limit quadratic's roots are complex, of
+modulus exactly $1$ (reciprocal pair on the unit circle); correspondingly
+no eigenvalue of $\overline H^{(\sigma)}_n$ remains in any fixed compact
+subset of the open unit disk as $n\to\infty$.
+\end{conjecture}
+
+\paragraph{Named obstruction (why these are not theorems here).}
+Uniform-in-$i$ control of $M_i^{(\sigma)}(n)$ for $i$ up to $m$. The
+$\sigma=1$ trivial bound $(2e^\gamma\log n)^i$ of Lemma~\ref{lem:trivial}
+is the $\sigma=1$ magic; for $\sigma<1$ the trivial bound is
+$\exp(O(i\cdot n^{1-\sigma}/\log n))$, and even RH-conditional Perron
+gives $i$-th-power growth on vertical lines that we could
+not tame at radius $\Theta(1)$. This is exactly the obstruction whose
+absence made Theorem~\ref{thm:main1} provable -- the family shows
+$\sigma=1$ is the unique provable point of the determinant-scale
+phenomenon.
+
+\paragraph{Correction record.} An earlier derivation of the
+limit quadratic ($\lambda^2-\zeta\lambda+(1-\zeta)=0$) was WRONG (an
+$M_0$ bookkeeping error); the palindromic form above is the correct one
+and is what matches probe5 at $\sigma=0.9$.
+
+\paragraph{$a$-point obstruction (downgrades Conjectures~1 and~2 as
+stated).} The finite-$n$ eigencondition
+has the resolvent form $\Phi_n(\lambda) = \lambda - 1 - S_n(\lambda)$,
+where
+\[
+S_n(\lambda) := \sum_{2\le j\le n} j^{-\sigma}\,
+\Bigl[\frac{\zeta-1}{\lambda-\zeta}\Bigr](j)
+\]
+is the $j^{-\sigma}$-weighted partial sum of the Dirichlet coefficients of
+$F_\lambda(s) := (\zeta(s)-1)/(\lambda-\zeta(s))$. The singularities of
+$F_\lambda$ are the $\lambda$-points of $\zeta$ (solutions of
+$\zeta(s)=\lambda$). By Voronin universality (unconditional), for every
+$\lambda\notin\{0,1\}$ there are $\lambda$-points with real part
+arbitrarily close to $1$; hence the abscissa of convergence of $F_\lambda$
+equals $1$, and $S_n(\lambda)$ \emph{diverges} as $n\to\infty$ for every
+fixed $\lambda\notin\{0,1\}$ and every $\sigma<1$ --- unconditionally.
+($\lambda=1$ is the second exceptional point: $F_1 = (\zeta-1)/(1-\zeta)
+\equiv -1$ is constant and $S_n(1)\equiv 0$; this is the trivial-eigenvalue
+point, where the raw form $\sum_k d_{nk}(\lambda-1)^{-k}$ has its pole.)
+The pointwise limit function $\Phi_\infty$ motivating the two conjectures
+therefore does not exist off $\lambda\in\{0,1\}$: the coefficientwise limit
+$M_i\to z^i$ does not commute with the sum.
+with $\lambda_c$ is presumptively \emph{pre-asymptotic} --- the
+$\lambda_c$-points of $\zeta$ with $\operatorname{Re} s>0.9$ are
+large-deviation events whose Bohr--Jessen density is doubly-exponentially
+suppressed as $\operatorname{Re} s\to 1$, so the lowest ones sit at
+astronomical height, invisible at $n\le 10^6$; (ii) the $\sigma=0.75$
+non-convergence is re-attributed: $a$-point forest in addition to
+near-threshold slowness; (iii) any surviving version of the conjectures
+must be of weaker type --- convergence along logarithmic density one, or
+$\limsup/\liminf$ statements --- and a proof would go through
+Bohr--Jessen value-distribution theory (an explicit-formula analogue over
+$\lambda$-points, $\sum_a n^{\rho_a-\sigma}/(\rho_a\zeta'(\rho_a))$,
+asking whether the oscillation at the root averages out); recorded, not a
+target of this paper; (iv) coherence check strengthening the proved
+results: $\lambda=0$ is the unique \emph{non-trivial} good point
+($\lambda=1$ is trivially good, $F_1\equiv-1$, the trivial eigenvalue) ---
+$F_0 = 1/\zeta-1$ has
+abscissa of convergence $\sup\operatorname{Re}(\text{zeros of }\zeta)$
+($=1/2$ under RH), and every theorem of this paper lives there:
+the Rouch\'e disk of Theorem~\ref{thm:main1} shrinks onto $\lambda=0$,
+and all determinant/product results are $\lambda=0$ evaluations. The
+provable/unprovable boundary of the method is exactly the $\lambda=0$
+point of the resolvent $F_\lambda$.
+
+\paragraph{Thresholds of the family (for the record).} $\sigma=1$ -- the
+phase transition ($\det\to0$; the determinant-scale eigenvalue of
+Sections~\ref{sec:localization}--\ref{sec:tilde}; unconditional,
+PNT-strength); $\sigma=1/2$ -- the geometric-mean kink and all
+RH-encodings (critical line); $\sigma^*=\zeta^{-1}(-3)\approx0.7188$ --
+the real/complex transition of the RH-conditional limit quadratic.
+$\sigma^*$ is NOT $1/\sqrt2=0.70711$ ($\zeta(1/\sqrt2)=-2.8587\ne-3$); the
+number $1/\sqrt2$ does occur in the family, but as the geometric-mean
+VALUE $2^{-1/2}$ of Theorem~\ref{thm:geomean}(b)/(c) above, not as a
+$\sigma$-threshold.
+
+\section{Singular values of $\overline{H}^{(s)}_n$, $s$ complex}\label{sec:svd}
+
+% numerical guards code/out/probe6.txt (real sigma), code/out/probe7.txt
+
+This section extends the interpolating family of Section~\ref{sec:family}
+to complex parameter $s=\sigma_0+i\tau$ and determines the extreme singular
+values of $\overline H^{(s)}_n$, proving Theorem~\ref{thm:svd} above. The
+theorems are stated for complex $s$ from the outset: every estimate used is
+an absolute-value estimate and depends on $s$ only through
+$\sigma_0=\operatorname{Re}s$, except the values $m_s(t)$ themselves, which
+enter only through $|m_s(t)|$. Numerical checks are in
+Section~\ref{sec:numerics}, subsection ``Singular-value checks'' (probes 6
+and 7).
+
+\subsection{Setup and quoted facts}
+
+Fix $s=\sigma_0+i\tau$, $\sigma_0\in(1/2,1]$, $\tau\in\mathbb R$, and set
+$f_s(k):=k^{-s}$ (completely multiplicative, $f_s(1)=1$). Complex scope of
+the quoted machinery: the paper's Thm.~9 and Thm.~12 are stated for
+$f:\mathbb N\to\mathbb C$ (verified verbatim); Lemma~7 is printed over
+$\mathbb R$, but extends to $\mathbb C$ verbatim -- the determinant identity
+is polynomial in the matrix entries (so its validity on $\mathbb R^n$
+extends to $\mathbb C^n$), and the paper itself applies it with
+complex-valued data inside the proof of Thm.~11. We use the complex form
+throughout.
+Write
+\[
+\overline H^{(s)}_n := \overline{A(f_s)}_n = A(f_s) + e_1v^T, \qquad
+v := \mathbf 1 - e_1
+\]
+(plain transpose; the matrix is complex, first row all ones).
+
+\begin{itemize}
+\item $m_s(x) := \sum_{k\le x}\mu(k)k^{-s}$ (the partial sums of
+$1/\zeta(s)$; consistent with the real-$\sigma$ notation $m_\sigma(x)$ of
+Section~\ref{sec:family} when $\tau=0$);
+\item $g_s := (\mu(k)k^{-s})_{k\le n}$, the Dirichlet inverse of $f_s$ (the
+complex extension of the one-line computation in the proof of
+Theorem~\ref{thm:famdet}(a) above: $(\mu f_s * f_s)(n) =
+f_s(n)\sum_{d\mid n}\mu(d) = f_s(n)\delta_{n,1}$);
+\item $w = w_s := (m_s(n)-1,\, m_s(\lfloor n/2\rfloor),\, m_s(\lfloor
+n/3\rfloor),\,\ldots,\, m_s(1))$;
+% unrelated to the scalar $w$ used as a generic zeta-argument elsewhere in
+% this document (e.g.\ "$\operatorname{Re}w=1/2$" in Fact~Z and the proofs
+% of Theorem~\ref{thm:nopower}, Theorem~\ref{thm:geomean}(c)), and to the
+% arithmetic function $g$ of Lemma~\ref{lem:cancel-tilde} (also unrelated
+% to the vector $g_s$ just above).
+\item $K_s := \sum_{t\ge1}|m_s(t)|^2/(t(t+1)) \in (0,\infty)$ (convergent:
+$|m_s(t)|\le Ct^{1-\sigma_0}$ trivially, so terms $\ll t^{-2\sigma_0}$,
+summable for $\sigma_0>1/2$; positive: the $t=1$ term is $1/2$);
+\item $B_{\sigma_0} := \zeta(2\sigma_0)/\zeta(4\sigma_0) =
+\sum_{k\ge1}\mu(k)^2k^{-2\sigma_0}$ (depends on $\operatorname{Re}s$ only).
+\end{itemize}
+
+\begin{fact}[CL$''$]\label{fact:CLpp}
+\emph{(classical; fixed $\tau$.)} $M_\tau(x) := \sum_{k\le x}\mu(k)k^{-i\tau}
+\ll_\tau x\cdot\exp(-c\sqrt{\log x})$. [Zero-free region at bounded height;
+same de la Vall\'ee Poussin--Landau class as Fact~CL$'$; for $\tau=0$ it
+\emph{is} Fact~CL$'$.] \cite{titchmarsh}
+\end{fact}
+
+\begin{fact}[L]\label{fact:L}
+\emph{(classical; PNT-strength.)} For $\tau\ne0$, $m_{1+i\tau}(n) \to
+1/\zeta(1+i\tau) \ne 0$ as $n\to\infty$ (zero-free line). For $\tau=0$,
+$m_1(n) = m(n) \to 0$ (Landau). \cite{titchmarsh}
+\end{fact}
+
+\begin{lemma}[trivial and CL-size bounds on $m_s$]\label{lem:m-s-bounds}
+$|m_s(x)| \le \sum_{k\le x}k^{-\sigma_0} \le 1+x^{1-\sigma_0}/(1-\sigma_0)$
+for $\sigma_0<1$ ($\le 1+\log x$ at $\sigma_0=1$); and via Abel summation
+against Fact~CL$''$ (in the manner of Fact~CL's derivation and the proof of
+Theorem~\ref{thm:famdet}(b) above): $|m_s(x)| \le C_{\tau,\delta}
+x^{1-\sigma_0}\exp(-c_1\sqrt{\log x})$ for $\sigma_0\in[1/2,1-\delta]$; at
+$\sigma_0=1$, $|m_s(x)| \le C_\tau$ (bounded; convergent by Fact~L).
+\end{lemma}
+
+\subsection{The exact inverse}
+
+\begin{lemma}\label{lem:sminverse}
+Suppose $m_s(n)\ne0$. Then $\overline H^{(s)}_n$ is invertible and
+\[
+(\overline H^{(s)}_n)^{-1} = A(g_s) - \frac1{m_s(n)}\,g_sw^T,
+\]
+with $w$ as above. Moreover $\overline H^{(s)}_n g_s = m_s(n)e_1$ (exact),
+and $\overline H^{(s)}_n$ is singular iff $m_s(n)=0$.
+\end{lemma}
+
+\begin{proof}
+For the divisor matrices, $A(f)A(g)=A(f*g)$: entry $(i,j)$ with $j\mid i$ is
+$\sum_{j\mid k\mid i}f(i/k)g(k/j) = \sum_{d\mid(i/j)}f((i/j)/d)g(d) =
+(f*g)(i/j)$, and $0$ otherwise. Since $f_s*(\mu f_s)=\delta$ (complete
+multiplicativity: $\sum_{d\mid n}\mu(d)f_s(d)f_s(n/d) =
+f_s(n)\sum_{d\mid n}\mu(d)$), $A(f_s)^{-1}=A(g_s)$ (the complex extension of
+Theorem~\ref{thm:famdet}(a) above). Sherman--Morrison for $\overline H =
+A+e_1v^T$:
+\[
+\overline H^{-1} = A^{-1} - \frac{A^{-1}e_1\,v^TA^{-1}}{1+v^TA^{-1}e_1},
+\]
+valid iff $1+v^TA^{-1}e_1\ne0$. Here $A^{-1}e_1$ = first column of
+$A(g_s)=g_s$; $(v^TA^{-1})(j) = \sum_{j\mid i,\,i\ge2}g_s(i/j) =
+\sum_{d\le n/j}\mu(d)d^{-s} - \delta_{j1} = m_s(\lfloor n/j\rfloor) -
+\delta_{j1}$, i.e.\ $v^TA^{-1}=w^T$; and $1+v^TA^{-1}e_1 = 1+(m_s(n)-1) =
+m_s(n)$. The identity $\overline H g_s=m_s(n)e_1$ is the row computation
+underlying Fact~G1 above (Section~\ref{sec:family}), with real $\sigma$
+replaced by complex $s$: rows $j\ge2$ contribute $j^{-s}\sum_{d\mid
+j}\mu(d)=0$; row $1$ contributes $\sum_{k\le n}\mu(k)k^{-s}=m_s(n)$; and
+$\det\overline H^{(s)}_n = m_s(n)$ is likewise the complex extension of
+Theorem~\ref{thm:famdet}(a) above.
+\end{proof}
+
+\subsection{Norm estimates}
+
+\begin{lemma}\label{lem:svnorms}
+For $n\ge n_0(s)$:
+\begin{enumerate}
+\item[(a)] $\|g_s\|_2^2 = B_{\sigma_0} + O(n^{1-2\sigma_0})$;
+\item[(b)] $\|A(f_s)\|_2$ and $\|A(g_s)\|_2$ are $\le
+Cn^{(1-\sigma_0)/2+o(1)}$ ($\le n^{o(1)}$ at $\sigma_0=1$);
+\item[(c)] $\|w\|_2^2 = K_s\cdot n\cdot(1+o(1))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_{k\le n}\mu(k)^2k^{-2\sigma_0} = \zeta(2\sigma_0)/\zeta(4\sigma_0)
+- \sum_{k>n} = B_{\sigma_0} + O(n^{1-2\sigma_0})$. (In part (c) below, the
+boundary bracket is $|m_s(n)-1|^2-|m_s(n)|^2 = 1-2\operatorname{Re}m_s(n) =
+O(n^{1-\sigma_0}) = o(n)$.)
+% (c) is unchanged.
+
+(b) $\|\cdot\|_2^2 \le \|\cdot\|_1\|\cdot\|_\infty$. For $A(f_s)$: max row
+absolute sum $= \max_i\sum_{j\mid i}(j/i)^{\sigma_0} = \max_i\sum_{d\mid
+i}d^{-\sigma_0} \le \exp(C\sum_{p\mid i}p^{-\sigma_0}) = n^{o(1)}$; max
+column absolute sum $= \max_j\sum_{d\le n/j}d^{-\sigma_0} \le
+Cn^{1-\sigma_0}$ ($\le 1+\log n$ at $\sigma_0=1$). Same for $A(g_s)$ with
+$|\mu|\le1$.
+
+(c) Write $\|w\|^2 = \bigl(|m_s(n)-1|^2-|m_s(n)|^2\bigr) +
+\sum_{j=1}^n|m_s(\lfloor n/j\rfloor)|^2$, and the first bracket is
+$1-2\operatorname{Re}m_s(n) = O(n^{1-\sigma_0}) = o(n)$. Split the sum at
+$j=\sqrt n$.
+
+For $j\le\sqrt n$: $\lfloor n/j\rfloor\ge\sqrt n$, and by
+Lemma~\ref{lem:m-s-bounds} (trivial form suffices), $|m_s(n/j)|^2 \le
+C(n/j)^{2-2\sigma_0}$, so
+\begin{align*}
+\sum_{j\le\sqrt n} &\le Cn^{2-2\sigma_0}\sum_{j\le\sqrt n}j^{2\sigma_0-2} \le
+C'n^{2-2\sigma_0}\cdot n^{(2\sigma_0-1)/2} \\
+&= C'n^{(3-2\sigma_0)/2} = o(n) \qquad(\text{exponent}<1 \iff \sigma_0>1/2).
+\end{align*}
+
+For $j>\sqrt n$: $t:=\lfloor n/j\rfloor$ ranges over $1\le t\le\sqrt n$ with
+$\#\{j:\lfloor n/j\rfloor=t\} = \lfloor n/t\rfloor-\lfloor n/(t+1)\rfloor =
+n/(t(t+1))+O(1)$; hence
+\[
+\sum_{j>\sqrt n} = n\sum_{t\le\sqrt n}\frac{|m_s(t)|^2}{t(t+1)} +
+O\Bigl(\sum_{t\le\sqrt n}|m_s(t)|^2\Bigr) =
+n\bigl(K_s+O(n^{(1-2\sigma_0)/2})\bigr) + O(n^{(3-2\sigma_0)/2}) =
+K_sn(1+o(1)).
+\]
+\end{proof}
+
+\begin{remark}
+Part (c) uses no cancellation input -- only $\sigma_0>1/2$. The arithmetic
+(Facts~CL$''$/L) enters solely through the size of $|m_s(n)|$ in
+Theorem~\ref{thm:svd} above.
+\end{remark}
+
+The Schur bound of part (b) is correct but far from sharp. The true growth
+of the section norm is known, and quoting it improves every statement of
+this section that consumes part (b) as an upper bound.
+
+\begin{fact}[H; Hilberdink]\label{fact:hilberdink}
+For $\alpha\ge0$ let $\Phi_\alpha(N)$ denote the spectral norm of the
+$N\times N$ lower-triangular section $A_N(k^{-\alpha})$ (equivalently,
+$\Phi_\alpha(N) = \sup_{\|a\|_2=1}(\sum_{n\le N}|b_n|^2)^{1/2}$ with $b_n =
+\sum_{d\mid n}d^{-\alpha}a_{n/d}$ --- the identification is exact since
+$b_n$ for $n\le N$ involves only $a_j$ with $j\le N$, and is
+Hilberdink's own \cite[\S4, eq.~(3.33)]{hilberdink2015}). Then
+\cite[Thm.~3.1]{hilberdink2015} (proofs in \cite{hilberdink2009}):
+\[
+\Phi_1(N) = e^\gamma\log\log N + O(1); \qquad
+\log\Phi_\alpha(N) \asymp \frac{(\log N)^{1-\alpha}}{\log\log N}
+\quad(\tfrac12<\alpha<1);
+\]
+\[
+\log\Phi_{1/2}(N) \sim \Bigl(\frac{\log N}{\log\log N}\Bigr)^{1/2},
+\]
+with the explicit two-sided bounds of \cite[Remark, p.~105]{hilberdink2015}; in
+particular $\Phi_{\sigma_0}(N) = N^{o(1)}$ for every fixed
+$\sigma_0\in[1/2,1]$. The asymptotic constant for $\tfrac12<\alpha<1$ is
+stated open there. (The upper-bound proof uses the prime number theorem;
+this import is classical and is recorded in Table~\ref{tab:ledger}.)
+\end{fact}
+% Input-tier note: the former (2/3,1] range needed NO arithmetic input
+% (Schur + trivial bounds; that elementary proof is preserved in the historical note
+% of the sigma_min proof); Fact H's PNT-strength cost attaches only to the (1/2,2/3]
+% extension. No circularity: the PNT-equivalence corollaries (s=1 condition number;
+% family product) do not route through Fact H -- at sigma_0=1 the Schur bound already
+% gave n^{o(1)}.
+
+\begin{lemma}[domination; improved norm bound]\label{lem:phinorm}
+If $|B_{ij}|\le A_{ij}$ entrywise with $A\ge0$, then $\|B\|_2\le\|A\|_2$
+(for any $x$: $\|Bx\|_2 \le \|A|x|\|_2 \le \|A\|_2\|x\|_2$). Consequently,
+for $s=\sigma_0+i\tau$ with $\sigma_0\in[1/2,1]$: the entries of $A(f_s)$
+and $A(g_s)$ have moduli $(i/j)^{-\sigma_0}$ and
+$|\mu(i/j)|(i/j)^{-\sigma_0}$, both $\le$ the entries of
+$A_n(k^{-\sigma_0})$, whence
+\[
+\|A(f_s)\|_2,\ \|A(g_s)\|_2 \ \le\ \Phi_{\sigma_0}(n) = n^{o(1)}.
+\]
+\end{lemma}
+
+\subsection{Proof of the smallest-singular-value part of
+Theorem~\ref{thm:svd}}
+
+\begin{proof}[Proof (smallest singular value)]
+$\sigma_{\min}(\overline H^{(s)}_n) = \|(\overline H^{(s)}_n)^{-1}\|_2^{-1}$.
+By Lemma~\ref{lem:sminverse}, $(\overline H^{(s)}_n)^{-1} = A(g_s) -
+m_s(n)^{-1}g_sw^T$. The rank-one term has spectral norm exactly
+$\|g_s\|\|w\|/|m_s(n)|$ (for $x,y$ complex, $\|xy^T\|_2 = \|x\|_2\|y\|_2$:
+$xy^T$ maps the unit vector $\bar y/\|y\|$ to $\|y\|x$ and annihilates
+$\{\bar y\}^\perp$). Triangle inequality both ways:
+\[
+\|(\overline H^{(s)}_n)^{-1}\| = \frac{\|g_s\|\|w\|}{|m_s(n)|}(1+O(\theta_n)).
+\]
+Size of $\theta_n$: by Lemma~\ref{lem:phinorm} and
+Lemma~\ref{lem:svnorms}(a),(c), $\theta_n \le
+\Phi_{\sigma_0}(n)\,|m_s(n)|/(c_s\sqrt{n}) =
+|m_s(n)|\,n^{-1/2+o(1)}$. With the trivial $|m_s(n)| \le
+1+n^{1-\sigma_0}/(1-\sigma_0)$ (Lemma~\ref{lem:m-s-bounds}; $\le 1+\log n$
+at $\sigma_0=1$): $\theta_n \le n^{1/2-\sigma_0+o(1)} \to 0$ for every
+fixed $\sigma_0\in(1/2,1]$ --- no cancellation input is needed for
+$\theta_n=o(1)$. (Historical note: with the Schur bound of
+Lemma~\ref{lem:svnorms}(b) in place of Lemma~\ref{lem:phinorm}, the same
+chain gives $\theta_n \le Cn^{1-(3\sigma_0/2)+o(1)}$, which forces
+$\sigma_0>2/3$; Fact~H removes that constraint, and with it the former RH
+hypothesis for $\sigma_0\in(1/2,2/3]$.)
+Invert and insert Lemma~\ref{lem:svnorms}(a),(c).
+\end{proof}
+
+\subsection{Proof of the largest-singular-value part of
+Theorem~\ref{thm:svd}}
+
+\begin{proof}[Proof (largest singular value)]
+$\overline H^{(s)}_n = e_1v^T + A(f_s)$; $\|e_1v^T\| = \|v\| = \sqrt{n-1}$;
+by the triangle inequality and Lemma~\ref{lem:svnorms}(b),
+\[
+|\sigma_{\max}(\overline H^{(s)}_n) - \sqrt{n-1}| \le \|A(f_s)\| \le
+Cn^{(1-\sigma_0)/2+o(1)},
+\]
+improved to $\|A(f_s)\| \le \Phi_{\sigma_0}(n) = n^{o(1)}$ for
+$\sigma_0\in[1/2,1]$ by Lemma~\ref{lem:phinorm}.
+\end{proof}
+
+\subsection{Corollaries}
+
+\begin{corollary}[explicit constants at $s=1$]\label{cor:svsigma1}
+$B_1 = \zeta(2)/\zeta(4) = 15/\pi^2 = 1.519817\ldots$, $K_1 =
+0.546014\ldots$, so
+\[
+\sigma_{\min}(\overline H_n) = \frac{|m(n)|}{\sqrt{B_1K_1}\cdot\sqrt
+n}\cdot(1+o(1)) = \frac{|m(n)|}{0.911\cdot\sqrt n}\cdot(1+o(1)).
+\]
+(Numerical check: Section~\ref{sec:numerics}, subsection ``Singular-value
+checks'', probe6.)
+\end{corollary}
+
+\begin{corollary}[non-normality quantified]\label{cor:nonnormality}
+At $s=1$, combining with Theorem~\ref{thm:main1} ($\lambda_n =
+m(n)(1+o(1))$):
+\[
+\frac{|\lambda_n|}{\sigma_{\min}(\overline H_n)} = \sqrt{B_1K_1\cdot
+n}\cdot(1+o(1))
+\]
+-- the smallest eigenvalue exceeds the smallest singular value by exactly
+the factor $\asymp\sqrt n$.
+\end{corollary}
+
+\begin{corollary}[condition number; PNT]\label{cor:condition}
+By the two halves of Theorem~\ref{thm:svd},
+\[
+\kappa(\overline H^{(s)}_n) := \sigma_{\max}(\overline H^{(s)}_n)/
+\sigma_{\min}(\overline H^{(s)}_n)
+= \sqrt{n-1}\cdot\frac{\|g_s\|\|w\|}{|m_s(n)|}\cdot(1+o(1))
+= n\cdot\frac{\sqrt{B_{\sigma_0}K_s}}{|m_s(n)|}\cdot(1+o(1)).
+\]
+At $s=1$: $\text{PNT} \iff \kappa(\overline H_n)/n\to\infty$ ($m(n)\to0
+\iff$ PNT, Landau); and $\kappa\gtrsim n^2$ infinitely often: at a sign
+change of $m$ (consecutive values of opposite sign),
+$\min(|m(n-1)|,|m(n)|) \le |\mu(n)|/n \le 1/n$, and $m$ changes sign
+infinitely often -- classical oscillation: if $m(x)$ were eventually of one
+sign, Landau's theorem on Mellin transforms of eventually-one-signed
+functions would force the rightmost singularity of $1/(s\zeta(s+1))$ to lie
+on the real axis, contradicting the (complex, non-real) zeros of $\zeta$ --
+the same mechanism family as Theorem~\ref{thm:nopower} above.
+\end{corollary}
+
+\begin{corollary}[the punctured line $\operatorname{Re}s=1$;
+unconditional]\label{cor:puncturedline}
+For fixed $\tau\ne0$:
+\[
+\sigma_{\min}(\overline H^{(1+i\tau)}_n)\cdot\sqrt n \to
+\frac{(B_1K_{1+i\tau})^{-1/2}}{|\zeta(1+i\tau)|} \in (0,\infty),
+\]
+by Theorem~\ref{thm:svd} and Fact~L; while at $\tau=0$,
+$\sigma_{\min}(\overline H_n)\cdot\sqrt n \to 0$ (PNT). \emph{The
+singular-value family detects the pole of $\zeta$ at $s=1$ as the unique
+degeneracy on the line $\operatorname{Re}s=1$.} (All constants finite and
+positive: $K_{1+i\tau}<\infty$ as in Section~\ref{sec:svd} above.)
+\end{corollary}
+
+\subsection{Singular vectors}
+
+Conventions for this and the next two subsections: write the SVD as
+$\overline H^{(s)}_n = U\Sigma V^*$ (conjugate transpose), singular values
+$\varsigma_1\ge\cdots\ge\varsigma_n\ge0$, right singular vectors $v_j$
+(columns of $V$), left $u_j$ (columns of $U$), so $\overline H v_j =
+\varsigma_j u_j$ and $\overline H^* u_j = \varsigma_j v_j$; thus
+$\varsigma_1 = \sigma_{\max}(\overline H^{(s)}_n)$ and $\varsigma_n =
+\sigma_{\min}(\overline H^{(s)}_n)$. Singular vectors are determined up to
+unimodular phase when the singular value is simple; all alignment
+statements below are phase-invariant. Recall $\hat g$, $\hat w$, $\hat t$
+from Section~1.2, $\varepsilon_A := \|A(g_s)\| \le \Phi_{\sigma_0}(n) =
+n^{o(1)}$ (Lemma~\ref{lem:phinorm}), and $\theta_n =
+\varepsilon_A|m_s(n)|/(\|g_s\|\,\|w\|)$.
+
+\begin{lemma}[top-pair alignment]\label{lem:alignment}
+Let $B = \rho\,xy^* + E$ with $\|x\|=\|y\|=1$, $\rho>0$, and
+$\varepsilon := \|E\|_2 \le \rho/2$. Then $\sigma_1(B)\in[\rho-\varepsilon,
+\rho+\varepsilon]$, $\sigma_2(B)\le\varepsilon$, the top singular value is
+simple when $\varepsilon<\rho/2$ (as $\sigma_1-\sigma_2\ge\rho-2\varepsilon
+>0$), and any top singular pair $(u_1,v_1)$ of $B$ satisfies
+\[
+\sin\angle(u_1,x)\le \frac{\varepsilon}{\rho-\varepsilon}\le
+\frac{2\varepsilon}{\rho}, \qquad
+\sin\angle(v_1,y)\le \frac{\varepsilon}{\rho-\varepsilon}\le
+\frac{2\varepsilon}{\rho}.
+\]
+\end{lemma}
+
+\begin{proof}
+Weyl's inequality for singular values gives $|\sigma_j(B)-
+\sigma_j(\rho xy^*)|\le\varepsilon$, with $\sigma_1(\rho xy^*)=\rho$ and
+$\sigma_2(\rho xy^*)=0$. For the angles: $\sigma_1 u_1 = Bv_1 =
+\rho(y^*v_1)x + Ev_1$, so the component of $u_1$ orthogonal to $x$ has
+norm $\le \|Ev_1\|/\sigma_1 \le \varepsilon/(\rho-\varepsilon)$; this is
+$\sin\angle(u_1,x)$. Likewise $\sigma_1 v_1 = B^*u_1 = \bar\rho(x^*u_1)y +
+E^*u_1$ gives the second bound ($\|E^*\|=\|E\|$).
+\end{proof}
+
+\begin{theorem}[minimal pair: M\"obius in, Mertens out]\label{thm:minpair}
+Fix $s$ with $\sigma_0\in(1/2,1]$ and $n\ge n_1(s)$, and suppose
+$m_s(n)\ne0$. Then $\varsigma_n$ is simple, and the associated singular
+pair satisfies, up to unimodular phases,
+\[
+\sin\angle(v_n,\hat g)\le 2\theta_n, \qquad
+\sin\angle(u_n,\hat w)\le 2\theta_n, \qquad
+\theta_n = O\bigl(|m_s(n)|\,n^{-1/2+o(1)}\bigr).
+\]
+Degenerate case: if
+$m_s(n)=0$ then $\varsigma_n=0$ and the alignments are exact ---
+$\ker\overline H = \operatorname{span}(g_s)$ and $\ker\overline H^* =
+\operatorname{span}(\bar w)$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:alignment} to $B := (\overline H^{(s)}_n)^{-1} =
+A(g_s) - m_s(n)^{-1}g_sw^{\mathsf T}$ (Lemma~\ref{lem:sminverse}). The
+rank-one part is $\rho xy^*$ with $\rho = \|g_s\|\,\|w\|/|m_s(n)|$,
+$x = (\text{phase})\cdot\hat g$, $y = (\text{phase})\cdot\hat w$: indeed
+$g_sw^{\mathsf T}z = (w^{\mathsf T}z)g_s = \langle z,\bar w\rangle g_s$, so
+$-m_s(n)^{-1}g_sw^{\mathsf T} = \rho xy^*$ with the phases absorbed. Take
+$E := A(g_s)$, $\varepsilon = \varepsilon_A$; then $\varepsilon/\rho =
+\theta_n = o(1)$ (by the smallest-singular-value part of
+Theorem~\ref{thm:svd}), in particular $\le 1/4$ after enlarging $n_1(s)$
+if necessary; the $\sigma_0>1/2$ boundary is exactly
+that of Theorem~\ref{thm:svd}. Lemma~\ref{lem:alignment} gives:
+$\sigma_1(B)$ simple, with top pair aligned to $(\hat g,\hat w)$ within
+$2\theta_n$. Now if $\overline H = U\Sigma V^*$, then $B = \overline
+H^{-1} = V\Sigma^{-1}U^*$, an SVD of $B$ with singular values
+$1/\varsigma_n \ge \cdots \ge 1/\varsigma_1$; its top left singular vector
+is $v_n$ (the right singular vector of $\overline H$ for $\varsigma_n$)
+and its top right singular vector is $u_n$. Matching
+Lemma~\ref{lem:alignment}'s $(u_1,v_1) = (v_n,u_n)$ yields the two
+alignments, and simplicity of $\sigma_1(B)$ is simplicity of
+$\varsigma_n$.
+
+Degenerate case: $\overline Hg_s = m_s(n)e_1 = 0$ gives $g_s\in
+\ker\overline H$; and $y^{\mathsf T}\overline H = 0 \iff y^{\mathsf T}A =
+-y_1t^{\mathsf T} \iff y^{\mathsf T} = -y_1\,t^{\mathsf T}A^{-1} =
+-y_1w^{\mathsf T}$ (the computation $v^{\mathsf T}A^{-1} = w^{\mathsf T}$
+with $v=t$ from Lemma~\ref{lem:sminverse}'s proof), so $\ker\overline H^*
+= \operatorname{span}(\bar w)$; both kernels are one-dimensional since
+$A$ is invertible and $\overline H$ differs from $A$ by rank one, whence
+$\dim\ker\overline H\le1$.
+\end{proof}
+
+[Numerical check (\texttt{probe8}): $|\langle v_n,\hat g\rangle| =
+1.000000$ ($s=1$, $n=800$ and $1500$; $\theta_n\approx10^{-5}$ there) and
+$0.999823/0.999908$ at $s=0.8+0.5i$; $|\langle u_n,\hat w\rangle| =
+1.000000$ resp.\ $0.999441/0.999705$ --- the errors scale with $|m_s(n)|$
+exactly as $\theta_n$ predicts.]
+
+\begin{theorem}[maximal pair: trivial, arithmetic-free]\label{thm:maxpair}
+Fix $s$ with $\sigma_0\in(0,1]$, $n\ge n_0(s)$. Then $\varsigma_1$ is
+simple and, up to phases,
+\[
+\sin\angle(u_1,e_1)\le \frac{2\|A(f_s)\|}{\sqrt{n-1}} =
+O(n^{-\sigma_0/2+o(1)}), \qquad
+\sin\angle(v_1,\hat t)\le \frac{2\|A(f_s)\|}{\sqrt{n-1}} =
+O(n^{-\sigma_0/2+o(1)}),
+\]
+both improved to $O(n^{-1/2+o(1)})$ for $\sigma_0\in[1/2,1]$
+(Lemma~\ref{lem:phinorm}).
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:alignment} with $B := \overline H = \sqrt{n-1}\,e_1\hat
+t^{\mathsf T} + A(f_s)$ (here $t$ is real, so the rank-one part is
+$\sqrt{n-1}\,e_1\hat t^*$ exactly), $\varepsilon = \|A(f_s)\| \le
+n^{(1-\sigma_0)/2+o(1)}$ (Lemma~\ref{lem:svnorms}(b); its proof --- the
+Schur bound with row sums $n^{o(1)}$ and column sums $\ll n^{1-\sigma_0}$
+--- is valid for all $\sigma_0\in(0,1]$, though it was stated there only
+on $(1/2,1]$; for $\sigma_0\in[1/2,1]$ use $\varepsilon \le
+\Phi_{\sigma_0}(n)$ instead), $\rho = \sqrt{n-1}$, $\varepsilon/\rho =
+O(n^{-\sigma_0/2+o(1)})\to0$.
+\end{proof}
+
+[Numerical check (\texttt{probe8}): alignments $0.998$--$0.9997$,
+improving with $n$.]
+
+\subsection{The shape of the singular spectrum}
+
+\begin{corollary}[exactly one small singular value]\label{cor:onesmall}
+For $\sigma_0\in(1/2,1]$ and $n\ge n_1(s)$:
+$\varsigma_{n-1} \ge 1/\varepsilon_A \ge 1/\Phi_{\sigma_0}(n) =
+n^{-o(1)}$ --- explicitly $\ge \exp(-C(\log n)^{1-\sigma_0}/\log\log n)$
+for $\sigma_0<1$ and $\ge (e^\gamma\log\log n + O(1))^{-1}$ at
+$\sigma_0=1$. In
+particular the singular spectrum has exactly one determinant-scale small
+value, while $\varsigma_n
+\asymp |m_s(n)|/\sqrt n$.
+\end{corollary}
+
+\begin{proof}
+$\sigma_2(B)\le\varepsilon_A$ by Lemma~\ref{lem:alignment}, and
+$\sigma_2(B) = 1/\varsigma_{n-1}$.
+\end{proof}
+
+\begin{corollary}[shape of the singular spectrum]\label{cor:trichotomy}
+For $\sigma_0\in(1/2,1]$ and $n$ large:
+$\varsigma_1 = \sqrt{n-1}(1+o(1))$;
+$\varsigma_j \in [\Phi_{\sigma_0}(n)^{-1},\, \Phi_{\sigma_0}(n)]$
+for $2\le j\le n-1$, a window of quasi-polynomial size
+$\exp(\pm C(\log n)^{1-\sigma_0}/\log\log n)$ for $\sigma_0<1$; and
+$\varsigma_n = |m_s(n)|/\sqrt{B_{\sigma_0}K_sn}
+\cdot(1+o(1))$. At $\sigma_0=1$ the bulk window is
+$e^\gamma\log\log n + O(1)$ and its reciprocal --- in all cases one
+giant value, one determinant-scale value, and $n-2$ values within a
+sub-polynomial ($n^{\pm o(1)}$) window of $1$.
+\end{corollary}
+
+\begin{proof}
+Top: the largest-singular-value part of Theorem~\ref{thm:svd}. Bulk upper:
+$\varsigma_2 \le \sigma_2(\sqrt{n-1}\,e_1\hat t^{\mathsf T}) + \|A(f_s)\|
+= \|A(f_s)\|$ (Weyl). Bulk lower: Corollary~\ref{cor:onesmall}. Bottom:
+the smallest-singular-value part of Theorem~\ref{thm:svd}.
+\end{proof}
+
+[Numerical check (\texttt{probe8b}): at $s=1$, $n=800\to1500$:
+$\varsigma_2 = 2.57\to2.71$, $\varsigma_{n-1} = 0.460\to0.446$,
+$\varsigma_n = 1.3\times10^{-4}\to8.5\times10^{-6}$, $\varsigma_1$
+tracking $\sqrt{n-1}$; complex $s$ similar with $\varsigma_n$ at the
+$|m_s(n)|$ scale ($1.9\times10^{-2}\to1.4\times10^{-2}$).]
+
+\subsection{Near-orthogonality of the minimal pair}
+
+\begin{proposition}\label{prop:orthopair}
+$\langle g_s,\bar w\rangle = M_2^{(s)}(n) - 1$ exactly, where
+$M_2^{(s)}(n) := \sum_{kl\le n}\mu(k)\mu(l)(kl)^{-s}$. Consequently
+\[
+|\langle\hat g,\hat w\rangle| = \frac{|M_2^{(s)}(n)-1|}{\|g_s\|\,\|w\|}
+= (1+o(1))\cdot\frac{|M_2^{(s)}(n)-1|}{\sqrt{B_{\sigma_0}K_s\,n}}
+\;\longrightarrow\;0
+\]
+unconditionally for every $\sigma_0\in(1/2,1]$, by the one-line bound
+\[
+|M_2^{(s)}(n)| \le \sum_{k\le n}k^{-\sigma_0}\,|m_s(\lfloor n/k\rfloor)|
+\le \sum_{k\le n}k^{-\sigma_0}\cdot C(n/k)^{1-\sigma_0}
+= Cn^{1-\sigma_0}\sum_{k\le n}\frac1k \le Cn^{1-\sigma_0}(\log n+1)
+= o(\sqrt n).
+\]
+The rate is $\asymp1/\sqrt n$ exactly whenever $M_2^{(s)}(n)$ converges
+--- at $\sigma_0=1$, for $\sigma_0>1$, and for $\sigma_0>1/2$ under RH;
+unconditionally on $(1/2,1)$ only the $o(1)$ is claimed.
+% sigma_0 > 1/2 unconditionally (false) with an artificial 3/4 threshold.
+\end{proposition}
+
+\begin{proof}[Proof of the identity]
+$\langle g_s,\bar w\rangle = \sum_{k\le n}g_s(k)\,w(k)$ (conjugation of
+the conjugate); the $k=1$ term is $w(1) = m_s(n)-1$, and for $k\ge2$ the
+terms are $\mu(k)k^{-s}m_s(\lfloor n/k\rfloor)$. Hence
+\[
+\langle g_s,\bar w\rangle = \sum_{k\le n}\mu(k)k^{-s}m_s(\lfloor
+n/k\rfloor) - 1 = \sum_{k\le n}\mu(k)k^{-s}\sum_{l\le n/k}\mu(l)l^{-s} - 1
+= M_2^{(s)}(n) - 1. \qedhere
+\]
+\end{proof}
+
+[Numerical check: at $s=1$, $n=1500$ the identity predicts
+$|\langle\hat g,\hat w\rangle| = |M_2(1500)-1|/(\|g\|\,\|w\|) =
+0.9854/(\|g\|\,\|w\|) = 0.0279$; \texttt{probe8} observes $0.0279$ ---
+exact agreement.]
+
+\begin{remark}[non-normality localized]
+At $s=1$ the right singular vector of $\varsigma_n$ and the eigenvector of
+$\lambda_n$ (Theorem~\ref{thm:expansion}) coincide to leading order ---
+both are $\hat g$ plus $o(1)$-rotations --- while the values differ by
+$\Theta(\sqrt n)$ (Corollary~\ref{cor:nonnormality}). The entire
+non-normality of the bottom of the spectrum is carried by the LEFT
+singular vector, which is the nearly-orthogonal Mertens-profile $\hat w$
+(Proposition~\ref{prop:orthopair}). Input M\"obius; eigen-output M\"obius
+again; singular-output Mertens.
+\end{remark}
+
+\begin{remark}[$\sigma_0=0$ excluded, honestly]
+At $\sigma=0$ (Redheffer) the rank-one/triangular gap closes ($\|A(\mathbf
+1)\| \asymp \sqrt n\cdot\mathrm{polylog}$ vs $\rho=\sqrt{n-1}$) and
+Lemma~\ref{lem:alignment} gives nothing; the top singular vector of $R_n$
+is a genuinely hard problem and is the subject of recent literature. Our
+statements are strictly for $\sigma_0>0$ (max pair) and $\sigma_0>1/2$
+(min pair).
+\end{remark}
+
+\subsection{Status map: what extends to complex $\sigma$}
+
+\begin{enumerate}
+\item \textbf{Algebra: verbatim.} Complete multiplicativity is the only
+input; char.\ poly.\ $+$ $d_{nk}(s) = \sum_jT(j,k)j^{-s}$, $\det =
+m_s(n)$, kernel identity, eigencondition series, Sherman--Morrison inverse
+-- all hold for $f_s$, $s\in\mathbb C$ (the paper's theorems are stated for
+$f:\mathbb N\to\mathbb C$).
+\item \textbf{SVD: verbatim for $\operatorname{Re}s\in(1/2,1]$} (this
+section): every norm bound depends only on $\operatorname{Re}s$; $\tau$
+enters only through the values $|m_s(t)|$ inside $K_s$. Verified
+numerically at genuinely complex $s$ (probe7). (Scope note: the
+condition-number equivalence, Corollary~\ref{cor:condition}, quotes the
+two halves of Theorem~\ref{thm:svd} and therefore inherits the same
+$(1/2,1]$ complex-$s$ scope.)
+\item \textbf{Determinants over the half-plane.} $\det\overline H^{(s)}_n$
+= partial sums of $1/\zeta$ at $s$: the matrix family encodes $1/\zeta$
+pointwise on $\operatorname{Re}s>1/2$. Convergence at any single complex
+$s_0$ $\implies$ $\zeta$ zero-free on $\operatorname{Re}s>\operatorname{Re}
+s_0$ (the complex-$s$ extension of Proposition~\ref{prop:vertline}(a)
+above; the proof there used only half-plane convergence theory, which is
+insensitive to $\operatorname{Im}s_0$). Remark-grade (conditional): at a
+simple zero $\rho$ with $\operatorname{Re}\rho>1/2$ one expects
+$\det\overline H^{(\rho)}_n \sim (\log n)/\zeta'(\rho)$ -- zeros of $\zeta$
+become LOG-DIVERGENCE points of the determinant family, with rate encoding
+$\zeta'(\rho)$.
+\item \textbf{Eigenvalues: the mechanism of Theorem~\ref{thm:main1} lives
+only at $s=1$.} For any $s\ne1$ with the determinant convergent,
+$\det\to1/\zeta(s)\ne0$ and there is no determinant-scale eigenvalue; the
+limit-quadratic picture (cf.\ ``Conjectures: the limit law'' at the end of
+Section~\ref{sec:family} above) extends with $z=1/\zeta(s)$ complex
+(palindromic quadratic, reciprocal root pairs -- one root strictly inside
+the disk unless $|{\rm roots}|=1$). The $a$-point obstruction (cf.\ the
+``$a$-point obstruction'' paragraph, end of Section~\ref{sec:family} above)
+persists for $\operatorname{Re}s<1$.
+\item \textbf{The most promising new-theorem target (recorded,
+research-grade): OPEN.} The punctured line $s=1+i\tau$, $\tau\ne0$. There
+the coefficient limits $M_i^{(1+i\tau)}(n) \to \zeta(1+i\tau)^{-i}$ are
+UNCONDITIONAL (zero-free line), and the $a$-point forest thins
+doubly-exponentially near $\operatorname{Re}=1$ (Bohr--Jessen
+large-deviation suppression), so a $\lambda_{\min}\to\lambda_c(1+i\tau)$
+limit law on the punctured line may be provable -- the needed lemma is an
+$a$-point-free region of shape $\operatorname{Re}s>1-c/f(\log t)$ for the
+relevant values. Not pursued here; would be the complex-$s$ analogue of
+Theorem~\ref{thm:main1} sitting just off the critical point.
+\item \textbf{Not covered:} $\operatorname{Re}s\le1/2$ ($K_s$ diverges;
+different regime), and the Redheffer end $\operatorname{Re}s\le1/2$
+generally (rank-one/triangular competition).
+\end{enumerate}
+
+\section{Numerical remarks}\label{sec:numerics}
+
+\subsection{Numerics}
+
+The following two tables record checks of the first- and second-order
+asymptotics of Theorems~\ref{thm:main1} and~\ref{thm:main2}. Table~1
+reproduces the P3 columns of the numerical probe for $\overline{H}_n$:
+$n$, $m(n)$, the computed smallest-modulus eigenvalue $\lambda^*(\overline
+H_n)$, the relative error $\lambda^*/m(n)-1$, and the predicted leading
+correction (second-order term) $M_2(n)-M_1(n)$ from
+Remark~\ref{rem:main1}(2). Table~2 reproduces the G4
+columns of the numerical probe for $\widetilde{H}_n$: $n$, the computed
+smallest-modulus eigenvalue $\eta^*(\widetilde H_n)$, the relative error
+$\eta^*/m(n)-1$, and the predicted value $\widetilde M_2(n)-\widetilde
+M_1(n)$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{P3: $\overline{H}_n$, first- and second-order check.}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $m(n)$ & $\lambda^*(\overline{H}_n)$ & ratio$-1$ & $M_2-M_1$ (pred.) \\
+\midrule
+$1000$    & $+4.411870\times10^{-3}$ & $+4.567995\times10^{-3}$ & $+3.5388\times10^{-2}$ & $+3.3557\times10^{-2}$ \\
+$3000$    & $-1.659655\times10^{-3}$ & $-1.624333\times10^{-3}$ & $-2.1283\times10^{-2}$ & $-2.1938\times10^{-2}$ \\
+$10000$   & $-2.082700\times10^{-3}$ & $-2.036693\times10^{-3}$ & $-2.2090\times10^{-2}$ & $-2.2830\times10^{-2}$ \\
+$30000$   & $+6.224462\times10^{-4}$ & $+6.268164\times10^{-4}$ & $+7.0210\times10^{-3}$ & $+6.9454\times10^{-3}$ \\
+$100000$  & $-4.872276\times10^{-4}$ & $-4.838557\times10^{-4}$ & $-6.9207\times10^{-3}$ & $-6.9984\times10^{-3}$ \\
+$200000$  & $+2.506544\times10^{-5}$ & $+2.511169\times10^{-5}$ & $+1.8453\times10^{-3}$ & $+1.8406\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{G4: $\widetilde{H}_n$, first- and second-order check.}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $\eta^*(\widetilde{H}_n)$ & ratio$-1$ & $\widetilde M_2-\widetilde M_1$ (pred.) \\
+\midrule
+$1000$    & $+4.754322\times10^{-3}$ & $+7.7621\times10^{-2}$ & $+7.3675\times10^{-2}$ \\
+$3000$    & $-1.640472\times10^{-3}$ & $-1.1558\times10^{-2}$ & $-1.2502\times10^{-2}$ \\
+$10000$   & $-2.032311\times10^{-3}$ & $-2.4194\times10^{-2}$ & $-2.5331\times10^{-2}$ \\
+$30000$   & $+6.178659\times10^{-4}$ & $-7.3585\times10^{-3}$ & $-7.3960\times10^{-3}$ \\
+$100000$  & $-4.814943\times10^{-4}$ & $-1.1767\times10^{-2}$ & $-1.1883\times10^{-2}$ \\
+$200000$  & $+2.497981\times10^{-5}$ & $-3.4163\times10^{-3}$ & $-3.4306\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In both tables the ratio$-1$ column tracks the second-order prediction
+closely (agreement to within about $1\%$ at $n=10^5, 2\times10^5$), which is
+consistent with the $O(\varepsilon_n^2)$ remainder identified in
+Remark~\ref{rem:main1}(2). Additional probes (not tabulated) confirmed,
+in exact integer arithmetic, the kernel identity of Lemma~\ref{lem:kernel}
+for $i=0,\ldots,3$ and $j\le 4000$ (item P1); the $i=0$ aggregate identity of
+Lemma~\ref{lem:series} to $10^{-11}$ and the match of $\lambda^*(\overline
+H_n)$ with dense eigensolves to machine precision (items P2, P4); and, for
+the $\widetilde{H}_n$ variant, the pointwise values of the function $g$ used
+in the proof of Lemma~\ref{lem:cancel-tilde} ($g(p)=0$, $g(p^a)=1-a$,
+squarefull support; items G1--G3). Independently of these probes, an exact
+rational-arithmetic reconstruction (Faddeev--LeVerrier over
+$\mathbb{Q}$) confirmed the
+characteristic-polynomial formulas of Facts F1 and F3 -- and hence the
+formula of Lemma~\ref{lem:dtilde} -- coefficient-by-coefficient with zero
+error for $n = 8,\ldots,64$, and $\det = m(n)$ exactly for $n\le 150$ by a
+second, independent elimination algorithm.
+
+\subsection{Eigenvector checks}
+
+The eigenvector results of Sections~\ref{sec:wfunctions}--\ref{sec:disproof}
+were checked against the probe of \texttt{code/out/probe3.txt}, run at
+$n=1500,2500$ (dense eigensolves) together with sieve-based checks up to
+$n=2\times10^5$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{G1--G3: eigenvector-formula and expansion-bound checks.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $\lambda_n$ & $m(n)$ & G1: $\max_j|jv_n(j)-W_j(\lambda_n)|$ & G2: max ratio, E2.1a ($j$) & G3: max ratio, E2.1b ($j$) \\
+\midrule
+$1500$ & $-3.048066\times10^{-4}$ & $-3.002884\times10^{-4}$ & $3.487\times10^{-13}$ & $0.2499$ $(j{=}2)$ & $0.4998$ $(j{=}2)$ \\
+$2500$ & $+4.666349\times10^{-4}$ & $+4.632580\times10^{-4}$ & $4.199\times10^{-13}$ & $0.2501$ $(j{=}2)$ & $0.5002$ $(j{=}2)$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+G1 confirms the $W$-formula of Lemma~\ref{lem:wformula} to machine
+precision. G2 and G3 report the ratio of the left side of (E2.1a), resp.\
+(E2.1b), to its right side, maximized over all $j$; both stay below $1$,
+with the maximum in each case at $j=2$, and the (E2.1a) bound carries about
+$4\times$ headroom. At $n=1500$ the disproof scale is $n|v_n(2)+1/2| =
+0.2285$; at $n=2500$ it is $0.5836$ (Theorem~\ref{thm:disproof} asserts this
+quantity exceeds $1/10$ infinitely often).
+
+G4: $A(2^t) = 2^{t-1}$ was checked exactly for $t=1,\ldots,11$, and
+$T(12,k) = T(18,k) = T(50,k)$ was checked exactly for all $k$
+($A(12)=A(18)=A(50)=8$), confirming Lemma~\ref{lem:siginv} (signature
+invariance) for these examples.
+
+G5: the minimum over squarefree $n\le 2\times10^5$ of
+$2n\cdot\max(|m(n)|,|m(n-1)|)$ is $1.000288$, attained at $n=163829$,
+confirming Lemma~\ref{lem:pair} and showing the constant $1/(2n)$ in that
+lemma is essentially sharp.
+
+\subsection{Redheffer checks}
+
+Table~4 records checks of Theorem~\ref{thm:redheffer} for $R_n$, from
+\texttt{code/out/probe4.txt}: $n$, the predicted leading term $-M(n)/n$, the
+computed product of the small eigenvalues $\Pi_{\rm small}$, and the ratio
+$\Pi_{\rm small}/(-M(n)/n)$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Redheffer checks: product of the small eigenvalues of $R_n$
+vs.\ $-M(n)/n$.}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $-M(n)/n$ & $\Pi_{\rm small}$ & ratio \\
+\midrule
+$1000$    & $-2.000\times10^{-3}$ & $-2.045\times10^{-3}$ & $1.0223$ \\
+$3000$    & $+2.000\times10^{-3}$ & $+2.020\times10^{-3}$ & $1.0099$ \\
+$10000$   & $+2.300\times10^{-3}$ & $+2.309\times10^{-3}$ & $1.0039$ \\
+$30000$   & $-6.000\times10^{-4}$ & $-6.010\times10^{-4}$ & $1.0016$ \\
+$100000$  & $+4.800\times10^{-4}$ & $+4.803\times10^{-4}$ & $1.0006$ \\
+$300000$  & $-7.333\times10^{-4}$ & $-7.335\times10^{-4}$ & $1.0002$ \\
+$1000000$ & $-2.120\times10^{-4}$ & $-2.120\times10^{-4}$ & $1.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ratio column converges to $1$ at the rate predicted by
+Theorem~\ref{thm:redheffer} ($O(\log^2n/n)$). At $n=10^6$, the computed
+dominant eigenvalue is $s_+ = 1006.965$, against the Fact~R2 prediction
+$\approx 1006.99$; and $s_+s_- = -999909.9$ against $-n=-10^6$, a deviation
+of $90.1$ versus $\log^2n\approx190.7$ (Lemma~\ref{lem:dominant-product}).
+The classical Mertens value is $M(10^6)=212$. The minimal-modulus small
+eigenvalue is $\Theta(1)$ and erratic across the grid (moduli ranging
+$0.07$--$0.28$, no visible decay), supporting
+Remark~\ref{rem:redheffer-3} above. A dense cross-check at $n=1000$ was
+inconclusive owing to a numerically defective eigenvalue-$1$ cluster in the
+dense solve; the polynomial route (Fact~R1, Lemma~\ref{lem:redheffer-det})
+was instead validated by the two anchors above ($\det R_n = M(n)$ and
+$s_+s_- \approx -n$).
+
+\subsection{Family checks}
+
+Table~5 records checks of Theorems~\ref{thm:famdet}--\ref{thm:geomean} for
+the interpolating family $\overline H^{(\sigma)}_n$ (Section~\ref{sec:family}),
+from \texttt{code/out/probe5.txt}, at $n=10^6$ for $\sigma\in\{0,0.25,0.5,0.75,0.9,1.0\}$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Family checks: $\overline H^{(\sigma)}_n$ at $n=10^6$, from
+\texttt{code/out/probe5.txt}.}
+\begin{tabular}{rrrrrrr}
+\toprule
+$\sigma$ & $\det=m_\sigma(n)$ & $\min|\lambda|$ & $\Pi_{\rm small}$ &
+ratio$^\dagger$ & geomean $G_n$ & $2^{-(1-\sigma)}$ \\
+\midrule
+$0$    & $+2.120000\times10^{2}$  & $0.1772$ & $-2.120\times10^{-4}$ & $1.0000$ & $0.6250$ & $0.5000$ \\
+$0.25$ & $+5.434756\times10^{0}$  & $0.1720$ & $-1.292\times10^{-4}$ & $1.002$  & $0.6081$ & $0.5946$ \\
+$0.5$  & $-4.773415\times10^{-1}$ & $0.1467$ & $+2.486\times10^{-4}$ & $1.04$   & $0.6306$ & $0.7071$ \\
+$0.75$ & $-2.841367\times10^{-1}$ & $0.2773$ & $+4.432\times10^{-3}$ & $1.97$   & $0.7400$ & $0.8409$ \\
+$0.9$  & $-1.052391\times10^{-1}$ & $0.1199$ & $-4.136\times10^{-4}$ & $-0.16$  & $0.6487$ & $0.9330$ \\
+$1.0$  & $+2.006047\times10^{-4}$ & $0.0002$ & $+4.010\times10^{-6}$ & n/a      & $0.5014$ & $1.0000$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\raggedright\footnotesize $^\dagger$ratio $:=
+\Pi_{\rm small}/(-(1-\sigma)m_\sigma(n)/n^{1-\sigma})$; undefined at
+$\sigma=1$ (denominator $\equiv0$). The $\sigma=0,0.25,0.5$ values are as
+reported in the earlier derivation; the $\sigma=0.75,0.9$ values are computed here
+directly from the $\Pi_{\rm small}$ and $(1-\sigma)m_\sigma/n^{1-\sigma}$
+columns of \texttt{probe5.txt} at the 4-significant-figure precision
+printed there.\par}
+\end{table}
+
+The phase transition at $\sigma=1$ is visible directly in $\min|\lambda|$
+at $n=10^6$: $0.1772, 0.1720, 0.1467, 0.2773, 0.1199$ for
+$\sigma=0,0.25,0.5,0.75,0.9$, against $0.0002$ at $\sigma=1$ -- an
+order-of-magnitude drop exactly at the boundary. The determinant's
+approach to the conjectural limit $1/\zeta(\sigma)$: at $n=10^6$,
+$\det\overline H^{(\sigma)}_n-1/\zeta(\sigma)$ equals $+6.66$, $+0.207$,
+$+6.45\times10^{-3}$, $+8.04\times10^{-4}$ for $\sigma=0.25,0.5,0.75,0.9$
+respectively, shrinking rapidly as $\sigma\to1$ -- illustrating
+Proposition~\ref{prop:vertline} as an encoding
+(Remark~\ref{rem:vertline-scope}), not a proof of convergence. Finally,
+Conjecture~\ref{conj:F6}'s limit law shows numerical agreement building at
+$\sigma=0.9$: $\lambda_{\min} = 0.1218 \to 0.1208 \to 0.1199$ at
+$n=10^4,10^5,10^6$, converging toward $|\lambda_c(0.9)|=0.120340$ (probe5
+reports the modulus $|\lambda_{\min}|$; the signed value is
+$\lambda_c(0.9)=-0.120340$).
+
+\subsection{Singular-value checks}
+
+Table~6 records checks of Theorem~\ref{thm:svd} (real $s=\sigma_0$), from
+\texttt{code/out/probe6.txt}: at $\sigma_0=1$, $n$, the computed
+$\sigma_{\max}(\overline H_n)$ against $\sqrt{n-1}$, the computed
+$\sigma_{\min}(\overline H_n)$ against the prediction of
+Corollary~\ref{cor:svsigma1}, and $\|w\|^2/(K_1n)$
+(Lemma~\ref{lem:svnorms}(c)). probe6 reports $K_1=0.546014$ and
+$\|g\|^2\to1.519818$, matching $B_1=1.519817\ldots$ of
+Corollary~\ref{cor:svsigma1} to the digits shown.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Singular-value checks at $\sigma_0=1$ ($K_1=0.546014$,
+$\|g\|^2\to1.519818$), from \texttt{code/out/probe6.txt}.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $\sigma_{\max}$ & $\sqrt{n-1}$ & ratio & $\sigma_{\min}$ & predicted & ratio & $\|w\|^2/(K_1n)$ \\
+\midrule
+$500$  & $22.4270$ & $22.3383$ & $1.0040$ & $4.175960\times10^{-4}$ & $4.183125\times10^{-4}$ & $0.9983$ & $1.0043$ \\
+$1000$ & $31.6699$ & $31.6070$ & $1.0020$ & $1.530318\times10^{-4}$ & $1.531529\times10^{-4}$ & $0.9992$ & $1.0020$ \\
+$2000$ & $44.7548$ & $44.7102$ & $1.0010$ & $8.144776\times10^{-5}$ & $8.148309\times10^{-5}$ & $0.9996$ & $1.0011$ \\
+$3000$ & $54.7996$ & $54.7631$ & $1.0007$ & $3.325480\times10^{-5}$ & $3.326287\times10^{-5}$ & $0.9998$ & $1.0006$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At $\sigma_0=0.75$ ($K_{0.75}=0.543694$, $\|g\|^2\to2.173254$) the
+analogous $\sigma_{\min}$ ratio runs
+\[
+1.0104,\ 1.0078,\ 1.0057,\ 1.0048 \qquad (n=500,1000,2000,3000),
+\]
+consistent with Theorem~\ref{thm:svd}'s $\sigma_0\in(1/2,1]$ scope, with
+visibly slower convergence than at $\sigma_0=1$, as expected from
+$\theta_n \ll |m_s(n)|\,n^{-1/2+o(1)}$.
+
+Table~7 records the complex-$s$ checks from \texttt{code/out/probe7.txt}:
+$\sigma_{\max}(\overline H^{(s)}_n)/\sqrt{n-1}$, $\sigma_{\min}(\overline
+H^{(s)}_n)$ against the Theorem~\ref{thm:svd} prediction, and the ratio, at
+three genuinely complex values of $s$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Singular-value checks at complex $s$, from
+\texttt{code/out/probe7.txt}.}
+\begin{tabular}{lrrrrr}
+\toprule
+$s$ & $n$ & $\sigma_{\max}/\sqrt{n-1}$ & $\sigma_{\min}$ & predicted & ratio \\
+\midrule
+\multicolumn{6}{l}{$s=1+i$: $K_s=0.822923$, $B_{\sigma_0}=1.519818$} \\
+ & $1000$ & $1.0013$ & $2.582249\times10^{-2}$ & $2.583863\times10^{-2}$ & $0.9994$ \\
+ & $2000$ & $1.0007$ & $1.821385\times10^{-2}$ & $1.821949\times10^{-2}$ & $0.9997$ \\
+\multicolumn{6}{l}{$s=0.8+0.5i$: $K_s=0.632423$, $B_{\sigma_0}=1.959049$} \\
+ & $1000$ & $1.0020$ & $1.701687\times10^{-2}$ & $1.696618\times10^{-2}$ & $1.0030$ \\
+ & $2000$ & $1.0010$ & $1.211805\times10^{-2}$ & $1.209200\times10^{-2}$ & $1.0022$ \\
+\multicolumn{6}{l}{$s=0.75-2i$: $K_s=1.519278$, $B_{\sigma_0}=2.173254$} \\
+ & $1000$ & $1.0010$ & $2.837098\times10^{-2}$ & $2.812976\times10^{-2}$ & $1.0086$ \\
+ & $2000$ & $1.0005$ & $1.975334\times10^{-2}$ & $1.963174\times10^{-2}$ & $1.0062$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $s=1+i$, $\sigma_{\min}(\overline H^{(1+i)}_n)\cdot\sqrt n$ equals
+$0.817$ ($n=1000$) and $0.814$ ($n=2000$), visibly approaching a nonzero
+limit rather than decaying to $0$ -- Corollary~\ref{cor:puncturedline} (the
+punctured-line law) directly visible in the data, in contrast to the
+$\tau=0$ column of Table~6, where $\sigma_{\min}(\overline
+H_n)\cdot\sqrt n\to0$.
+
+\paragraph{Singular vectors and spectrum shape.} The alignment predictions
+of Theorems~\ref{thm:minpair}--\ref{thm:maxpair} and the trichotomy of
+Corollary~\ref{cor:trichotomy} (\texttt{probe8}, \texttt{probe8b}; dense
+SVD with vectors):
+
+\begin{center}\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+$s$ & $n$ & $|\langle v_n,\hat g\rangle|$ & $|\langle u_n,\hat w\rangle|$
+& $|\langle v_1,\hat t\rangle|$ & $|\langle u_1,e_1\rangle|$
+& $|\langle\hat g,\hat w\rangle|$ \\
+\midrule
+$1$        & $800$  & $1.000000$ & $1.000000$ & $0.999360$ & $0.998138$ & $0.0386$ \\
+$1$        & $1500$ & $1.000000$ & $1.000000$ & $0.999662$ & $0.999003$ & $0.0279$ \\
+$0.8{+}0.5i$ & $800$  & $0.999823$ & $0.999441$ & $0.999379$ & $0.998062$ & $0.0434$ \\
+$0.8{+}0.5i$ & $1500$ & $0.999908$ & $0.999705$ & $0.999669$ & $0.998969$ & $0.0326$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\scriptsize
+\begin{tabular}{llcccc}
+\toprule
+$s$ & $n$ & $\varsigma_1$ ($\sqrt{n-1}$) & $\varsigma_2$ &
+$\varsigma_{n-1}$ & $\varsigma_n$ \\
+\midrule
+$1$ & $800$  & $28.34$ ($28.27$) & $2.572$ & $0.4596$ & $1.34\times10^{-4}$ \\
+$1$ & $1500$ & $38.77$ ($38.72$) & $2.705$ & $0.4457$ & $8.51\times10^{-6}$ \\
+$0.8{+}0.5i$ & $800$  & $28.34$ ($28.27$) & $3.377$ & $0.3836$ & $1.90\times10^{-2}$ \\
+$0.8{+}0.5i$ & $1500$ & $38.77$ ($38.72$) & $3.604$ & $0.3668$ & $1.37\times10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final column of the first table is the near-orthogonality of
+Proposition~\ref{prop:orthopair}: at $s=1$, $n=1500$ the exact identity
+predicts $0.9854/(\|g\|\,\|w\|) = 0.0279$, and $0.0279$ is observed ---
+exact agreement.
+
+\subsection{Final remarks}
+
+Table~8 records, for each ingredient of the proof, where it comes from and
+its status.
+
+\begin{table}[p]
+\centering
+\scriptsize
+\caption{What is used from where.}\label{tab:ledger}
+\begin{tabular}{p{0.44\textwidth}p{0.28\textwidth}p{0.20\textwidth}}
+\toprule
+Ingredient & Source & Status \\
+\midrule
+char.\ poly.\ of $\overline{H}_n$, $d_{nk}$ formula & paper Thm.\ 9--10 ($f=h$) & quoted (F1) \\[2pt]
+char.\ poly.\ of $\widetilde{H}_n$: existence, $\beta(n)$ cutoff & paper Thm.\ 11 ($f=h$) & quoted (F3) \\[2pt]
+$\widetilde d_{nk}$ closed form (Lemma~\ref{lem:dtilde}) & this note (cycle expansion) & proved; exact check \\[2pt]
+$\det = m(n)$ & paper Lemma 7 & quoted (F2) \\[2pt]
+kernel identity (Lemma~\ref{lem:kernel}) & this note & proved; [numerics: P1] \\[2pt]
+series eigencondition (Lemmas~\ref{lem:series},~\ref{lem:series-tilde}) & this note & proved; [numerics: P2--P4, G3] \\[2pt]
+trivial bound (Lemmas~\ref{lem:trivial},~\ref{lem:trivial-tilde}) & Mertens/Rosser--Schoenfeld & proved \\[2pt]
+$m(x) \ll \exp(-c_0\sqrt{\log x})$ & classical $M(x)$ bound + tail Abel summation (Fact CL) & cited + derived \\[2pt]
+$M_2$, $\widetilde M_2$ bounds (Lemmas~\ref{lem:cancel},~\ref{lem:cancel-tilde}) & this note (hyperbola method) & proved; [numerics: P3, G4] \\[2pt]
+Rouch\'e localization (Lemma~\ref{lem:rouche}) & this note & proved \\[2pt]
+eigenvector formula (Fact~V) & paper Thm.\ 12 ($f=h$), proved there & quoted \\[2pt]
+$\lambda_n$ real/simple/$=m(n)(1+o(1))$ & Theorem~\ref{thm:main1} above & proved above \\[2pt]
+kernel identity per $j$ (Lemma~\ref{lem:taylor}a) & Lemma~\ref{lem:kernel} above & proved above \\[2pt]
+signature invariance (Lemma~\ref{lem:siginv}) & this note & proved \\[2pt]
+$W$-formula (Lemma~\ref{lem:wformula}) & this note (Fact~V + simplicity) & proved; numerics G1 \\[2pt]
+Taylor bounds (Lemma~\ref{lem:taylor}c) & this note & proved; numerics G2/G3 \\[2pt]
+two-term expansion (Theorem~\ref{thm:expansion}) & this note & proved; numerics G2 \\[2pt]
+pair lemma (Lemma~\ref{lem:pair}) & this note (elementary) & proved; numerics G5 \\[2pt]
+disproof (Theorem~\ref{thm:disproof}) & this note & proved \\[2pt]
+no-power-better-than-$1/2$ (Theorem~\ref{thm:nopower}) & this note + Fact~Z & proved \\[2pt]
+$\zeta$ has nontrivial zeros (Fact~Z) & classical & cited \\[2pt]
+char.\ poly.\ of $R_n$, $c_{nk}=\sum T(j,k)$ & paper Thm.\ 8 (Barrett et al.) & quoted (R1) \\[2pt]
+dominant eigenvalues $s_\pm$ & Barrett--Jarvis (paper's (5)) & quoted (R2) \\[2pt]
+kernel identity, $i=0$ (reused) & Lemma~\ref{lem:kernel} above & proved above \\[2pt]
+$Q_R(0)=\pm M(n)$, $\det R_n=M(n)$ (Lemma~\ref{lem:redheffer-det}) & this note & proved; probe4 \\[2pt]
+$s_+s_- = -n+O(\log^2n)$ (Lemma~\ref{lem:dominant-product}) & this note & proved; probe4 \\[2pt]
+product theorem + corollaries (Theorem~\ref{thm:redheffer}) & this note & proved; probe4 \\[2pt]
+Vaughan bounds (Remark~\ref{rem:redheffer-3} only) & Vaughan I/II \cite{vaughanI,vaughanII} & cited, not used in proofs \\[2pt]
+char.\ poly.\ + $d_{nk}(\sigma)$ identification & paper Thm.\ 9 + Thm.\ 12 proof ($f=f_\sigma$) & quoted (G1; same scope as Fact~F1, verified) \\[2pt]
+$\det = \sum g_\sigma$ & paper Lemma 7 & quoted (G2) \\[2pt]
+Dirichlet inverse $\mu f$ (Thm.~\ref{thm:famdet}a) & this note (one line) & proved \\[2pt]
+$M(x) \ll x e^{-c\sqrt{\log x}}$ & classical (Fact~CL$'$) & cited \\[2pt]
+$m_\sigma$ bound (Thm.~\ref{thm:famdet}b) & this note (Abel + split) & proved \\[2pt]
+Rankin bound (Lemma~\ref{lem:rankin}) & this note & proved \\[2pt]
+dominant pair (Thm.~\ref{thm:famdom}) & this note (3 Rouch\'e circles) & proved; probe5 \\[2pt]
+$Q_\sigma(0)=\pm m_\sigma$ (Lemma~\ref{lem:famdet0}) & this note (cf.\ Lemma~\ref{lem:kernel} and the proof of Lemma~\ref{lem:redheffer-det}) & proved \\[2pt]
+product + PNT $\iff$ (Thm.~\ref{thm:family}) & this note + Landau equivalence & proved; probe5 \\[2pt]
+geometric mean + kink (Thm.~\ref{thm:geomean}) & this note (+ Littlewood/RH statements cited; (c) via the Thm.~\ref{thm:nopower} mechanism) & proved as stated; probe5 \\[2pt]
+limit law (Conj.~\ref{conj:F6}, Conj.~\ref{conj:F7}) & conjectures + probe5 & OPEN; obstruction named \\[2pt]
+$A(f)A(g)=A(f*g)$; inverse; SM formula (Lemma~\ref{lem:sminverse}) & this note (Section~\ref{sec:svd}) & proved \\[2pt]
+$\overline H^{(s)}_ng_s=m_s(n)e_1$; $\det=m_s(n)$, complex & Fact~G1 row computation / Thm.~\ref{thm:famdet}(a), complex-verbatim & proved (Lemma~\ref{lem:sminverse}) \\[2pt]
+norm estimates (Lemma~\ref{lem:svnorms}) & this note (Section~\ref{sec:svd}) & proved (no cancellation input for (c)) \\[2pt]
+$\Phi_\alpha(N)$ growth (Fact~\ref{fact:hilberdink}); section-norm improvement (Lemma~\ref{lem:phinorm}) & Hilberdink \cite{hilberdink2015,hilberdink2009} + one-line domination & cited (classical; upper bound uses PNT) + proved \\[2pt]
+$M_\tau(x)$ bound (Fact~CL$''$) & classical & cited \\[2pt]
+$m_{1+i\tau}\to1/\zeta(1+i\tau)$ (Fact~L) & classical (PNT-strength) & cited \\[2pt]
+$\sigma_{\min}$, $\sigma_{\max}$ (Theorem~\ref{thm:svd}) & this note (Section~\ref{sec:svd}) & proved; probe6 + probe7 \\[2pt]
+punctured-line corollary (Corollary~\ref{cor:puncturedline}) & this note (Section~\ref{sec:svd}) & proved (given Fact~L) \\[2pt]
+complex-$s$ status map (Section~\ref{sec:svd}, ``Status map'') & this note & assessment; item 5 OPEN \\[2pt]
+alignment lemma (Lemma~\ref{lem:alignment}) & this note (Weyl + two lines) & proved \\[2pt]
+minimal singular pair (Theorem~\ref{thm:minpair}, incl.\ $m_s(n)=0$ exact kernels) & this note & proved; probe8 \\[2pt]
+maximal singular pair (Theorem~\ref{thm:maxpair}) & this note & proved; probe8 \\[2pt]
+one small singular value; trichotomy (Corollaries~\ref{cor:onesmall}--\ref{cor:trichotomy}) & this note (Weyl) & proved; probe8b \\[2pt]
+exact identity $\langle g_s,\bar w\rangle = M_2^{(s)}(n)-1$; near-orthogonality (Proposition~\ref{prop:orthopair}) & this note & proved; probe8 exact match $0.0279$ \\[2pt]
+$M_2^{(s)}(n) = o(\sqrt n)$, all $\sigma_0\in(1/2,1]$ & this note (one-line convolution bound) & proved \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{remark}
+The following are open write-up chores, not mathematical gaps: finalize the
+Fact~CL citation formatting (verify the Lee--Leong reference details;
+Walfisz for the stronger rate); state an explicit value of $n_0$ if an
+effective version of Theorem~\ref{thm:main1} is wanted (see the effectivity
+remark after Theorem~\ref{thm:main1} -- the as-proved thresholds are
+astronomical). The results of this paper have been checked against exact
+and high-precision numerical computations; the corresponding scripts and
+their outputs accompany this repository under \texttt{code/}.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{kline2020}
+J.~Kline,
+\emph{On the eigenstructure of sparse matrices related to the prime number theorem},
+Linear Algebra Appl.\ 584 (2020) 409--430.
+
+\bibitem{walfisz}
+A.~Walfisz,
+\emph{Weylsche Exponentialsummen in der neueren Zahlentheorie},
+VEB Deutscher Verlag der Wissenschaften, Berlin, 1963.
+
+\bibitem{leeleong}
+E.~S.~Lee, N.~Leong,
+\emph{New explicit bounds for Mertens function and the reciprocal of the Riemann zeta-function},
+arXiv:2208.06141 (2022).
+
+\bibitem{rosser}
+J.B.~Rosser, L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J.\ Math.\ 6 (1962) 64--94.
+
+\bibitem{hilberdink2009}
+T.~Hilberdink,
+\emph{An arithmetical mapping and applications to $\Omega$-results for the
+Riemann zeta function},
+Acta Arith.\ 139 (2009) 341--367.
+
+\bibitem{hilberdink2015}
+T.~Hilberdink,
+\emph{Multiplicative Toeplitz matrices and the Riemann zeta function},
+in: K.~Bringmann, Y.~Bugeaud, T.~Hilberdink, J.~Sander,
+\emph{Four Faces of Number Theory}, EMS Series of Lectures in Mathematics,
+European Mathematical Society, Z\"urich, 2015, pp.~77--122.
+
+\bibitem{titchmarsh}
+E.~C.~Titchmarsh,
+\emph{The Theory of the Riemann Zeta-function}, 2nd ed.\ (revised by
+D.~R.~Heath-Brown),
+Oxford University Press, 1986.
+
+\bibitem{hardy}
+G.~H.~Hardy,
+\emph{Sur les z\'eros de la fonction $\zeta(s)$ de Riemann},
+C.~R.\ Acad.\ Sci.\ Paris 158 (1914) 1012--1014.
+
+\bibitem{bfp}
+W.~W.~Barrett, R.~W.~Forcade, A.~D.~Pollington,
+\emph{On the spectral radius of a (0,1) matrix related to Mertens' function},
+Linear Algebra Appl.\ 107 (1988) 151--159.
+
+\bibitem{barrettjarvis}
+W.~W.~Barrett, T.~J.~Jarvis,
+\emph{Spectral properties of a matrix of Redheffer},
+Linear Algebra Appl.\ 162 (1992) 673--683.
+
+\bibitem{cardon}
+D.~A.~Cardon,
+\emph{Matrices related to Dirichlet series},
+J.\ Number Theory 130 (1) (2010) 27--39.
+
+\bibitem{vaughanI}
+R.~Vaughan,
+\emph{On the eigenvalues of Redheffer's matrix, I}, in: Number Theory With
+an Emphasis on the Markoff Spectrum, Taylor \& Francis, 1993, pp.\ 283--296.
+
+\bibitem{vaughanII}
+R.~Vaughan,
+\emph{On the eigenvalues of Redheffer's matrix, II},
+J.\ Aust.\ Math.\ Soc.\ 60 (2) (1996) 260--273.
+
+\end{thebibliography}
+
+\end{document}
