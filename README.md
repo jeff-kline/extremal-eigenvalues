@@ -164,6 +164,37 @@ the Redheffer product (probe4), the `σ`-family (probe5), the singular values
 Saved reference outputs are in `code/out/`. The numerics **verify**; they do
 not prove — a zero of `ζ` at large height is invisible at any computable `n`.
 
+## How to cite
+
+This is an unpublished manuscript; cite the repository and PDF directly.
+
+```bibtex
+@misc{kline2026extremal,
+  author = {Kline, Jeffery},
+  title  = {Extremal eigenvalues and singular values of sparse matrices
+            related to the prime number theorem},
+  year   = {2026},
+  note   = {Unpublished manuscript},
+  howpublished = {\url{https://github.com/jeff-kline/extremal-eigenvalues}}
+}
+```
+
+The two conjectures settled here originate in J. Kline, *On the
+eigenstructure of sparse matrices related to the prime number theorem*,
+Linear Algebra Appl. **584** (2020) 409–430:
+
+```bibtex
+@article{kline2020eigenstructure,
+  author  = {Kline, Jeffery},
+  title   = {On the eigenstructure of sparse matrices related to the prime
+             number theorem},
+  journal = {Linear Algebra and its Applications},
+  volume  = {584},
+  pages   = {409--430},
+  year    = {2020}
+}
+```
+
 ## License
 
 Copyright (C) 2026 Jeffery Kline. Released under the GNU General Public
