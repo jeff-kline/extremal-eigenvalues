@@ -14,8 +14,10 @@ introduces a one-parameter interpolating family with a phase transition at
 at complex parameter, quantifies the matrices' non-normality, derives several
 new equivalences to the prime number theorem, proves an exact inner-product
 identity, and delimits precisely what this matrix-analytic method can and
-cannot establish (the `λ = 0` boundary of an underlying resolvent, with a
-named obstruction beyond it). It also transfers the extreme-singular-value
+cannot establish — twice over: at the `λ = 0` boundary of an underlying
+resolvent, with a named obstruction beyond it, and on the singular side, where
+a Liouville twist renders the entire singular spectrum blind to the signs of
+`μ`, leaving the all-ones row as the only channel that sees them. It also transfers the extreme-singular-value
 mechanism to every fixed nonprincipal Dirichlet character; quadratic
 characters of odd prime conductor give an infinite family whose normalized
 condition-number constants recover `L(1,χ)` and hence quadratic
@@ -189,14 +191,17 @@ python3 -m venv .venv
 .venv/bin/python code/probe1.py     # ~15 s; prints PASS lines and the P3–P5 tables
 ```
 
-The ten probes—`code/probe1.py`–`probe8.py`, `probe8b.py`, and `probe9.py`—guard,
-respectively: the smallest-eigenvalue
+The eleven probes—`code/probe1.py`–`probe8.py`, `probe8b.py`, `probe9.py`, and
+`probe10.py`—guard, respectively: the smallest-eigenvalue
 asymptotics (probe1/probe2), the corrected eigenvector expansion (probe3),
 the Redheffer product (probe4), the `σ`-family (probe5), the singular values
-(probe6/probe7), the singular vectors and identities (probe8/probe8b), and
+(probe6/probe7), the singular vectors and identities (probe8/probe8b),
 the fixed Dirichlet-character determinant/inverse identities, quadratic
 smallest-singular-value prediction, and a nonreal-character extreme-value/minimal-pair/C10
-control (probe9).
+control (probe9), and the Liouville-twist obstruction, the divisor/squarefree
+reciprocity, the surviving all-ones-row channel, and the calibration of `K_s`
+(probe10). `code/run_all.py` re-runs all eleven and checks them against the
+saved reference outputs.
 Saved reference outputs are in `code/out/`. The numerics **verify**; they do
 not prove — a zero of `ζ` at large height is invisible at any computable `n`.
 
