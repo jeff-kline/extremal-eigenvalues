@@ -37,50 +37,56 @@ to the prime number theorem}
 \maketitle
 
 \begin{abstract}
-Let $m(n) := \sum_{k\le n}\mu(k)/k$. We prove the first conjecture of
-Kline (Linear Algebra Appl.\ 584 (2020) 409--430): the sparse matrices
-$\overline{H}_n$ and $\widetilde{H}_n$ introduced there, whose determinants
-both equal $m(n)$, each have a unique smallest-modulus eigenvalue; it is
-real, simple, and equal to $m(n)\bigl(1+O(\exp(-c\sqrt{\log n}))\bigr)$ ---
-the smallest eigenvalue is asymptotic to the determinant, with an explicit
-rate. The paper's second conjecture, $v_n(i) = \mu(i)/i + o(1/n)$ for the
-associated eigenvector, is false as stated --- the error at $i=2$ has order
-$|m(n)|$, and no bound $O(n^{-\theta})$ with $\theta>1/2$ can hold --- and
-we prove the correct replacement, the two-term expansion
+Let $m(n) := \sum_{k\le n}\mu(k)/k$. We prove the first conjecture of Kline
+(Linear Algebra Appl.\ 584 (2020) 409--430): the sparse matrices
+$\overline{H}_n$ and $\widetilde{H}_n$ introduced there, both of determinant
+$m(n)$, each have a unique smallest-modulus eigenvalue, and it is real, simple,
+and $m(n)\bigl(1+O(\exp(-c\sqrt{\log n}))\bigr)$ --- asymptotic to the
+determinant, with an explicit rate. The second conjecture,
+$v_n(i)=\mu(i)/i+o(1/n)$, is false: the error at $i=2$ has order $|m(n)|$, so no
+bound $O(n^{-\theta})$ with $\theta>1/2$ holds. We prove the correct replacement
 $j\,v_n(j) = \mu(j) + \lambda_n[(\mu*\mu)(j)-\mu(j)] +
-O(\lambda_n^2(\log_2 2j)^2 A(j))$, $A(j)$ the number of ordered
-factorizations of $j$. Both matrices embed in the one-parameter family
-$\overline H^{(\sigma)}_n := \overline{A(k^{-\sigma})}_n$ interpolating the
-classical Redheffer matrix ($\sigma=0$, determinant the Mertens function);
-the determinant-scale eigenvalue is precisely the boundary phenomenon
-$\sigma=1$ of this family, while for every $\sigma\in[0,1)$ the
-\emph{product} of the small eigenvalues tends to $0$ at the scale
-$(1-\sigma)m_\sigma(n)/n^{1-\sigma}$, and ``product $\to 0$'' is equivalent
-to the prime number theorem at each fixed $\sigma$. For complex parameter
-$s$ with $\operatorname{Re}s\in(1/2,1]$ we determine both extreme singular
-values, $\sigma_{\max}(\overline H^{(s)}_n)\sim\sqrt{n-1}$ and
+O(\lambda_n^2(\log_2 2j)^2 A(j))$, with $A(j)$ the number of ordered
+factorizations of $j$. Both matrices embed in the family
+$\overline H^{(\sigma)}_n := \overline{A(k^{-\sigma})}_n$, which interpolates
+the classical Redheffer matrix at $\sigma=0$: the determinant-scale eigenvalue
+is the boundary phenomenon at $\sigma=1$, while for each fixed
+$\sigma\in[0,1)$ the \emph{product} of the small eigenvalues tends to $0$ at
+scale $(1-\sigma)m_\sigma(n)/n^{1-\sigma}$, and ``product $\to 0$'' is
+equivalent to the prime number theorem. For complex $s$ with
+$\operatorname{Re}s\in(1/2,1]$ we determine both extreme singular values,
+$\sigma_{\max}(\overline H^{(s)}_n)\sim\sqrt{n-1}$ and
 $\sigma_{\min}(\overline H^{(s)}_n)\asymp|m_s(n)|/\sqrt{n}$ with explicit
-constant, together with their singular vectors --- the minimal pair is
-asymptotically the M\"obius vector on the right and the Mertens-profile
-vector on the left --- quantifying the non-normality (a $\Theta(\sqrt n)$
-gap between smallest eigenvalue and smallest singular value) and yielding
-a further prime-number-theorem equivalence via the condition number.  The
-same rank-one mechanism transfers to every fixed nonprincipal Dirichlet
-character $\chi$: for the all-ones-row modification built from
-$f_\chi(k)=\chi(k)/k$, we determine both extreme singular values and vectors
-and prove
-$\kappa(\overline H^{(\chi)}_n)/n\to
-|L(1,\chi)|\sqrt{B_\chi K_\chi}$.  Quadratic characters of odd prime
-conductor give a certified infinite family; after dividing $\kappa/n$ by the
-explicitly defined $\sqrt{B_\chi K_\chi}$, the normalized limit yields
-$L(1,\chi)$ and hence quadratic class-number/regulator data.  The zeta- and $L$-function
-inputs throughout are classical, of de la Vall\'ee
-Poussin--Landau strength; the one modern import is a section-norm theorem
-of Hilberdink, itself resting on the same classical inputs. We also
-delimit the method: the provable statements are exactly
-those attached to the point $\lambda=0$ of an underlying resolvent family
-$(\zeta-1)/(\lambda-\zeta)$, and we record the obstruction, via the value
-distribution of $\zeta$, to any statement beyond that point.
+constant, and their singular vectors --- the minimal pair is asymptotically
+M\"obius on the right, Mertens-profile on the left --- quantifying
+non-normality through a $\Theta(\sqrt n)$ gap between smallest eigenvalue and
+smallest singular value, and yielding a further prime-number-theorem
+equivalence via the condition number. The mechanism transfers to every fixed
+nonprincipal Dirichlet character $\chi$:
+$\kappa(\overline H^{(\chi)}_n)/n\to|L(1,\chi)|\sqrt{B_\chi K_\chi}$, with
+quadratic characters of odd prime conductor giving a certified infinite family
+whose normalized constants recover $L(1,\chi)$, hence class-number/regulator
+data.
+
+We delimit the method twice. The provable statements are exactly those attached
+to the point $\lambda=0$ of an underlying resolvent family
+$(\zeta-1)/(\lambda-\zeta)$, and we record the obstruction beyond that point via
+the value distribution of $\zeta$. On the singular side, the M\"obius divisor
+matrix $A(\mu k^{-s})_n$ --- the inverse of the unmodified $A(k^{-s})_n$ --- is
+unitarily equivalent to the squarefree-indicator matrix, twisting by the
+Liouville function being a diagonal similarity, orthogonal at real $s$; a
+reciprocity identity then pairs the singular values of $A(k^{-s})_n$ with those
+of the squarefree matrix in reverse order. Both spectra are therefore computed
+from the squarefree indicator and $\operatorname{Re}s$ alone, and are blind to
+the \emph{signs} of $\mu$; the all-ones row is the unique channel through which
+that cancellation enters. Averaging over the group of unimodular completely
+multiplicative twists calibrates the constant $K_s$ above: its Haar mean is
+$\zeta(2\sigma+1)/\zeta(4\sigma+2)$, while every twist obeys an absolute floor
+of $1/2$, and the arithmetic value at $\tau=0$ lies within $8\%$ of that floor
+on the scale of the mean --- though, for $\sigma<1$, it is not the minimum. The
+zeta- and $L$-function inputs are classical, of de la Vall\'ee
+Poussin--Landau strength; the one modern import is a section-norm theorem of
+Hilberdink.
 \end{abstract}
 
 \section{Introduction and statement of results}
@@ -2682,6 +2688,405 @@ for real characters, the exceptional-zero/Siegel regime.  None of that
 uniformity is used above.
 \end{remark}
 
+\section{What the singular spectrum cannot see: a Liouville-twist
+obstruction}\label{sec:obstruction}
+
+Every result above about singular values concerns the \emph{row-modified}
+matrix $\overline{H}^{(s)}_n$. This section concerns the unmodified divisor
+matrix $A(f_s)_n$, and its purpose is negative: we show that the singular
+spectrum of $A(f_s)_n$ --- and of its inverse $A(g_s)_n$ --- cannot detect
+M\"obius cancellation at all, not because the analysis is hard but because an
+exact similarity forbids it. Since $A(f_s)_n$ is unit lower triangular, all of
+its eigenvalues equal $1$, so its singular values carry whatever spectral
+information it has; the content below is that this information is a function of
+the squarefree indicator $\mu^2$ and of $\operatorname{Re}s$ alone. We then
+locate exactly where cancellation does survive --- the all-ones row --- and
+calibrate the constant $K_s$ of Section~\ref{sec:svd} against that mechanism.
+
+\subsection{Twisting by a unimodular completely multiplicative function}
+
+\begin{definition}\label{def:twistgroup}
+Let $\mathcal{G}$ denote the set of functions $\psi:\mathbb{N}\to\mathbb{T}$
+that are unimodular ($|\psi(k)|=1$) and completely multiplicative. Such a
+$\psi$ is determined by a free choice of phase at each prime,
+$\psi(k)=\prod_p e^{i\theta_p v_p(k)}$ with $v_p(k)$ the exponent of $p$ in
+$k$, so $\mathcal{G}\cong\mathbb{T}^{\mathcal{P}}$ is a compact abelian group;
+Haar measure on it is the product of independent uniform phases $\theta_p$.
+Write $D_n(\psi):=\operatorname{diag}(\psi(1),\ldots,\psi(n))$, a unitary
+matrix.
+\end{definition}
+
+Note that $\psi\in\mathcal{G}$ is \emph{not} a Dirichlet character in the sense
+of Section~\ref{sec:characters}: it never vanishes, and it need not be
+periodic. The elements of $\mathcal{G}$ are the \emph{characters} of the theory
+of Dirichlet series, and $\sum_k a_k\psi(k)k^{-s}$ are the \emph{vertical limit
+functions} of $\sum_k a_kk^{-s}$; see Hedenmalm--Lindqvist--Seip
+\cite{hlseip}. The one-parameter subgroup $\psi(k)=k^{i\tau}$ is the vertical
+shift, and it is built into the standard parametrisation of these matrices: in
+Hilberdink's framework \cite{hilberdink2015,hilberdink2017} the matrix with
+$(i,j)$ entry $c(i/j)$ is associated with the series
+$\sum_{q\in\mathbb{Q}^+}c(q)q^{it}$, so replacing $t$ by $t+\tau$ is exactly
+$c(q)\mapsto c(q)q^{i\tau}$.
+
+\begin{lemma}[twist invariance]\label{lem:twist}
+Let $h:\mathbb{N}\to\mathbb{C}$ be arbitrary and $\psi\in\mathcal{G}$. Then
+\[
+  A(h\overline{\psi})_n \;=\; D_n(\psi)^{*}\,A(h)_n\,D_n(\psi).
+\]
+Consequently $A(h)_n$ and $A(h\overline{\psi})_n$ have the same singular values
+for every $n$, and their Gram matrices are unitarily conjugate.
+\end{lemma}
+
+\begin{proof}
+Fix $i,j$ with $j\mid i$. Complete multiplicativity gives
+$\psi(i)=\psi(j)\psi(i/j)$, and $|\psi(j)|=1$ gives
+$\overline{\psi(j)}\psi(j)=1$, so
+$\overline{\psi(i)}\,\psi(j)=\overline{\psi(j)}\,\overline{\psi(i/j)}\,\psi(j)
+=\overline{\psi(i/j)}$. Hence
+$(D_n(\psi)^{*}A(h)_nD_n(\psi))_{ij}
+=\overline{\psi(i)}\,h(i/j)\,\psi(j)=(h\overline{\psi})(i/j)$, which is
+$A(h\overline{\psi})_n$ at $(i,j)$; if $j\nmid i$ both sides vanish. A unitary
+conjugation preserves singular values and maps $X^{*}X$ to
+$D^{*}(X^{*}X)D$.
+\end{proof}
+
+\begin{remark}[attribution: no novelty is claimed for
+Lemma~\ref{lem:twist}]\label{rem:twistprior}
+Lemma~\ref{lem:twist} is recorded for use below, not offered as new. Three
+points fix its status. First, its group is the character group of vertical
+limits, standard in the theory of Hardy spaces of Dirichlet series
+\cite{hlseip}. Second, for completely multiplicative $f$ the structure is
+already visible in \cite[Prop.~2.1]{hilberdink2017}, which computes
+$(M_n(f)^{*}M_n(g))_{ij}$ in general and, at $g=f$, collapses to
+$\overline{f(j)}f(i)|f((i,j))|^{-2}F(n/[i,j])$ with
+$F(x)=\sum_{n\le x}|f(n)|^2$: writing $f=|f|\psi$ exhibits the phases as
+$\overline{\psi(j)}\psi(i)$, and the whole asymptotic theory there is expressed
+through $|f|$, culminating in $\lambda_{r,n}^2\sim\mu_rF(n)$
+\cite[Cor.~2.3]{hilberdink2017}. Third, restricting to $n\times n$ adds
+nothing, since $D_n(\psi)$ is diagonal and diagonal conjugation commutes with
+passing to a principal submatrix. What is not in that framework is the use made
+of the lemma in Theorem~\ref{thm:liouville} below, and the consequences drawn
+from it.
+\end{remark}
+
+\subsection{The obstruction}
+
+Let $\lambda_{\mathrm{L}}(k):=(-1)^{\Omega(k)}$ be the Liouville function,
+$\Omega$ counting prime factors with multiplicity. It is completely
+multiplicative and real unimodular, so $\lambda_{\mathrm{L}}\in\mathcal{G}$,
+and on squarefree $k$ it agrees with $\mu$. Hence
+\begin{equation}\label{eq:mulambda}
+  \mu(k)\,\lambda_{\mathrm{L}}(k)=\mu(k)^2
+  \qquad\text{and}\qquad
+  \mu(k)^2\lambda_{\mathrm{L}}(k)=\mu(k)
+  \qquad\text{for every }k,
+\end{equation}
+both sides vanishing off the squarefree integers.
+
+\begin{theorem}[Liouville-twist obstruction]\label{thm:liouville}
+For every $n\ge1$, every $s$ with $\sigma_0:=\operatorname{Re}s$, and every
+$j\in\{1,\ldots,n\}$,
+\[
+  \sigma_j\bigl(A(\mu f_s)_n\bigr)\;=\;\sigma_j\bigl(A(\mu^2f_{\sigma_0})_n\bigr).
+\]
+That is, the M\"obius divisor matrix and the squarefree-indicator divisor matrix
+are unitarily equivalent by a diagonal unitary; at real $s$ the conjugating
+matrix is a $\pm1$ signature matrix, so the equivalence is orthogonal.
+\end{theorem}
+
+\begin{proof}
+Write $s=\sigma_0+i\tau$ and put
+$\psi(k):=\lambda_{\mathrm{L}}(k)k^{i\tau}$, a product of two members of
+$\mathcal{G}$ and hence in $\mathcal{G}$, with
+$\overline{\psi}(k)=\lambda_{\mathrm{L}}(k)k^{-i\tau}$. With
+$h:=\mu^2f_{\sigma_0}$, the second identity of \eqref{eq:mulambda} gives
+\[
+  (h\overline{\psi})(k)
+  =\mu(k)^2k^{-\sigma_0}\lambda_{\mathrm{L}}(k)k^{-i\tau}
+  =\mu(k)\,k^{-\sigma_0-i\tau}=(\mu f_s)(k).
+\]
+Lemma~\ref{lem:twist} now gives
+$A(\mu f_s)_n=D_n(\psi)^{*}A(\mu^2f_{\sigma_0})_nD_n(\psi)$. At $\tau=0$,
+$D_n(\psi)=\operatorname{diag}(\lambda_{\mathrm{L}}(k))$ has entries $\pm1$.
+\end{proof}
+
+\begin{remark}\label{rem:bitexact}
+At real $s$ the conjugator is a $\pm1$ diagonal, so the two matrices differ
+entrywise only by signs, with identical magnitudes; their singular values
+therefore agree to machine precision, and in many cases exactly. Exact agreement
+is not guaranteed, however: the LAPACK divide-and-conquer SVD is not
+sign-equivariant, and residuals of one unit in the last place do occur (for
+instance at $(n,\sigma_0)=(120,1)$ and $(240,\tfrac14)$). probe10 (check C3)
+therefore tests agreement to a few machine epsilons rather than to exact zero;
+it reports $0$ at $\sigma_0\in\{1,\tfrac34,\tfrac12\}$ for $n=240$, against
+$\approx3\cdot10^{-15}$ at complex $s$ where the conjugator carries genuine
+phases.
+\end{remark}
+
+\begin{remark}\label{rem:modulussquared}
+Theorem~\ref{thm:liouville} explains a feature of the Frobenius-norm
+identities for these matrices that would otherwise look like an artefact of
+taking absolute values. Hilberdink's trace formula
+\cite[\S0 and Prop.~2.1]{hilberdink2017},
+\begin{equation}\label{eq:hiltrace}
+  \operatorname{tr}\bigl(A(f)_n^{*}A(f)_n\bigr)
+  =\sum_{r\le n}\sum_{d\mid r}|f(d)|^2
+  =\sum_{d\le n}|f(d)|^2\Bigl\lfloor\frac{n}{d}\Bigr\rfloor,
+\end{equation}
+gives $\operatorname{tr}(A(g_s)_n^{*}A(g_s)_n)=\sum_{d\le
+n}\mu(d)^2d^{-2\sigma_0}\lfloor n/d\rfloor$, in which $\mu$ appears only
+through $\mu^2$. That is not special to the Frobenius norm: by
+Theorem~\ref{thm:liouville} the same replacement of $\mu$ by $\mu^2$ occurs in
+\emph{every} unitarily invariant functional.
+\end{remark}
+
+\subsection{A reciprocity between the divisor and squarefree-divisor matrices}
+
+\begin{corollary}\label{cor:reciprocity}
+For every $n\ge1$, every $j$, and every $s\in\mathbb{C}$,
+\[
+  \sigma_j\bigl(A(f_s)_n\bigr)\cdot
+  \sigma_{n+1-j}\bigl(A(\mu^2f_{\sigma_0})_n\bigr)=1 .
+\]
+\end{corollary}
+
+\begin{proof}
+$A(f_s)_n^{-1}=A(g_s)_n=A(\mu f_s)_n$ by complete multiplicativity
+(Lemma~\ref{lem:sminverse}; also \cite[\S0]{hilberdink2017}), so
+$\sigma_j(A(\mu f_s)_n)=\sigma_{n+1-j}(A(f_s)_n)^{-1}$. Apply
+Theorem~\ref{thm:liouville}.
+\end{proof}
+
+\begin{remark}\label{rem:transport}
+Corollary~\ref{cor:reciprocity} transports every question about the singular
+spectrum of the divisor matrix into the same question for the
+squarefree-indicator matrix, whose symbol is $0/1$-valued with a clean Euler
+product and no cancellation: the two log-singular-value multisets are negatives
+of one another. Both matrices are unit lower triangular, hence have determinant
+$1$, consistent with $\sum_j\log\sigma_j=0$ on both sides
+(probe10, check C5).
+\end{remark}
+
+\subsection{The delimitation, and exactly where it stops}
+
+\begin{proposition}\label{prop:nogo}
+Let $\Phi$ be any function of the singular spectrum of $A(f_s)_n$ or of
+$A(g_s)_n$ --- any Schatten or operator norm, the condition number, or any
+symmetric function of $\sigma_1,\ldots,\sigma_n$. Then for every $n$ and every $s$, the values
+$\Phi(\sigma_1(A(f_s)_n),\ldots)$ and $\Phi(\sigma_1(A(g_s)_n),\ldots)$ depend
+on $s$ only through $\sigma_0=\operatorname{Re}s$, and are computed from $n$,
+$\sigma_0$ and the squarefree indicator alone. In particular no such $\Phi$ is
+sensitive to the \emph{signs} of $\mu$, so the cancellation mechanism exploited
+in Sections~\ref{sec:svd} and~\ref{sec:characters} is unavailable to it.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:twist}, $\Phi$ is invariant under $h\mapsto
+h\overline{\psi}$ for every $\psi\in\mathcal{G}$; by
+Theorem~\ref{thm:liouville} the $\mathcal{G}$-orbit of $\mu f_s$ contains
+$\mu^2f_{\sigma_0}$, and by Corollary~\ref{cor:reciprocity} the singular values
+of $A(f_s)_n$ are determined by those of $A(\mu^2f_{\sigma_0})_n$.
+\end{proof}
+
+\begin{remark}\label{rem:nogoscope}
+Proposition~\ref{prop:nogo} asserts sign-blindness and nothing stronger. It does
+\emph{not} say that such a $\Phi$ carries no deep arithmetic: statements about
+$\mu^2$ alone can be of zeta-zero strength, the squarefree counting function
+$Q(x)=\sum_{n\le x}\mu^2(n)$ being the standard example, its error term coming
+from the same zero-free region that yields the prime number theorem. We
+therefore do not claim that no singular-value functional of these matrices can
+be equivalent to the prime number theorem or to the Riemann hypothesis; we claim
+only that the route through cancellation in $\sum\mu$ is closed.
+\end{remark}
+
+The delimitation is sharp, and the determinant shows exactly where it stops.
+For the unmodified matrix, $\det A(f_s)_n=1$, so
+$\prod_j\sigma_j(A(f_s)_n)=1$ carries no arithmetic whatsoever. Adjoining the
+all-ones row changes this immediately: by Lemma~\ref{lem:sminverse},
+$\det\overline{A(f_s\overline{\psi})}_n=\sum_{k\le
+n}\mu(k)\overline{\psi}(k)k^{-s}$, whence
+\begin{equation}\label{eq:prodsigma}
+  \prod_{j}\sigma_j\bigl(\overline{A(f_s\overline{\psi})}_n\bigr)
+  =\Bigl|\sum_{k\le n}\mu(k)\overline{\psi}(k)k^{-s}\Bigr| ,
+\end{equation}
+a twisted M\"obius sum --- at $\psi\equiv1$, exactly $|m_s(n)|$. So a product of
+singular values does see cancellation, but only after the modification. The
+reason Lemma~\ref{lem:twist} does not extend to $\overline{A(f)}_n$ is visible
+in one line: since $\psi(1)=1$ we have $D_n(\psi)^{*}e_1=e_1$ and
+\begin{equation}\label{eq:rowchannel}
+  D_n(\psi)^{*}\bigl(A(h)_n+e_1v^{\mathsf T}\bigr)D_n(\psi)
+  =A(h\overline{\psi})_n+e_1\bigl(v^{\mathsf T}D_n(\psi)\bigr),
+  \qquad v^{\mathsf T}D_n(\psi)=(0,\psi(2),\ldots,\psi(n)),
+\end{equation}
+so the twist is invisible only when $\psi\equiv1$. The all-ones row is
+therefore the unique channel through which M\"obius cancellation enters, and it
+is the channel Sections~\ref{sec:svd} and~\ref{sec:characters} exploit.
+Numerically, $\sigma_{\min}(\overline{A(f_s\overline\psi)}_n)$ moves by a factor
+$3.3$ across the three twists tested at $n=240$, $\sigma_0=\tfrac34$, while
+\eqref{eq:prodsigma} holds to $2.5\cdot10^{-14}$ (probe10, check C5).
+
+\subsection{Calibration of $K_s$ against the surviving channel}
+
+Fix real $\sigma_0>\tfrac12$. For $\psi\in\mathcal{G}$ set
+\[
+  m_{\psi,\sigma_0}(x):=\sum_{k\le x}\mu(k)\psi(k)k^{-\sigma_0},
+  \qquad
+  K_{\psi,\sigma_0}:=\sum_{t\ge1}\frac{|m_{\psi,\sigma_0}(t)|^2}{t(t+1)},
+\]
+and let $w_\psi$ be the vector $w_s$ of Section~\ref{sec:svd} with
+$m_s$ replaced by $m_{\psi,\sigma_0}$. The constants of
+Section~\ref{sec:svd} are the case $\psi(k)=k^{-i\tau}$. Under Haar measure on
+$\mathcal{G}$ the phases are independent and uniform, so for positive integers
+$a,b$,
+\begin{equation}\label{eq:steinhaus}
+  \mathbb{E}\bigl[\psi(a)\overline{\psi(b)}\bigr]
+  =\prod_p\mathbb{E}\bigl[e^{i(v_p(a)-v_p(b))\theta_p}\bigr]
+  =\begin{cases}1,&a=b,\\0,&a\ne b.\end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:haarw}
+For every $n\ge1$ and every real $\sigma_0>0$,
+\[
+  \mathbb{E}_{\mathcal{G}}\,\|w_\psi\|^2
+  \;=\;\operatorname{tr}\bigl(A(g_{\sigma_0})_n^{*}A(g_{\sigma_0})_n\bigr)-1
+  \;=\;\sum_{d\le n}\mu(d)^2d^{-2\sigma_0}\Bigl\lfloor\frac{n}{d}\Bigr\rfloor-1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $S_\psi(n):=\sum_{j\le n}|m_{\psi,\sigma_0}(\lfloor n/j\rfloor)|^2$. By
+\eqref{eq:steinhaus},
+$\mathbb{E}|m_{\psi,\sigma_0}(x)|^2=\sum_{a\le x}\mu(a)^2a^{-2\sigma_0}$. All
+terms are nonnegative, so summing over $j$ and exchanging, and using that for
+integral $a$ the condition $a\le\lfloor n/j\rfloor$ is $j\le n/a$,
+\[
+  \mathbb{E}\,S_\psi(n)=\sum_{j\le n}\sum_{a\le n/j}\mu(a)^2a^{-2\sigma_0}
+  =\sum_{a\le n}\mu(a)^2a^{-2\sigma_0}\Bigl\lfloor\frac na\Bigr\rfloor,
+\]
+which is $\operatorname{tr}(A(g_{\sigma_0})_n^{*}A(g_{\sigma_0})_n)$ by
+\eqref{eq:hiltrace}. Finally
+$\|w_\psi\|^2=S_\psi(n)+|m_{\psi,\sigma_0}(n)-1|^2-|m_{\psi,\sigma_0}(n)|^2
+=S_\psi(n)+1-2\operatorname{Re}m_{\psi,\sigma_0}(n)$, and
+$\mathbb{E}\,m_{\psi,\sigma_0}(n)=\sum_{k\le
+n}\mu(k)k^{-\sigma_0}\mathbb{E}\psi(k)=1$ since only $k=1$ survives, so the
+correction has expectation $-1$.
+\end{proof}
+
+\begin{corollary}\label{cor:haarK}
+For real $\sigma_0>0$,
+$\;\mathbb{E}_{\mathcal{G}}\bigl[K_{\psi,\sigma_0}\bigr]
+=\sum_{a\ge1}\mu(a)^2a^{-2\sigma_0-1}=\zeta(2\sigma_0+1)/\zeta(4\sigma_0+2)$.
+\end{corollary}
+
+\begin{proof}
+All terms are nonnegative, so by Tonelli and
+$\sum_{t\ge a}\frac1{t(t+1)}=\frac1a$,
+\[
+  \mathbb{E}[K_{\psi,\sigma_0}]
+  =\sum_{t\ge1}\frac1{t(t+1)}\sum_{a\le t}\mu(a)^2a^{-2\sigma_0}
+  =\sum_{a\ge1}\mu(a)^2a^{-2\sigma_0}\sum_{t\ge a}\frac1{t(t+1)}
+  =\sum_{a\ge1}\mu(a)^2a^{-2\sigma_0-1},
+\]
+and $\sum_a\mu(a)^2a^{-w}=\prod_p(1+p^{-w})=\zeta(w)/\zeta(2w)$ at
+$w=2\sigma_0+1>1$.
+\end{proof}
+
+This is numerically the constant $B_{\sigma_0}$-analogue appearing in
+Proposition~\ref{prop:haarw} after normalisation: dividing that proposition by
+$n$ and letting $n\to\infty$ gives the same value, which is why the constant of
+Section~\ref{sec:svd} and the normalised trace of $A(g_s)_n^{*}A(g_s)_n$ agree.
+
+\begin{proposition}\label{prop:ergodic}
+For real $\sigma_0>\tfrac12$,
+$\;\frac1T\int_0^TK_{\sigma_0+i\tau}\,d\tau\to\zeta(2\sigma_0+1)/\zeta(4\sigma_0+2)$
+as $T\to\infty$, where $K_{\sigma_0+i\tau}$ is the constant $K_s$ of
+Section~\ref{sec:svd}.
+\end{proposition}
+
+\begin{proof}
+View $K$ as a function on $\mathbb{T}^{\mathcal{P}}$. Each
+$|m_{\psi,\sigma_0}(t)|^2$ depends on finitely many coordinates and is
+continuous, and the trivial bound $|m_{\psi,\sigma_0}(t)|\le\sum_{k\le
+t}k^{-\sigma_0}\ll_{\sigma_0}t^{1-\sigma_0}$ ($1+\log t$ at $\sigma_0=1$) makes
+the $t$-th term $\ll t^{-2\sigma_0}$, summable for $\sigma_0>\tfrac12$
+uniformly in $\psi$. So the series converges uniformly and $K$ is continuous
+and bounded on $\mathbb{T}^{\mathcal{P}}$. Since $\{\log p\}_p$ is
+$\mathbb{Q}$-linearly independent, the Kronecker line
+$\tau\mapsto(-\tau\log p)_p$ equidistributes for Haar measure
+(Kronecker--Weyl); uniform convergence reduces the claim to finitely many
+coordinates, where that theorem applies. Integrate and use
+Corollary~\ref{cor:haarK}.
+\end{proof}
+
+\begin{proposition}\label{prop:floor}
+For every $\psi\in\mathcal{G}$ and every real $\sigma_0>0$,
+\[
+  K_{\psi,\sigma_0}\;\ge\;\tfrac12+\tfrac16\bigl(1-2^{-\sigma_0}\bigr)^2
+  \;>\;\tfrac12,
+\]
+and the $t=2$ term attains its minimum over $\mathcal{G}$ exactly when
+$\psi(2)=1$, which includes the real-parameter case $\tau=0$.
+\end{proposition}
+
+\begin{proof}
+All terms are nonnegative. The $t=1$ term is $|m_{\psi,\sigma_0}(1)|^2/2=1/2$
+and the $t=2$ term is $|1-\psi(2)2^{-\sigma_0}|^2/6$, and
+$\min_{|z|=1}|1-zr|=1-r$ for $r\in(0,1)$, attained exactly at $z=1$.
+\end{proof}
+
+Proposition~\ref{prop:floor} calibrates $K_s$. The floor $\tfrac12$ is an
+absolute lower bound over the whole group, while
+Corollary~\ref{cor:haarK} gives the group average; the real-parameter value
+sits very close to the floor. Numerically (probe10, checks C6 and C8; the $K$
+column is truncated at $t\le2\cdot10^5$):
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$\sigma_0$ & floor of Prop.~\ref{prop:floor} & $K_{\sigma_0}$ at $\tau=0$
+  & $\zeta(2\sigma_0+1)/\zeta(4\sigma_0+2)$
+  & $\dfrac{K_{\sigma_0}-\frac12}{\text{mean}-\frac12}$ \\
+\midrule
+$1$    & $0.541667$ & $0.546014$ & $1.181565$ & $0.068$ \\
+$3/4$  & $0.527391$ & $0.543694$ & $1.293713$ & $0.055$ \\
+$3/5$  & $0.519295$ & $0.572877$ & $1.407126$ & $0.080$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\sigma_0=1,\tau=0$ the decomposition is exact and stark:
+$K_1=\tfrac12+\tfrac1{24}+0.004347\ldots$, the terms $t\ge3$ contributing
+$0.80\%$ of $K_1$. The mechanism is special to $\sigma_0=1$: there Landau's theorem
+($m(t)\to0$, equivalent to the prime number theorem) annihilates almost all of
+the series. For $\sigma_0<1$ no such annihilation occurs --- the partial sums
+$m_{\sigma_0}(t)$ tend to $1/\zeta(\sigma_0)\ne0$ (numerically $-0.2906$ at
+$\sigma_0=\tfrac34$ and $-0.5121$ at $\sigma_0=\tfrac35$) --- and accordingly
+$\tau=0$ is \emph{not} the minimiser there: at $\sigma_0=\tfrac35$,
+$K_{\sigma_0+697.95i}=0.537791<0.572877=K_{\sigma_0}$, and at
+$\sigma_0=\tfrac34$, $K_{\sigma_0+1967.20i}=0.536834<0.543694=K_{\sigma_0}$.
+What survives at every $\sigma_0$ is proximity to the floor, not minimality. By
+contrast a Haar-typical $\psi$ has
+$\mathbb{E}|m_{\psi,\sigma_0}(t)|^2=\sum_{a\le t}\mu(a)^2a^{-2\sigma_0}
+=\Theta(1)$ and every term contributes. So the smallness of $K_s$ is a
+quantitative signature of M\"obius cancellation at $\sigma_0=1$, expressed as
+proximity to the floor of $\mathcal{G}$ --- and by Proposition~\ref{prop:nogo}
+a comparison against the group is the form in which such a signature can survive
+at all.
+
+\begin{remark}[what is not established]\label{rem:obstructionopen}
+Three limitations. (i) $\tau=0$ does \emph{not} minimise
+$K_{\sigma_0+i\tau}$ in general: the counterexamples above settle this
+negatively for $\sigma_0=\tfrac34$ and $\tfrac35$. Proposition~\ref{prop:floor}
+gives only the $t=2$ floor, and minimising term by term fails because the
+minimising $\psi$ differs with $t$. Whether $\tau=0$ is the minimiser at
+$\sigma_0=1$ is open. (ii) We give no formal equivalence between
+the size of the excess $K_{\sigma_0}-\tfrac12$ and prime-number-theorem
+strength; smallness of a convergent sum is not equivalent to $m(t)\to0$, so the
+reading of the table above is an interpretation, not a theorem. (iii) We do not
+compute $\operatorname{Var}K_{\psi,\sigma_0}$, which would need the fourth
+moment $\mathbb{E}|m_{\psi,\sigma_0}|^4$. Finally, nothing here touches
+$\sigma_0\le\tfrac12$ or the Redheffer end $\sigma_0\le0$, as elsewhere in this
+paper.
+\end{remark}
+
 \section{Numerical remarks}\label{sec:numerics}
 
 \subsection{Numerics}
@@ -3166,6 +3571,15 @@ T.~Hilberdink,
 \emph{An arithmetical mapping and applications to $\Omega$-results for the
 Riemann zeta function},
 Acta Arith.\ 139 (2009) 341--367.
+
+\bibitem{hilberdink2017}
+T.~Hilberdink, \emph{Singular values of multiplicative Toeplitz matrices},
+Linear Multilinear Algebra 65 (2017) 813--829.
+
+\bibitem{hlseip}
+H.~Hedenmalm, P.~Lindqvist, K.~Seip, \emph{A Hilbert space of Dirichlet
+series and systems of dilated functions in $L^2(0,1)$}, Duke Math.\ J.\ 86
+(1997) 1--37.
 
 \bibitem{hilberdink2015}
 T.~Hilberdink,
