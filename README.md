@@ -15,12 +15,17 @@ at complex parameter, quantifies the matrices' non-normality, derives several
 new equivalences to the prime number theorem, proves an exact inner-product
 identity, and delimits precisely what this matrix-analytic method can and
 cannot establish (the `λ = 0` boundary of an underlying resolvent, with a
-named obstruction beyond it).
+named obstruction beyond it). It also transfers the extreme-singular-value
+mechanism to every fixed nonprincipal Dirichlet character; quadratic
+characters of odd prime conductor give an infinite family whose normalized
+condition-number constants recover `L(1,χ)` and hence quadratic
+class-number/regulator data.
 
 The self-contained paper is
-[`paper/extremal-eigenvalues.pdf`](paper/extremal-eigenvalues.pdf) (44 pp.);
+[`paper/extremal-eigenvalues.pdf`](paper/extremal-eigenvalues.pdf) (50 pp.);
 the human-readable proof sources are in [`proofs/`](proofs/), and the
-numerical checks that guard every result are in [`code/`](code/).
+bounded numerical guards for the stated computational claims and representative
+cases are in [`code/`](code/).
 
 ## How to use this repository
 
@@ -104,6 +109,13 @@ Both satisfy `det H̄ₙ = det H̃ₙ = m(n)`.
   singular value — and yields a further prime-number-theorem equivalence via
   the condition number, together with the exact identity
   `⟨g_s, w̄⟩ = M₂^{(s)}(n) − 1`.
+- **Dirichlet-character transfer.** For every fixed nonprincipal character
+  `χ`, the all-ones-row matrix built from `χ(k)/k` has
+  `σ_max ~ √n`,
+  `σ_min ~ 1/(|L(1,χ)|√(B_χ K_χ n))`, twisted-Möbius/Mertens singular
+  vectors, and `κ/n → |L(1,χ)|√(B_χ K_χ)`. Quadratic characters of odd
+  prime conductor supply an infinite family. The result is fixed-character;
+  no conductor-uniform claim is made.
 - **The method delimited.** Every provable statement here sits at the point
   `λ = 0` of the resolvent family `(ζ−1)/(λ−ζ)`. For fixed `λ ∉ {0,1}` the
   underlying partial sums diverge unconditionally (via the value distribution
@@ -124,14 +136,14 @@ rather than new leverage.
 
 | Path | Contents |
 | --- | --- |
-| `paper/extremal-eigenvalues.tex`, `.pdf` | The paper (44 pp.). |
+| `paper/extremal-eigenvalues.tex`, `.pdf` | The paper (50 pp.). |
 | `proofs/E1-conjecture1.md` | C-EIG, proved with rate (Theorems 1–2). |
 | `proofs/E2-conjecture2.md` | C-VEC refuted and the corrected expansion (Theorems 3–5). |
 | `proofs/E3-redheffer-product.md` | Redheffer small-eigenvalue product (Theorem 6). |
 | `proofs/E5-family.md` | The `H̄^{(σ)}` family and the `σ = 1` phase transition. |
 | `proofs/E7-singular-values.md` | Extreme singular values at complex `s`. |
 | `proofs/E8-singular-vectors.md` | Singular vectors, spectrum trichotomy, exact identity. |
-| `code/probe*.py`, `code/out/` | Numerical guards for each result, with saved outputs. |
+| `code/probe*.py`, `code/out/` | Numerical guards for each result, including the character transfer, with saved outputs. |
 
 The proof notes are labeled by result (E1–E8); they are the LaTeX-ready
 sources behind the corresponding sections of the paper.
@@ -145,7 +157,8 @@ pdflatex extremal-eigenvalues.tex   # second pass resolves cross-references
 ```
 
 The bibliography is inline (`thebibliography`), so no BibTeX run is needed.
-Expect 44 pages, with no errors and no undefined references.
+The exact page count may change as results are added; the build should have
+no errors or undefined references.
 
 ## Reproducing the numerics
 
@@ -157,10 +170,14 @@ python3 -m venv .venv
 .venv/bin/python code/probe1.py     # ~15 s; prints PASS lines and the P3–P5 tables
 ```
 
-`code/probe1.py`–`probe8b.py` guard, respectively: the smallest-eigenvalue
+The ten probes—`code/probe1.py`–`probe8.py`, `probe8b.py`, and `probe9.py`—guard,
+respectively: the smallest-eigenvalue
 asymptotics (probe1/probe2), the corrected eigenvector expansion (probe3),
 the Redheffer product (probe4), the `σ`-family (probe5), the singular values
-(probe6/probe7), and the singular vectors and identities (probe8/probe8b).
+(probe6/probe7), the singular vectors and identities (probe8/probe8b), and
+the fixed Dirichlet-character determinant/inverse identities, quadratic
+smallest-singular-value prediction, and a nonreal-character extreme-value/minimal-pair/C10
+control (probe9).
 Saved reference outputs are in `code/out/`. The numerics **verify**; they do
 not prove — a zero of `ζ` at large height is invisible at any computable `n`.
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """run_all.py -- one-command reproducibility harness.
 
-Re-runs each of the 9 probes (probe1.py .. probe8b.py) with the SAME Python
+Re-runs each of the 10 probes (probe1.py--probe8.py, probe8b.py, probe9.py)
+with the SAME Python
 interpreter that is running this script, and checks that the numbers each
 probe produces match the tracked reference output shipped in code/out/.
 
@@ -38,7 +39,7 @@ Usage
                                    # from this file's own location, so it
                                    # works from the repo root or from code/.
 
-Exits 0 iff all 9 probes PASS, else exits 1.
+Exits 0 iff all 10 probes PASS, else exits 1.
 """
 import hashlib
 import math
@@ -65,13 +66,13 @@ OUT_DIR = os.path.join(CODE_DIR, "out")
 
 PROBES = [
     "probe1", "probe2", "probe3", "probe4",
-    "probe5", "probe6", "probe7", "probe8", "probe8b",
+    "probe5", "probe6", "probe7", "probe8", "probe8b", "probe9",
 ]
 
-# Probes 1-4 additionally print explicit internal PASS/FAIL verdict lines
+# Probes 1-4 and 9 additionally print explicit internal PASS/FAIL verdict lines
 # for their own sub-checks; for these we double-check that no internal
 # FAIL slipped through, on top of the full-text tolerant diff below.
-INTERNAL_VERDICT_PROBES = {"probe1", "probe2", "probe3", "probe4"}
+INTERNAL_VERDICT_PROBES = {"probe1", "probe2", "probe3", "probe4", "probe9"}
 
 # Per-probe wall-clock timeout (seconds). probe1 alone takes ~15s; a few
 # minutes of slack per probe is generous headroom for slower machines.

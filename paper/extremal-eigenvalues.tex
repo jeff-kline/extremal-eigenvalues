@@ -4,6 +4,7 @@
 \usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{graphicx}
 \usepackage[hmargin=1in]{geometry}
 \usepackage{hyperref}
@@ -63,8 +64,17 @@ constant, together with their singular vectors --- the minimal pair is
 asymptotically the M\"obius vector on the right and the Mertens-profile
 vector on the left --- quantifying the non-normality (a $\Theta(\sqrt n)$
 gap between smallest eigenvalue and smallest singular value) and yielding
-a further prime-number-theorem equivalence via the condition number. The
-zeta-function inputs throughout are classical, of de la Vall\'ee
+a further prime-number-theorem equivalence via the condition number.  The
+same rank-one mechanism transfers to every fixed nonprincipal Dirichlet
+character $\chi$: for the all-ones-row modification built from
+$f_\chi(k)=\chi(k)/k$, we determine both extreme singular values and vectors
+and prove
+$\kappa(\overline H^{(\chi)}_n)/n\to
+|L(1,\chi)|\sqrt{B_\chi K_\chi}$.  Quadratic characters of odd prime
+conductor give a certified infinite family; after dividing $\kappa/n$ by the
+explicitly defined $\sqrt{B_\chi K_\chi}$, the normalized limit yields
+$L(1,\chi)$ and hence quadratic class-number/regulator data.  The zeta- and $L$-function
+inputs throughout are classical, of de la Vall\'ee
 Poussin--Landau strength; the one modern import is a section-norm theorem
 of Hilberdink, itself resting on the same classical inputs. We also
 delimit the method: the provable statements are exactly
@@ -110,6 +120,14 @@ Extending $\overline H^{(\sigma)}_n$ to complex parameter $s=\sigma_0+i\tau$
 (Section~\ref{sec:svd}), we determine its extreme singular values, giving an
 explicit measure of the non-normality of these matrices and a further
 equivalence to the prime number theorem via the condition number.
+
+Section~\ref{sec:characters} then leaves the zeta family: for every fixed
+nonprincipal Dirichlet character $\chi$ it transfers the exact inverse and
+extreme-singular-pair theory to the weight $\chi(k)/k$.  The quadratic
+characters of odd prime conductor provide an infinite source family, and
+the normalized condition-number limits recover $L(1,\chi)$, hence the
+class-number/regulator quantities of quadratic fields.  All assertions are
+for fixed $\chi$; conductor-uniformity is explicitly excluded.
 
 \subsection{Notation and standing facts}
 
@@ -446,6 +464,20 @@ of the whole singular spectrum is also determined
 (Corollary~\ref{cor:trichotomy}).
 \end{theorem}
 
+The complete singular-value mechanism also has a number-theoretic transfer
+outside the family $k^{-s}$.  Theorem~\ref{thm:character-transfer} proves
+that for every fixed nonprincipal Dirichlet character $\chi$, the row-one
+modification built from $\chi(k)/k$ has
+\[
+ \sigma_{\min}\sim
+ \frac1{|L(1,\chi)|\sqrt{B_\chi K_\chi n}},\qquad
+ \sigma_{\max}\sim\sqrt n,\qquad
+ \frac\kappa n\to |L(1,\chi)|\sqrt{B_\chi K_\chi},
+\]
+with the corresponding twisted-M\"obius and twisted-Mertens singular
+vectors.  Corollary~\ref{cor:quadratic-transfer} supplies one such family
+for every odd prime conductor.
+
 Theorem~\ref{thm:main1} is proved in Section~\ref{sec:localization}, after
 the kernel identity (Section~\ref{sec:kernel}), the series form of the
 eigencondition (Section~\ref{sec:series}), and the bounds needed for the
@@ -467,8 +499,11 @@ mechanisms of Lemma~\ref{lem:redheffer-det} and Theorem~\ref{thm:nopower}.
 Theorem~\ref{thm:svd} is proved in Section~\ref{sec:svd}, which extends
 $\overline H^{(\sigma)}_n$ to complex $s=\sigma_0+i\tau$ and reuses the
 determinant and row-computation identities of Theorem~\ref{thm:famdet}(a)
-and Fact~G1 (in complex form) but is otherwise self-contained. Numerical
-checks are collected in
+and Fact~G1 (in complex form) but is otherwise self-contained.
+Theorem~\ref{thm:character-transfer} is proved in
+Section~\ref{sec:characters} by transporting the exact inverse and norm
+argument through complete multiplicativity and the fixed-character prime
+number theorem.  Numerical checks are collected in
 Section~\ref{sec:numerics}.
 
 \section{The kernel identity}\label{sec:kernel}
@@ -2410,8 +2445,8 @@ Section~\ref{sec:family} above) extends with $z=1/\zeta(s)$ complex
 the disk unless $|{\rm roots}|=1$). The $a$-point obstruction (cf.\ the
 ``$a$-point obstruction'' paragraph, end of Section~\ref{sec:family} above)
 persists for $\operatorname{Re}s<1$.
-\item \textbf{The most promising new-theorem target (recorded,
-research-grade): OPEN.} The punctured line $s=1+i\tau$, $\tau\ne0$. There
+\item \textbf{Remaining eigenvalue target (recorded, research-grade): OPEN.}
+The punctured line $s=1+i\tau$, $\tau\ne0$. There
 the coefficient limits $M_i^{(1+i\tau)}(n) \to \zeta(1+i\tau)^{-i}$ are
 UNCONDITIONAL (zero-free line), and the $a$-point forest thins
 doubly-exponentially near $\operatorname{Re}=1$ (Bohr--Jessen
@@ -2424,6 +2459,228 @@ Theorem~\ref{thm:main1} sitting just off the critical point.
 different regime), and the Redheffer end $\operatorname{Re}s\le1/2$
 generally (rank-one/triangular competition).
 \end{enumerate}
+
+\section{Dirichlet-character transfer}\label{sec:characters}
+
+The preceding singular-value argument is not confined to the one-complex-
+parameter family $k^{-s}$.  Its algebraic input is complete
+multiplicativity, while its analytic input at $\operatorname{Re}s=1$ is a
+bounded reciprocal-Dirichlet-series partial sum.  Dirichlet characters
+therefore provide an independently supplied arithmetic family to which the
+whole rank-one mechanism transfers.  We state the result for every fixed
+nonprincipal character and then specialize to the infinite family of
+quadratic characters of prime conductor.
+
+Fix a nonprincipal Dirichlet character $\chi$ modulo $q$ and put
+\[
+ f_\chi(k):=\frac{\chi(k)}{k},\qquad
+ \overline H^{(\chi)}_n:=\overline{A(f_\chi)}_n.
+\]
+Thus $\overline H^{(\chi)}_n$ has first row all ones, and below its first
+row
+\[
+ A(f_\chi)(i,j)=\chi(i/j)\frac ji\quad(j\mid i),\qquad
+ A(f_\chi)(i,j)=0\quad(j\nmid i).
+\]
+Write
+\[
+ m_\chi(x):=\sum_{k\le x}\frac{\mu(k)\chi(k)}k,\qquad
+ g_\chi:=\left(\frac{\mu(k)\chi(k)}k\right)_{k\le n},
+\]
+\[
+ w_\chi:=\bigl(m_\chi(n)-1,m_\chi(\lfloor n/2\rfloor),\ldots,
+ m_\chi(1)\bigr),
+\]
+and define the positive constants
+\[
+ B_\chi:=\sum_{k\ge1}\frac{\mu(k)^2|\chi(k)|^2}{k^2}
+ =\frac{15}{\pi^2}\prod_{\ell\mid q}(1+\ell^{-2})^{-1},
+ \qquad
+ K_\chi:=\sum_{t\ge1}\frac{|m_\chi(t)|^2}{t(t+1)}.
+\]
+Here and below $\ell$ denotes a prime.  The Euler product for $B_\chi$
+uses $|\chi(k)|=1$ when $(k,q)=1$ and $0$ otherwise.
+
+\begin{fact}[D; fixed-character prime number theorem]\label{fact:dirichlet}
+For fixed nonprincipal $\chi$, the reciprocal $L$-series satisfies
+\[
+ m_\chi(x)\longrightarrow \frac1{L(1,\chi)}\ne0,
+ \qquad \sup_{x\ge1}|m_\chi(x)|<\infty.
+\]
+Indeed, the classical zero-free line for $L(s,\chi)$ gives
+$\sum_{k\le x}\mu(k)\chi(k)=o_\chi(x)$ (with a de la Vall\'ee
+Poussin--Landau rate for fixed conductor); Abel summation gives convergence
+at $s=1$, and Abel's theorem identifies the limit with $1/L(1,\chi)$.
+See, for example, \cite{davenport}.  The constants here are allowed to
+depend on $\chi$; no conductor-uniform assertion is made.
+\end{fact}
+
+\begin{theorem}[Dirichlet-character transfer]\label{thm:character-transfer}
+Let $\chi$ be a fixed nonprincipal Dirichlet character.  For every $n$,
+\[
+ \det\overline H^{(\chi)}_n=m_\chi(n),\qquad
+ \overline H^{(\chi)}_n g_\chi=m_\chi(n)e_1.
+ \tag{C1}
+\]
+If $m_\chi(n)\ne0$, then
+\[
+ (\overline H^{(\chi)}_n)^{-1}
+ =A(g_\chi)-\frac1{m_\chi(n)}g_\chi w_\chi^T.       \tag{C2}
+\]
+Consequently, as $n\to\infty$,
+\[
+ \sigma_{\min}(\overline H^{(\chi)}_n)
+ =\frac{|m_\chi(n)|}{\|g_\chi\|\,\|w_\chi\|}
+   \left(1+O_\chi\left(\frac{\log\log(3n)}{\sqrt n}\right)\right)
+ =\frac{1+o_\chi(1)}{|L(1,\chi)|\sqrt{B_\chi K_\chi n}},              \tag{C3}
+\]
+\[
+ \sigma_{\max}(\overline H^{(\chi)}_n)
+ =\sqrt{n-1}\left(1+O\left(\frac{\log\log(3n)}{\sqrt n}\right)\right),
+                                                                    \tag{C4}
+\]
+and hence
+\[
+ \frac{\kappa(\overline H^{(\chi)}_n)}n
+ \longrightarrow |L(1,\chi)|\sqrt{B_\chi K_\chi}.                  \tag{C5}
+\]
+The smallest singular value is eventually simple.  Up to unimodular
+phases, its right and left singular vectors converge respectively to
+$g_\chi/\|g_\chi\|$ and $\overline{w_\chi}/\|w_\chi\|$, with sine of each
+angle
+\[
+ O_\chi\left(\frac{\log\log(3n)}{\sqrt n}\right).                  \tag{C6}
+\]
+The largest left and right singular vectors converge respectively to
+$e_1$ and $(\mathbf1-e_1)/\sqrt{n-1}$ at the same rate.  If
+$m_\chi(n)=0$, then the exact right-row and left-row computations give
+\[
+ \ker\overline H^{(\chi)}_n=\operatorname{span}(g_\chi),\qquad
+ \ker(\overline H^{(\chi)}_n)^*=\operatorname{span}(\overline{w_\chi}),
+\]
+as in Theorem~\ref{thm:minpair}.
+\end{theorem}
+
+\begin{proof}
+The character $\chi$ is completely multiplicative, including at integers
+not coprime to $q$, where it vanishes.  Hence $f_\chi$ is completely
+multiplicative and its Dirichlet inverse is
+$\mu f_\chi(k)=\mu(k)\chi(k)/k$.  The determinant and row computation in
+(C1), and then the Sherman--Morrison calculation giving (C2), are therefore
+the proof of Lemma~\ref{lem:sminverse} verbatim with $f_s,g_s,m_s,w_s$
+replaced by $f_\chi,g_\chi,m_\chi,w_\chi$.  This proves the exact algebraic
+statements; in particular, zeros of $\chi$ cause no loss of invertibility
+for the triangular divisor matrix $A(f_\chi)$, whose diagonal remains one.
+
+We record the norm inputs.  Absolute convergence gives
+\[
+ \|g_\chi\|^2=B_\chi+O(n^{-1}).                                    \tag{C7}
+\]
+Fact~\ref{fact:dirichlet} makes $m_\chi(t)$ bounded, so $K_\chi$ is finite;
+it is positive because its $t=1$ term is $1/2$.  Grouping the coordinates
+of $w_\chi$ by $t=\lfloor n/j\rfloor$, exactly as in
+Lemma~\ref{lem:svnorms}(c), but now using boundedness, yields
+\[
+ \|w_\chi\|^2=K_\chi n+O_\chi(\sqrt n).                            \tag{C8}
+\]
+Indeed, the coordinates $j\le\sqrt n$, the floor-counting error for
+$t\le\sqrt n$, and the tail $n\sum_{t>\sqrt n}O_\chi(t^{-2})$ are each
+$O_\chi(\sqrt n)$.
+
+Entrywise,
+\[
+ |A(f_\chi)(i,j)|\le A(k^{-1})(i,j),\qquad
+ |A(g_\chi)(i,j)|\le A(k^{-1})(i,j).
+\]
+Lemma~\ref{lem:phinorm} and Fact~\ref{fact:hilberdink} therefore give
+\[
+ \|A(f_\chi)\|,\ \|A(g_\chi)\|\le\Phi_1(n)
+ =e^\gamma\log\log n+O(1).                                        \tag{C9}
+\]
+In (C2), the rank-one term has norm
+$\|g_\chi\|\|w_\chi\|/|m_\chi(n)|\asymp_\chi\sqrt n$, whereas (C9) is
+$O(\log\log(3n))$.  The two-sided triangle inequality used in the proof of
+Theorem~\ref{thm:svd} gives the first equality of (C3); inserting
+(C7)--(C8) and Fact~\ref{fact:dirichlet} gives the second.  Similarly,
+$\overline H^{(\chi)}_n=e_1(\mathbf1-e_1)^T+A(f_\chi)$ and (C9) prove
+(C4).  Equation (C5) follows.
+
+Finally, apply Lemma~\ref{lem:alignment} to (C2) and to
+$\overline H^{(\chi)}_n=e_1(\mathbf1-e_1)^T+A(f_\chi)$.  The perturbation-
+to-rank-one ratios are $O_\chi(\log\log(3n)/\sqrt n)$, proving simplicity
+and (C6), and the zero-determinant kernel statements follow directly from
+(C1) and the corresponding left row computation.
+\end{proof}
+
+The near-orthogonality identity also transfers.  If
+\[
+ M_{2,\chi}(n):=\sum_{ab\le n}
+ \frac{\mu(a)\mu(b)\chi(a)\chi(b)}{ab},
+\]
+then the proof of Proposition~\ref{prop:orthopair} gives exactly
+\[
+ \langle g_\chi,\overline{w_\chi}\rangle=M_{2,\chi}(n)-1.
+ \tag{C10}
+\]
+Since $m_\chi$ is bounded, $M_{2,\chi}(n)=O_\chi(\log n)$, and thus the
+normalized minimal singular vectors are nearly orthogonal at rate
+$O_\chi(\log n/\sqrt n)$.
+
+\begin{corollary}[quadratic prime-conductor supply]\label{cor:quadratic-transfer}
+For every odd prime $p$, let $\chi_p(k)=(k/p)$ be the Legendre character.
+Then Theorem~\ref{thm:character-transfer} applies, the resulting families
+$\{\overline H^{(\chi_p)}_n\}_{n\ge1}$ are distinct as naturally indexed
+arithmetic matrices, and
+\[
+ B_{\chi_p}=\frac{15/\pi^2}{1+p^{-2}},\qquad
+ \frac{\kappa(\overline H^{(\chi_p)}_n)}
+ {n\sqrt{B_{\chi_p}K_{\chi_p}}}\longrightarrow L(1,\chi_p)>0.       \tag{C11}
+\]
+If $D_p=(-1)^{(p-1)/2}p$, then $\chi_p$ is the quadratic character of the
+fundamental discriminant $D_p$, so the classical Dirichlet class-number
+formula makes the limit in (C11) explicit:
+\[
+ L(1,\chi_p)=
+ \begin{cases}
+  2h(D_p)\log\varepsilon_{D_p}/\sqrt{D_p},&D_p>0,\\[2pt]
+  2\pi h(D_p)/(w_{D_p}\sqrt{|D_p|}),&D_p<0,
+ \end{cases}                                                       \tag{C12}
+\]
+where $h(D)$ is the quadratic-field class number, $\varepsilon_D$ the
+fundamental unit in the real case, and $w_D$ the number of roots of unity
+in the imaginary case.
+\end{corollary}
+
+\begin{proof}
+The Legendre symbol is a nonprincipal primitive character modulo $p$.
+Distinctness in the naturally indexed category is immediate because $p$ is
+the least positive integer at which $\chi_p$ vanishes.  The formula for
+$B_{\chi_p}$ removes the single Euler factor at $p$ from
+$\sum\mu(k)^2/k^2=15/\pi^2$; (C11) is (C5), and the final assertion is the
+analytic class-number formula \cite{davenport}.
+\end{proof}
+
+\begin{remark}[scope, aliases, and the next boundary]\label{rem:character-scope}
+This is a fixed-character transfer theorem, not a conductor-uniform one.
+It supplies infinitely many conductor parameters, but it does not
+claim that all resulting singular spectra are distinct: conjugate
+characters give conjugate matrices and hence the same singular values.
+The matrix itself is the specialization $D(n,\mathbf 1,f_\chi)$ of
+Camargo's bordered Dirichlet matrices \cite{camargo2021}, and its determinant
+identity also follows from the general Dirichlet-series matrix framework of
+Cardon \cite{cardon}; neither the matrix class nor that identity is being
+claimed as new.  Recent singular-vector work of Cl\'ement and Steinerberger
+\cite{clementsteinerberger2025} concerns the ordinary unweighted Redheffer
+matrix and a different arithmetic approximation to its largest right singular
+vector; it does not address the fixed-character smallest singular value, the
+minimal singular pair, or the condition-number constant above.  The content
+established here beyond the known determinant framework is the combined
+extremal singular-value scale, singular vectors, and condition-number constant
+for the all-ones-row modification.  Allowing $q=q(n)$ would move
+the unresolved existence problem into uniform bounds for $1/L(s,\chi)$ and,
+for real characters, the exceptional-zero/Siegel regime.  None of that
+uniformity is used above.
+\end{remark}
 
 \section{Numerical remarks}\label{sec:numerics}
 
@@ -2747,19 +3004,68 @@ Proposition~\ref{prop:orthopair}: at $s=1$, $n=1500$ the exact identity
 predicts $0.9854/(\|g\|\,\|w\|) = 0.0279$, and $0.0279$ is observed ---
 exact agreement.
 
-\subsection{Final remarks}
+\subsection{Dirichlet-character checks}
 
-Table~8 records, for each ingredient of the proof, where it comes from and
-its status.
+The fixed-character transfer of Theorem~\ref{thm:character-transfer} was
+checked by \texttt{code/probe9.py} for the first ten quadratic characters
+of odd prime conductor.  Table~\ref{tab:character-probe} reports, at
+$n=240$, the determinant $m_{\chi_p}(n)$ and the ratio of the computed
+smallest singular value to the finite-$n$ rank-one prediction
+$|m_{\chi_p}(n)|/(\|g_{\chi_p}\|\|w_{\chi_p}\|)$.
 
-\begin{table}[p]
+\begin{table}[h]
 \centering
 \scriptsize
-\caption{What is used from where.}\label{tab:ledger}
-\begin{tabular}{p{0.44\textwidth}p{0.28\textwidth}p{0.20\textwidth}}
+\caption{Quadratic-character transfer at $n=240$, from
+\texttt{code/out/probe9.txt}.}\label{tab:character-probe}
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$p$ & $m_{\chi_p}(n)$ & $\sigma_{\min}$/prediction &
+$p$ & $m_{\chi_p}(n)$ & $\sigma_{\min}$/prediction \\
+\midrule
+$3$  & $1.64810225$ & $0.9974533$ & $17$ & $0.99186274$ & $0.9954688$ \\
+$5$  & $2.31288672$ & $1.0010830$ & $19$ & $1.44955564$ & $0.9967594$ \\
+$7$  & $0.81517268$ & $0.9954683$ & $23$ & $0.47621129$ & $0.9958989$ \\
+$11$ & $1.06217913$ & $0.9960830$ & $29$ & $1.64540111$ & $0.9974142$ \\
+$13$ & $1.49868068$ & $0.9969415$ & $31$ & $0.58044984$ & $0.9958204$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the twenty matrices at $n=120,240$, the worst residual in the exact
+determinant and inverse identities (C1)--(C2) was
+$3.474\times10^{-13}$.  At $n=240$ the singular-value ratio lay in
+$[0.9954683,1.0010830]$.  As a negative control, replacing the twisted
+Dirichlet inverse $\mu\chi_p/k$ by the untwisted vector $\mu/k$ at $p=3$,
+$n=120$ produced inverse residual $91.150861$.  A primitive quartic character
+modulo $5$ separately checked the complex conjugations, both extreme singular
+values, the minimal singular-vector orientations, and (C10).  These bounded
+computations guard the stated finite quadratic and nonreal controls; the
+infinite supply is the prime-conductor character construction, not the
+numerical sample.
+
+\subsection{Final remarks}
+
+Table~\ref{tab:ledger} records, for each ingredient of the proof, where it comes from and
+its status.
+
+{\scriptsize
+\begin{longtable}{p{0.44\textwidth}p{0.28\textwidth}p{0.20\textwidth}}
+\caption{What is used from where.}\label{tab:ledger}\\
 \toprule
 Ingredient & Source & Status \\
 \midrule
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Ingredient & Source & Status \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
 char.\ poly.\ of $\overline{H}_n$, $d_{nk}$ formula & paper Thm.\ 9--10 ($f=h$) & quoted (F1) \\[2pt]
 char.\ poly.\ of $\widetilde{H}_n$: existence, $\beta(n)$ cutoff & paper Thm.\ 11 ($f=h$) & quoted (F3) \\[2pt]
 $\widetilde d_{nk}$ closed form (Lemma~\ref{lem:dtilde}) & this note (cycle expansion) & proved; exact check \\[2pt]
@@ -2814,9 +3120,11 @@ maximal singular pair (Theorem~\ref{thm:maxpair}) & this note & proved; probe8 \
 one small singular value; trichotomy (Corollaries~\ref{cor:onesmall}--\ref{cor:trichotomy}) & this note (Weyl) & proved; probe8b \\[2pt]
 exact identity $\langle g_s,\bar w\rangle = M_2^{(s)}(n)-1$; near-orthogonality (Proposition~\ref{prop:orthopair}) & this note & proved; probe8 exact match $0.0279$ \\[2pt]
 $M_2^{(s)}(n) = o(\sqrt n)$, all $\sigma_0\in(1/2,1]$ & this note (one-line convolution bound) & proved \\
-\bottomrule
-\end{tabular}
-\end{table}
+fixed-character limit $m_\chi(n)\to1/L(1,\chi)$ (Fact~\ref{fact:dirichlet}) & classical zero-free line + Abel summation \cite{davenport} & cited; pinpoint locator pending \\[2pt]
+character determinant, inverse, extreme singular pairs (Theorem~\ref{thm:character-transfer}) & this note (complete multiplicativity + rank-one transfer) & proved; probe9 checks C1--C2, finite-$n$ C3, C4 scale, minimal-vector C6, and C10, including nonreal $\chi$ \\[2pt]
+quadratic prime-conductor supply and class-number limit (Corollary~\ref{cor:quadratic-transfer}) & Legendre characters + Dirichlet class-number formula \cite{davenport} & proved/cited; probe9 checks quadratic C1--C3 controls \\
+\end{longtable}
+}
 
 \clearpage
 
@@ -2872,6 +3180,11 @@ E.~C.~Titchmarsh,
 D.~R.~Heath-Brown),
 Oxford University Press, 1986.
 
+\bibitem{davenport}
+H.~Davenport,
+\emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery,
+Graduate Texts in Mathematics 74, Springer, New York, 2000.
+
 \bibitem{hardy}
 G.~H.~Hardy,
 \emph{Sur les z\'eros de la fonction $\zeta(s)$ de Riemann},
@@ -2891,6 +3204,17 @@ Linear Algebra Appl.\ 162 (1992) 673--683.
 D.~A.~Cardon,
 \emph{Matrices related to Dirichlet series},
 J.\ Number Theory 130 (1) (2010) 27--39.
+
+\bibitem{camargo2021}
+A.~Pierro de Camargo,
+\emph{Dirichlet matrices: Determinants, permanents and the Factorisatio
+Numerorum problem},
+Linear Algebra Appl.\ 628 (2021) 115--129.
+
+\bibitem{clementsteinerberger2025}
+F.~Cl\'ement, S.~Steinerberger,
+\emph{On the largest singular vector of the Redheffer matrix},
+Linear Algebra Appl.\ 725 (2025) 96--114.
 
 \bibitem{vaughanI}
 R.~Vaughan,

@@ -10,9 +10,10 @@ python3 -m venv .venv
 .venv/bin/python code/run_all.py
 ```
 
-`run_all.py` re-runs all nine probes (`probe1.py … probe8b.py`), compares each
+`run_all.py` re-runs all ten probes (`probe1.py`–`probe8.py`, `probe8b.py`,
+and `probe9.py`), compares each
 one's output against the tracked reference in `code/out/`, and prints a
-`PASS`/`FAIL` line per probe followed by `SUMMARY: k/9 probes PASS`. It backs up
+`PASS`/`FAIL` line per probe followed by `SUMMARY: k/10 probes PASS`. It backs up
 and restores `code/out/` so your working tree is left unchanged — the restore runs
 in a per-probe `finally`, so even an interrupt (Ctrl-C) or unexpected error leaves
 `code/out/` untouched — and it takes a repo-scoped exclusive lock so two runs
@@ -22,17 +23,17 @@ platforms without `fcntl` (e.g. Windows) the harness runs unlocked (as before) a
 prints a note — run only one copy at a time there. It compares
 numeric fields with a small tolerance so last-digit floating-point differences
 between platforms/BLAS builds do not cause spurious failures. Exit status is 0
-iff all nine pass. (The script's internal `TIMEOUT_S = 900` is a per-probe
+iff all ten pass. (The script's internal `TIMEOUT_S = 900` is a per-probe
 safety ceiling for slow machines, not the expected runtime.)
 
 Expected (~150s / ≈2.5 minutes total, measured wall-clock in a fresh venv):
 
 ```
-run_all.py: reproducibility harness for 9 probes
+run_all.py: reproducibility harness for 10 probes
 ...
 [   ~9s] probe1   PASS -- internal verdict lines OK
 ...
-SUMMARY: 9/9 probes PASS
+SUMMARY: 10/10 probes PASS
 ```
 
 ## What each probe guards
@@ -45,6 +46,7 @@ SUMMARY: 9/9 probes PASS
 | `probe5` | the `σ`-family |
 | `probe6`, `probe7` | extreme singular values (real and complex `s`) |
 | `probe8`, `probe8b` | singular vectors, the exact identity, spectrum trichotomy |
+| `probe9` | Dirichlet-character determinant/inverse transfer, quadratic smallest singular value, and a complex-character extreme-value/minimal-pair/C10 control |
 
 Saved reference outputs are in `code/out/`. The numerics **verify**; they do not
 prove — an asymptotic regime unreachable at any computable `n` cannot be checked
