@@ -1,0 +1,40 @@
+Liouville-twist obstruction, reciprocity, and the calibration of K_s
+n = 240, sigma0 = 0.75, tau = 3.5, seed = 20260725, #primes <= n = 52
+semantic checks (mu, lambda_L, mu*lambda_L = mu^2) = PASS
+
+C1 entrywise twist identity  max|A(h conj(psi)) - D* A(h) D| = 6.661e-16
+   psi unimodular residual 2.220e-16, completely multiplicative residual 3.357e-16
+C2 sv(A(f_s)) vs sv(A(f_sigma0))                      rel = 1.736e-15
+C3 sv(A(mu f_s)) vs sv(A(mu^2 f_sigma0)), s complex    rel = 2.911e-15
+   same, Steinhaus-twisted symbol                      rel = 2.739e-15
+   same at REAL s (conjugator +/-1; agrees to machine precision, NOT guaranteed bit-exact) sigma0=1,3/4,1/2: 0.0e+00 0.0e+00 0.0e+00
+C4 reciprocity max|sigma_j sigma_{n+1-j} - 1|, sigma0=1,3/4,1/2: 4.219e-15 4.441e-15 3.109e-15
+
+C5 untwisted  psi = 1      sigma_min(Abar) = 1.640868e-02  sum log sigma_j(A) = +2.13e-14  |det Abar| = 0.272531
+   residuals: unmodified 2.13e-14, modified 9.55e-15, vs sum_k mu(k) conj(psi)(k) k^-s 1.33e-15
+C5 psi(k) = k^{i tau}      sigma_min(Abar) = 5.459341e-02  sum log sigma_j(A) = +0.00e+00  |det Abar| = 1.659584
+   residuals: unmodified 0.00e+00, modified 9.99e-16, vs sum_k mu(k) conj(psi)(k) k^-s 1.22e-15
+C5 Steinhaus psi           sigma_min(Abar) = 5.079163e-02  sum log sigma_j(A) = -7.11e-15  |det Abar| = 1.361451
+   residuals: unmodified 7.11e-15, modified 2.41e-14, vs sum_k mu(k) conj(psi)(k) k^-s 8.88e-16
+C5 sigma_min spread across twists = 3.327x (must exceed 2); log-determinant identities: PASS
+
+C6 K_1(tau=0) summed to t <= 200000 = 0.546013514
+   = 1/2 (floor) + 1/24 (t=2 term) + 0.004346847 (t >= 3, 0.796% of K)
+
+C7 sigma0=1.00: MC E||w||^2 =   281.7117 +/- 1.1471  exact tr - 1 =   282.5435  dev = 0.73 s.e.
+C7 sigma0=0.75: MC E||w||^2 =   309.8479 +/- 1.5167  exact tr - 1 =   309.3198  dev = 0.35 s.e.
+
+C8 calibration   sigma0    floor    K(tau=0)   Haar mean   (K-.5)/(mean-.5)
+                 1.00   0.541667  0.546014   1.181565    0.0675
+                 0.75   0.527391  0.543694   1.293713    0.0550
+                 0.60   0.519295  0.572877   1.407126    0.0803
+   (floor < K(tau=0) << Haar mean in every row: the arithmetic case is near-extremal)
+
+semantic checks = PASS
+twist / obstruction / reciprocity identities = PASS
+surviving channel (twist moves sigma_min; log-det identities) = PASS
+floor decomposition = PASS
+exact Haar identity within 3 s.e. = PASS
+calibration ordering = PASS
+OVERALL: PASS
+[   1.2s] total

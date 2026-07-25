@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """run_all.py -- one-command reproducibility harness.
 
-Re-runs each of the 10 probes (probe1.py--probe8.py, probe8b.py, probe9.py)
+Re-runs each of the 11 probes (probe1.py--probe8.py, probe8b.py, probe9.py,
+probe10.py)
 with the SAME Python
 interpreter that is running this script, and checks that the numbers each
 probe produces match the tracked reference output shipped in code/out/.
@@ -39,7 +40,7 @@ Usage
                                    # from this file's own location, so it
                                    # works from the repo root or from code/.
 
-Exits 0 iff all 10 probes PASS, else exits 1.
+Exits 0 iff all 11 probes PASS, else exits 1.
 """
 import hashlib
 import math
@@ -67,6 +68,7 @@ OUT_DIR = os.path.join(CODE_DIR, "out")
 PROBES = [
     "probe1", "probe2", "probe3", "probe4",
     "probe5", "probe6", "probe7", "probe8", "probe8b", "probe9",
+    "probe10",
 ]
 
 # Probes 1-4 and 9 additionally print explicit internal PASS/FAIL verdict lines

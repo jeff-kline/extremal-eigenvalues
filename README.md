@@ -22,7 +22,7 @@ condition-number constants recover `L(1,χ)` and hence quadratic
 class-number/regulator data.
 
 The self-contained paper is
-[`paper/extremal-eigenvalues.pdf`](paper/extremal-eigenvalues.pdf) (50 pp.);
+[`paper/extremal-eigenvalues.pdf`](paper/extremal-eigenvalues.pdf) (55 pp.);
 the human-readable proof sources are in [`proofs/`](proofs/), and the
 bounded numerical guards for the stated computational claims and representative
 cases are in [`code/`](code/).
@@ -121,6 +121,23 @@ Both satisfy `det H̄ₙ = det H̃ₙ = m(n)`.
   underlying partial sums diverge unconditionally (via the value distribution
   of `ζ`); the paper records this obstruction rather than proposing
   fixed-`λ` limit laws as theorems.
+- **A second delimitation: what the singular spectrum cannot see.** Twisting
+  an arithmetic function by the Liouville function is a diagonal similarity of
+  divisor matrices, so the Möbius matrix `A(μk^{−s})ₙ` — the inverse of the
+  unmodified `A(k^{−s})ₙ` — is unitarily equivalent to the squarefree-indicator
+  matrix `A(μ²k^{−σ})ₙ` (orthogonally, at real `s`). Both singular spectra are
+  therefore computed from `μ²` and `Re s` alone, and are blind to the *signs* of
+  `μ`. (Sign-blindness only: `μ²`-alone statements can still be of zeta-zero
+  strength, so no claim is made that such a functional cannot be PNT- or
+  RH-equivalent.) A reciprocity identity pairs the two matrices' singular
+  values, and the all-ones row is the *unique* channel admitting cancellation:
+  `∏ⱼ σⱼ = 1` before the modification and `|Σ_{k≤n} μ(k)k^{−s}|` after it.
+  Averaging over the group of unimodular completely multiplicative twists
+  calibrates `K_s`: its Haar mean is `ζ(2σ+1)/ζ(4σ+2)`, every twist obeys an
+  absolute floor of `1/2`, and the arithmetic value at `τ = 0` lies within `8%`
+  of that floor on the scale of the mean — though for `σ < 1` it is not the
+  minimum. The twist invariance itself is classical (vertical limits; Hilberdink);
+  the obstruction and its consequences are what is new here.
 
 ## Relationship to the prime number theorem
 
@@ -136,16 +153,18 @@ rather than new leverage.
 
 | Path | Contents |
 | --- | --- |
-| `paper/extremal-eigenvalues.tex`, `.pdf` | The paper (50 pp.). |
+| `paper/extremal-eigenvalues.tex`, `.pdf` | The paper (55 pp.). |
 | `proofs/E1-conjecture1.md` | C-EIG, proved with rate (Theorems 1–2). |
 | `proofs/E2-conjecture2.md` | C-VEC refuted and the corrected expansion (Theorems 3–5). |
 | `proofs/E3-redheffer-product.md` | Redheffer small-eigenvalue product (Theorem 6). |
 | `proofs/E5-family.md` | The `H̄^{(σ)}` family and the `σ = 1` phase transition. |
 | `proofs/E7-singular-values.md` | Extreme singular values at complex `s`. |
 | `proofs/E8-singular-vectors.md` | Singular vectors, spectrum trichotomy, exact identity. |
+| `proofs/E12-liouville-twist-obstruction.md` | The Liouville-twist obstruction, reciprocity, and the calibration of `K_s`. |
 | `code/probe*.py`, `code/out/` | Numerical guards for each result, including the character transfer, with saved outputs. |
 
-The proof notes are labeled by result (E1–E8); they are the LaTeX-ready
+The proof notes are labeled by result (E1–E8, E12; `E9`–`E11` are audit-pass
+identifiers in `audit/ledger.md`); they are the LaTeX-ready
 sources behind the corresponding sections of the paper.
 
 ## Building the paper

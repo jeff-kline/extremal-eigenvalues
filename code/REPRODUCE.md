@@ -47,6 +47,7 @@ SUMMARY: 10/10 probes PASS
 | `probe6`, `probe7` | extreme singular values (real and complex `s`) |
 | `probe8`, `probe8b` | singular vectors, the exact identity, spectrum trichotomy |
 | `probe9` | Dirichlet-character determinant/inverse transfer, quadratic smallest singular value, and a complex-character extreme-value/minimal-pair/C10 control |
+| `probe10` | Liouville-twist obstruction (bit-exact at real `s`), divisor/squarefree reciprocity, the surviving all-ones-row channel, and the calibration of `K_s` against its Haar mean and absolute floor |
 
 Saved reference outputs are in `code/out/`. The numerics **verify**; they do not
 prove — an asymptotic regime unreachable at any computable `n` cannot be checked
