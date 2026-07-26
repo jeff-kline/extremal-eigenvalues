@@ -29,6 +29,24 @@ the human-readable proof sources are in [`proofs/`](proofs/), and the
 bounded numerical guards for the stated computational claims and representative
 cases are in [`code/`](code/).
 
+### Independent scorecard
+
+Four isolated agents each graded one axis in parallel against external
+literature and the repository's own audit trail (commit `5a57710`,
+2026-07-26; full reasoning in `audit/ledger.md` and the closest-prior-work
+comparisons cited there).
+
+| Axis | Read |
+| --- | --- |
+| Novelty | Closest ancestors (Cardon's bordered-matrix class, Barrett–Jarvis/Vaughan Redheffer asymptotics, Hilberdink's multiplicative-Toeplitz SVD theory) supply the matrix class and techniques, not the specific results here — no prior statement of the condition-number PNT-equivalence, the σ=1 phase transition, the character transfer, or the Liouville-twist obstruction was located. The repo's own novelty audit (E10) is more conservative still, and never separately audited the σ-family (E5). |
+| Depth | Central claims independently re-derived at several load-bearing steps with no gap found; conditional/conjectural claims are labeled as such rather than upgraded. The one disclosed soft spot is a cited external theorem (Hilberdink) that underwrites an unconditional range and could not be checked against the published source directly. |
+| Reach | Both source conjectures are settled, and the extensions (σ-family, character transfer, twist obstruction) are carried out rather than merely asserted — including an executed nonreal-character control. The paper repeatedly self-labels its arithmetic payoff as "encoding, not leverage," which caps how far this reaches outside its own sub-literature. |
+| Evidence | Reproducibility was checked by execution, not just inspection, and the audit's negative-result record (withdrawn claims, a refuted bit-exactness assertion) is unusually candid. Tolerance discipline is real but uneven: several probes print tables without a stated pass/fail threshold, concentrated on exactly the σ-family asymptotic-rate claims. |
+
+Numeric scores are kept outside this repository (see the `repo-rank` skill's
+private log) to avoid committing a number that would outlive its own
+usefulness once the surrounding work has moved on.
+
 ## How to use this repository
 
 This repository was written with substantial assistance from large language models
