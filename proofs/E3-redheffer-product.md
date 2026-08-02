@@ -3,7 +3,7 @@
 Companion to E1/E2. Numerical guard:
 `code/out/probe4.txt` (all findings below tagged). Scope: the *product* statement is in scope; asymptotics of the
 *individual* minimal eigenvalue of Rₙ are explicitly OUT OF SCOPE
-(Vaughan-hard; probe4 shows Θ(1) erratic behavior — see Remark 3).
+(probe4 shows bounded, erratic behavior on its finite grid — see Remark 3).
 
 ## 0. Setup and quoted facts
 
@@ -120,15 +120,12 @@ eigenvalue theorem exists for H̄ₙ, H̃ₙ but not for Rₙ.
 from the dominant eigenvalues, not from the small ones.
 
 **Remark 3 (out of scope: individual small eigenvalues).** Empirically
-(probe4, n ≤ 10⁶) the minimal-modulus eigenvalue of Rₙ is Θ(1) and erratic
-(moduli 0.07–0.28 across the grid, no decay, no c/log n law). Known results
-are upper bounds: Vaughan [paper refs 16, 17] made a detailed study of the
-small eigenvalues — reported bounds include ≪ (log n)^{2/5} unconditionally
-and ≪ log log n under RH, with nontrivial eigenvalues approaching 1 (these
-specific bounds are cited from secondary accounts and are to be verified
-against Vaughan's primary papers before submission); Cardon
-disproved a naive modulus conjecture (anchored in the source paper's own §5
-text). Individual asymptotics remain open and are not pursued here.
+(probe4, n ≤ 10⁶), the minimal-modulus eigenvalue of Rₙ ranges from roughly
+0.07 to 0.28, with no visible decay or `c/log n` law on that grid. This finite
+experiment does not establish an asymptotic order. Vaughan [paper refs 16, 17]
+studied small eigenvalues of Redheffer matrices, and Cardon disproved a naive
+modulus conjecture. Neither result is used here, and this note makes no claim
+about the asymptotic behavior of an individual small eigenvalue.
 
 ## 4. What is used from where
 
@@ -140,4 +137,4 @@ text). Individual asymptotics remain open and are not pursued here.
 | Q_R(0) = ±M(n), det = M(n) | this note (Lemma R1) | proved; probe4 |
 | s₊s₋ = −n + O(log²n) | this note (Lemma R2) | proved; probe4 |
 | product theorem + corollaries | this note | proved; probe4 |
-| Vaughan bounds (Remark 3 only) | Vaughan I/II (paper refs [16,17]) | cited, not used in proofs |
+| prior study of small eigenvalues (Remark 3 only) | Vaughan I/II and Cardon (paper refs [16,17,3]) | context only; not used in proofs |

@@ -1,0 +1,3 @@
+-r requirements.txt
+scipy==1.13.1
+mpmath==1.4.1

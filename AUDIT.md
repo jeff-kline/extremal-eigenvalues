@@ -1,16 +1,14 @@
-# Audit — independent verification log
+# Audit — verification log
 
-Every load-bearing statement in this repository — across all six proof documents
-(`proofs/E1`–`E8`) — has been independently re-derived and numerically re-checked
-from scratch, and a one-command harness reproduces all nine numerical probes
-(**9/9 PASS**). The mathematics is sound. The independent audit surfaced one real
-cross-document discrepancy (the proof notes understated, relative to the paper,
-the range of two singular-value results); it has been reconciled. No error was
-found in any main theorem's proof.
+The repository contains seven proof notes (E1, E2, E3, E5, E7, E8, and E12),
+from-scratch audit scripts, a statement-level ledger, and an eleven-probe
+reproduction harness. The release-candidate run completed **11/11 probes PASS**.
+The accumulated audit found and repaired several cross-document or explanatory
+defects; none changed a main theorem's final statement.
 
-This record also **merges a prior, separate multi-round adversarial verification**
-of the same proof content (see *Prior verification* below); the two arrive at the
-same conclusion independently.
+This record also merges prior process-separated adversarial checks of the same
+proof content (see *Prior verification* below). Model agreement is checking-process
+evidence, not independent peer review.
 
 A complete, granular **per-statement ledger** — every statement tested, its
 outcome, and the evidence — is in [`audit/ledger.md`](audit/ledger.md). The tables
@@ -32,10 +30,10 @@ from scratch. Reports are in [`audit/reports/`](audit/reports/); scripts in
 | **E5** — `σ`-family + a-point obstruction | SOUND | 11 proved, 1 conjecture (labeled) | `e5_product_scale`, `e5_resolvent_lambda1`, `e5_thresholds` |
 | **E7** — extreme singular values at complex `s` | SOUND (post-fix) | 10 proved, 1 conjecture (labeled) | `e7_svd_growth`, `e7_sherman_morrison`, `e7_wnorm_bracket`, `e7_hilberdink_normgrowth` |
 | **E8** — singular vectors, trichotomy, exact identity | SOUND (post-fix) | proved | `e8_identity`, `e8_alignment`, `e8_reciprocity` (+`e8_common`) |
+| **E12** — twist invariance and Liouville obstruction | SOUND (post-fix) | 29 delta-audit entries; novelty unconfirmed | `e12_twist` |
 
-\* E3's only open item is a secondary citation (Vaughan bounds in Remark 3) that
-the note itself flags as unverified and that is **not used** in any proof — out of
-scope for the Theorem, recorded below.
+E9–E12 are delta audits recorded in `audit/ledger.md`; they extend the earlier
+per-note reports without retroactively changing those reports' historical counts.
 
 ### What the independent scripts established (selected)
 
@@ -61,6 +59,9 @@ scope for the Theorem, recorded below.
 - **E8.** The exact identity `⟨g_s, w̄⟩ = M₂^{(s)}(n) − 1` verified to `~2e-16` at
   real and complex `s`; minimal/maximal singular-pair alignment angles → 0;
   SVD-of-inverse reciprocity to `~1e-13`.
+- **E12.** Twist invariance and the Liouville obstruction were checked across nine
+  values of `s` to `≤1.5e-15`; a negative control shows that the conclusion does
+  not hold for an arbitrary multiplicative twist.
 
 The **exact-arithmetic identity checks** (char-poly coefficients over `Fraction`,
 kernel identities in exact integers, `det = m(n)`) are the decisive layer — they
@@ -91,10 +92,9 @@ floating-point checks corroborate the asymptotics but cannot reach the
    `(1−σ₀)/2` away from `σ₀=1`, but are now reconciled to the paper's
    `Φ_{σ₀}(n) = n^{o(1)}` form for the full `σ₀ ∈ (1/2, 1]`, via the same Fact H
    domination input.
-2. **E3 Remark 3 (recorded, out of scope).** The Vaughan bounds cited in E3's
-   Remark 3 are flagged by the note itself as unverified against primary sources
-   and are used in no proof; they do not affect Theorem E3. Left as a citation
-   to-do, not a soundness item.
+2. **E3 Remark 3 (bounded and out of scope).** The note now records only the finite
+   probe range and the fact that Vaughan and Cardon studied related individual
+   eigenvalues. It makes no asymptotic claim and uses neither source in a proof.
 3. **Labeled conjectures (not defects).** E5's F6/F7 and E7 §6 item 5 are
    explicitly labeled open / research-grade in the notes and are not claimed as
    theorems; the independent audit confirms they are correctly downgraded (E5's by
@@ -102,9 +102,11 @@ floating-point checks corroborate the asymptotics but cannot reach the
 
 ## Reproducibility
 
-`code/run_all.py` re-runs all nine probes and checks each against its tracked
-reference in `code/out/`, leaving the working tree clean. It was executed
-end-to-end: **9/9 probes PASS** (~150 s, ≈2.5 min, in a fresh venv). The harness's
+`code/run_all.py` re-runs all eleven probes and checks each against its tracked
+reference in `code/out/`, leaving the working tree unchanged. It was executed
+end-to-end: **11/11 probes PASS** in 181.1 seconds with Python 3.9.6 and NumPy
+2.0.2. A process-separated mechanics lane obtained the same verdict in 186.1
+seconds. The harness's
 internal `TIMEOUT_S = 900` is a per-probe safety ceiling for slow machines, not
 the expected runtime. The only third-party dependency of the probes and harness
 is **numpy** (verified by import scan; all other imports are standard library).
@@ -118,9 +120,9 @@ importing nothing from the former.
 
 ## Prior verification (merged)
 
-The proof content in this repository was previously subjected to a separate,
-multi-round independent adversarial verification covering every main statement
-across all six documents. Every theorem was independently reconstructed and every
+The proof content in this repository was previously subjected to separate,
+multi-round, process-separated adversarial verification covering the six original
+proof notes. Every theorem was reconstructed and every
 numerically checkable claim verified in exact or high-precision arithmetic; all
 main-theorem proofs were found sound. The only defects ever surfaced were three
 items in **remark/corollary prose**, all corrected in the versions shipped here:
@@ -141,7 +143,8 @@ range (Finding 1).
 | Path | Contents |
 | --- | --- |
 | `audit/ledger.md` | **Master per-statement ledger** — every audited statement, its outcome, and the evidence, in one table. |
-| `audit/reports/E1.md … E8.md` | Per-target independent verification reports, each ending in a structured verdict block. |
+| `audit/reports/E1.md … E8.md` | Per-target verification reports for the six original proof notes. |
+| `proofs/E12-liouville-twist-obstruction.md`, `audit/code/e12_twist.py` | Later twist-invariance proof note and its delta-audit check. |
 | `audit/reports/reproduction.md` | The reproduction-harness report. |
 | `audit/code/*.py` | Independent, from-scratch check scripts (numpy + stdlib; two E7 scripts also use scipy/mpmath). |
 | `code/run_all.py`, `code/REPRODUCE.md` | The reproducibility harness and its usage. |

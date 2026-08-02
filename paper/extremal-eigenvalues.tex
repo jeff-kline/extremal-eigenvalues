@@ -8,6 +8,13 @@
 \usepackage{graphicx}
 \usepackage[hmargin=1in]{geometry}
 \usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={Extremal eigenvalues and singular values of sparse matrices related to the prime number theorem},
+  pdfauthor={Jeffery Kline},
+  pdfsubject={Extremal spectral theory of sparse divisor matrices and prime-number-theorem encodings},
+  pdfkeywords={divisor matrix, eigenvalue, singular value, Mobius function, prime number theorem, Redheffer matrix}
+}
 
 % is indented; render it at full text width instead.
 \renewenvironment{abstract}{%
@@ -31,109 +38,136 @@
 to the prime number theorem}
 % sparse matrices related to the prime number theorem, and its eigenvector".
 \author{Jeffery Kline}
-\date{\today}
+\date{Version 0.1.0 release candidate\\August 2, 2026}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}
-Let $m(n) := \sum_{k\le n}\mu(k)/k$. We prove the first conjecture of Kline
-(Linear Algebra Appl.\ 584 (2020) 409--430): the sparse matrices
-$\overline{H}_n$ and $\widetilde{H}_n$ introduced there, both of determinant
-$m(n)$, each have a unique smallest-modulus eigenvalue, and it is real, simple,
-and $m(n)\bigl(1+O(\exp(-c\sqrt{\log n}))\bigr)$ --- asymptotic to the
-determinant, with an explicit rate. The second conjecture,
-$v_n(i)=\mu(i)/i+o(1/n)$, is false: the error at $i=2$ has order $|m(n)|$, so no
-bound $O(n^{-\theta})$ with $\theta>1/2$ holds. We prove the correct replacement
-$j\,v_n(j) = \mu(j) + \lambda_n[(\mu*\mu)(j)-\mu(j)] +
-O(\lambda_n^2(\log_2 2j)^2 A(j))$, with $A(j)$ the number of ordered
-factorizations of $j$. Both matrices embed in the family
-$\overline H^{(\sigma)}_n := \overline{A(k^{-\sigma})}_n$, which interpolates
-the classical Redheffer matrix at $\sigma=0$: the determinant-scale eigenvalue
-is the boundary phenomenon at $\sigma=1$, while for each fixed
-$\sigma\in[0,1)$ the \emph{product} of the small eigenvalues tends to $0$ at
-scale $(1-\sigma)m_\sigma(n)/n^{1-\sigma}$, and ``product $\to 0$'' is
-equivalent to the prime number theorem. For complex $s$ with
-$\operatorname{Re}s\in(1/2,1]$ we determine both extreme singular values,
-$\sigma_{\max}(\overline H^{(s)}_n)\sim\sqrt{n-1}$ and
-$\sigma_{\min}(\overline H^{(s)}_n)\asymp|m_s(n)|/\sqrt{n}$ with explicit
-constant, and their singular vectors --- the minimal pair is asymptotically
-M\"obius on the right, Mertens-profile on the left --- quantifying
-non-normality through a $\Theta(\sqrt n)$ gap between smallest eigenvalue and
-smallest singular value, and yielding a further prime-number-theorem
-equivalence via the condition number. The mechanism transfers to every fixed
-nonprincipal Dirichlet character $\chi$:
-$\kappa(\overline H^{(\chi)}_n)/n\to|L(1,\chi)|\sqrt{B_\chi K_\chi}$, with
-quadratic characters of odd prime conductor giving a certified infinite family
-whose normalized constants recover $L(1,\chi)$, hence class-number/regulator
-data.
+\begin{center}
+\small Living repository:
+\url{https://github.com/jeff-kline/extremal-eigenvalues}.\\
+Permanent version archive: not yet available.
+\end{center}
 
-We delimit the method twice. The provable statements are exactly those attached
-to the point $\lambda=0$ of an underlying resolvent family
-$(\zeta-1)/(\lambda-\zeta)$, and we record the obstruction beyond that point via
-the value distribution of $\zeta$. On the singular side, the M\"obius divisor
-matrix $A(\mu k^{-s})_n$ --- the inverse of the unmodified $A(k^{-s})_n$ --- is
-unitarily equivalent to the squarefree-indicator matrix, twisting by the
-Liouville function being a diagonal similarity, orthogonal at real $s$; a
-reciprocity identity then pairs the singular values of $A(k^{-s})_n$ with those
-of the squarefree matrix in reverse order. Both spectra are therefore computed
-from the squarefree indicator and $\operatorname{Re}s$ alone, and are blind to
-the \emph{signs} of $\mu$; the all-ones row is the unique channel through which
-that cancellation enters. Averaging over the group of unimodular completely
-multiplicative twists calibrates the constant $K_s$ above: its Haar mean is
-$\zeta(2\sigma+1)/\zeta(4\sigma+2)$, while every twist obeys an absolute floor
-of $1/2$, and the arithmetic value at $\tau=0$ lies within $8\%$ of that floor
-on the scale of the mean --- though, for $\sigma<1$, it is not the minimum. The
-zeta- and $L$-function inputs are classical, of de la Vall\'ee
-Poussin--Landau strength; the one modern import is a section-norm theorem of
-Hilberdink.
+\begin{abstract}
+Let $m(n)=\sum_{k\le n}\mu(k)/k$.  Kline (Linear Algebra Appl.\ 584
+(2020), 409--430) introduced two sparse matrices, $\overline H_n$ and
+$\widetilde H_n$, whose determinants equal $m(n)$.  We prove that each has a
+unique eigenvalue of smallest modulus.  This eigenvalue is real, simple, and
+equal to
+\[
+       m(n)\bigl(1+O(\exp(-c\sqrt{\log n}))\bigr).
+\]
+This proves the first conjecture of the 2020 paper, with a rate.  Its second
+conjecture, $v_n(i)=\mu(i)/i+o(1/n)$ for the corresponding eigenvector, is
+false: the error at $i=2$ has order $|m(n)|$, and no bound
+$O(n^{-\theta})$ holds for $\theta>1/2$.  We replace it with the two-term
+expansion
+\[
+jv_n(j)=\mu(j)+\lambda_n[(\mu*\mu)(j)-\mu(j)]
+ +O\!\left(\lambda_n^2(\log_2 2j)^2 A(j)\right),
+\]
+where $A(j)$ counts ordered factorizations of $j$.
+
+The matrices belong to a family $\overline H_n^{(\sigma)}$ that joins the
+Redheffer matrix at $\sigma=0$ to $\overline H_n$ at $\sigma=1$.  For each
+fixed $0\leq\sigma<1$, the product of the small eigenvalues is asymptotic to
+$-(1-\sigma)m_\sigma(n)/n^{1-\sigma}$, and its convergence to zero is
+equivalent to the prime number theorem.  At $\sigma=1$, a single eigenvalue,
+rather than a product, is asymptotic to the determinant.
+
+For complex $s$ with $1/2<\operatorname{Re}s\leq1$, we determine the largest
+and smallest singular values and their singular vectors.  In particular,
+$\sigma_{\max}(\overline H_n^{(s)})\sim\sqrt n$ and
+$\sigma_{\min}(\overline H_n^{(s)})$ is asymptotic to an explicit constant
+times $|m_s(n)|/\sqrt n$.  The minimal right and left singular vectors approach
+a weighted M\"obius vector and a weighted Mertens-sum profile.  The same
+argument applies to every fixed nonprincipal Dirichlet character $\chi$ and
+gives
+$\kappa(\overline H_n^{(\chi)})/n\to
+|L(1,\chi)|\sqrt{B_\chi K_\chi}$.
+
+Finally, we identify two limits of the method.  The eigenvalue argument is
+tied to the point $\lambda=0$ of its resolvent; the relevant sums diverge for
+fixed $\lambda\notin\{0,1\}$.  On the singular side, a Liouville twist shows
+that the unmodified M\"obius divisor matrix has the same singular spectrum as
+a squarefree-indicator matrix.  Its spectrum sees $\mu^2$ and
+$\operatorname{Re}s$, but not the signs of $\mu$; the modified all-ones row is
+the channel that retains their cancellation.  The analytic inputs are
+classical except for a section-norm theorem of Hilberdink.
 \end{abstract}
 
 \section{Introduction and statement of results}
 
-Throughout, ``the paper'' refers to J.\ Kline, \emph{On the eigenstructure of
-sparse matrices related to the prime number theorem}, Linear Algebra
-Appl.\ 584 (2020) 409--430 \cite{kline2020}. That paper studies sparse lower
-triangular arithmetic matrices $A(f)$ built from an arithmetic function $f$,
-and two row-one modifications $\overline{H}_n$, $\widetilde{H}_n$ of
-$H := A(h)$, $h(k):=1/k$. It conjectures (C-EIG) that the eigenvalue of smallest
-modulus of $\overline{H}_n$ (respectively $\widetilde{H}_n$) is asymptotic to
-$\det\overline{H}_n$ (respectively $\det\widetilde{H}_n$), both of which equal
-$m(n) := \sum_{k\le n}\mu(k)/k$. This note proves that conjecture with an
-explicit convergence rate, modulo one classical unconditional estimate on
-$m(n)$ and three structural facts quoted verbatim from the paper. The
-paper's second conjecture (C-VEC), concerning the eigenvector $v_n$
-associated with $\lambda_n$, is also settled here, in the opposite
-direction: we show C-VEC is false as stated, and prove a corrected two-term
-asymptotic expansion in its place. Thus both conjectures of the paper are
-settled: the first is proved, the second is disproved and replaced. As a
-companion, Section~\ref{sec:redheffer} treats the classical Redheffer matrix
-$R_n$ itself (row weight $1$ rather than the harmonic weight $h$ used
-throughout): there the determinant-scale law fails for the individual
-smallest eigenvalue, and the correct analogue of Theorems~\ref{thm:main1}
-and~\ref{thm:main2} concerns instead the product of the small eigenvalues.
+The starting point is J.\ Kline, \emph{On the eigenstructure of sparse
+matrices related to the prime number theorem}, Linear Algebra Appl.\ 584
+(2020), 409--430 \cite{kline2020}; we call it the \emph{source paper}.  It
+associates a lower-triangular divisor matrix $A(f)$ with an arithmetic function
+$f$.  For the harmonic weight $h(k)=1/k$, the matrix $H=A(h)$ has entries
+\[
+ H(i,j)=\begin{cases}j/i,&j\mid i,\\0,&j\nmid i.\end{cases}
+\]
+The source paper studies two changes to the first row of $H_n$.
+The matrix $\overline H_n$ has an all-ones first row, while
+$\widetilde H_n$ has first row
+$(|\mu(1)|,\ldots,|\mu(n)|)$.  Both determinants equal
+\[
+             m(n):=\sum_{k\le n}\frac{\mu(k)}{k}.
+\]
 
-Both $\overline H_n$ (harmonic weight $h$) and $R_n$ (unweighted, i.e.\
-weight $1$) are the two endpoints, $\sigma=1$ and $\sigma=0$ respectively,
-of a one-parameter family $\overline H^{(\sigma)}_n$, $\sigma\in[0,1]$,
-built from the completely multiplicative weight $k^{-\sigma}$
-(Section~\ref{sec:family}); from this vantage the determinant-scale
-minimal-eigenvalue phenomenon of Theorems~\ref{thm:main1}--\ref{thm:main2}
-is revealed as a phase transition occurring exactly at the boundary
-$\sigma=1$.
+The source paper made two conjectures.  The first, C-EIG, says that the
+eigenvalue of smallest modulus is asymptotic to the determinant for both
+matrices.  The second, C-VEC, says that the corresponding eigenvector of
+$\overline H_n$, normalized by $v_n(1)=1$, satisfies
+$v_n(i)=\mu(i)/i+o(1/n)$ uniformly in $1\leq i\leq n$.
 
-Extending $\overline H^{(\sigma)}_n$ to complex parameter $s=\sigma_0+i\tau$
-(Section~\ref{sec:svd}), we determine its extreme singular values, giving an
-explicit measure of the non-normality of these matrices and a further
-equivalence to the prime number theorem via the condition number.
+We prove C-EIG with an explicit convergence rate.  We disprove C-VEC and give
+a two-term expansion in its place.  The failure is not a remote boundary
+effect: it appears in the coordinate $i=2$, where the error has order
+$|m(n)|$.
 
-Section~\ref{sec:characters} then leaves the zeta family: for every fixed
-nonprincipal Dirichlet character $\chi$ it transfers the exact inverse and
-extreme-singular-pair theory to the weight $\chi(k)/k$.  The quadratic
-characters of odd prime conductor provide an infinite source family, and
-the normalized condition-number limits recover $L(1,\chi)$, hence the
-class-number/regulator quantities of quadratic fields.  All assertions are
-for fixed $\chi$; conductor-uniformity is explicitly excluded.
+The two conjectures lead to a broader spectral picture.  Replacing $1/k$ by
+$k^{-\sigma}$ gives a family $\overline H_n^{(\sigma)}$ whose endpoints are
+the Redheffer matrix at $\sigma=0$ and $\overline H_n$ at $\sigma=1$.  For
+$0\leq\sigma<1$, the natural determinant-scale quantity is the product of the
+small eigenvalues.  At $\sigma=1$, it is one eigenvalue.  This change marks a
+phase boundary in the family.
+
+For complex $s=\sigma_0+i\tau$, we then study singular values.  When
+$1/2<\sigma_0\leq1$, we find both extreme singular values and their vectors.
+At $s=1$, the smallest singular value is smaller than the smallest eigenvalue
+by a factor of order $\sqrt n$; this gives a concrete measure of non-normality.
+The condition number also records a classical equivalent form of the prime
+number theorem.
+
+The singular-value argument is not confined to the zeta family.  For each
+fixed nonprincipal Dirichlet character $\chi$, it applies to the weight
+$\chi(k)/k$.  Quadratic characters of odd prime conductor supply an infinite
+family, and the normalized condition-number constants recover $L(1,\chi)$
+and hence the corresponding quadratic class-number or regulator data.  The
+result is pointwise in $\chi$; no estimate uniform in the conductor is claimed.
+
+Several parts of this framework have close precedents.  Cardon's Dirichlet
+matrices and Camargo's bordered formulation already contain the matrix class
+and determinant identity \cite{cardon,camargo2021}.  The Redheffer
+characteristic polynomial and its two dominant eigenvalues come from
+Barrett--Forcade--Pollington and Barrett--Jarvis
+\cite{bfp,barrettjarvis}.  Hilberdink's multiplicative-Toeplitz theory supplies
+the section-norm estimate used in the singular-value range
+\cite{hilberdink2009,hilberdink2015,hilberdink2017}.  The contribution claimed
+here is narrower: the two conjecture settlements, the interpolating-family
+results, the extreme singular-value and singular-vector formulas for the
+row-modified matrices, and the stated obstruction.  For the fixed-character
+package, no matching result was found in the bounded literature search recorded
+with this repository; this is not a claim of global priority.
+
+Two obstruction results state what the method does not provide.  The
+eigenvalue argument is tied to the point $\lambda=0$ of a resolvent family;
+fixed $\lambda\notin\{0,1\}$ leads to divergent partial sums.  The unmodified
+singular spectrum is invariant under a Liouville twist and therefore cannot
+see the signs of $\mu$.  These are limits on this matrix method, not claims
+that squarefree data cannot encode the prime number theorem or the Riemann
+hypothesis.
 
 \subsection{Notation and standing facts}
 
@@ -484,33 +518,16 @@ with the corresponding twisted-M\"obius and twisted-Mertens singular
 vectors.  Corollary~\ref{cor:quadratic-transfer} supplies one such family
 for every odd prime conductor.
 
-Theorem~\ref{thm:main1} is proved in Section~\ref{sec:localization}, after
-the kernel identity (Section~\ref{sec:kernel}), the series form of the
-eigencondition (Section~\ref{sec:series}), and the bounds needed for the
-Rouch\'e argument (Section~\ref{sec:bounds}). Theorem~\ref{thm:main2} is
-proved in Section~\ref{sec:tilde} by running the same argument with a
-different first-row weight. Theorem~\ref{thm:expansion} is proved in
-Section~\ref{sec:expansion-proof}, building on the scalar eigenvector
-functions $W_j$ developed in Section~\ref{sec:wfunctions}. Theorems
-\ref{thm:disproof} and~\ref{thm:nopower} are proved in
-Section~\ref{sec:disproof}. Theorem~\ref{thm:redheffer} is proved in
-Section~\ref{sec:redheffer}, which is logically independent of
-Sections~\ref{sec:kernel}--\ref{sec:disproof} apart from quoting the kernel
-identity of Lemma~\ref{lem:kernel}. Theorem~\ref{thm:family} and
-Proposition~\ref{prop:vertline} are proved in Section~\ref{sec:family},
-which develops the interpolating family $\overline H^{(\sigma)}_n$ in full
-and is logically independent of Sections~\ref{sec:kernel}--\ref{sec:redheffer}
-apart from reusing the kernel identity of Lemma~\ref{lem:kernel} and the
-mechanisms of Lemma~\ref{lem:redheffer-det} and Theorem~\ref{thm:nopower}.
-Theorem~\ref{thm:svd} is proved in Section~\ref{sec:svd}, which extends
-$\overline H^{(\sigma)}_n$ to complex $s=\sigma_0+i\tau$ and reuses the
-determinant and row-computation identities of Theorem~\ref{thm:famdet}(a)
-and Fact~G1 (in complex form) but is otherwise self-contained.
-Theorem~\ref{thm:character-transfer} is proved in
-Section~\ref{sec:characters} by transporting the exact inverse and norm
-argument through complete multiplicativity and the fixed-character prime
-number theorem.  Numerical checks are collected in
-Section~\ref{sec:numerics}.
+The paper is organized by mechanism.  Sections~\ref{sec:kernel}--
+\ref{sec:tilde} prove the two smallest-eigenvalue theorems through a kernel
+identity, a scalar eigencondition, cancellation bounds, and Rouch\'e's
+theorem.  Sections~\ref{sec:wfunctions}--\ref{sec:disproof} derive the
+eigenvector expansion and disprove C-VEC.  Section~\ref{sec:redheffer}
+treats the Redheffer endpoint, and Section~\ref{sec:family} develops the
+interpolating family.  Sections~\ref{sec:svd} and~\ref{sec:characters}
+handle singular values, singular vectors, and the Dirichlet-character
+transfer.  Section~\ref{sec:numerics} states what the finite computations
+check and what they cannot establish.
 
 \section{The kernel identity}\label{sec:kernel}
 
@@ -1379,14 +1396,11 @@ i.e.\ from the dominant eigenvalues, not from the small ones.
 
 \begin{remark}[out of scope: individual small eigenvalues]\label{rem:redheffer-3}
 Empirically (\texttt{probe4}, $n\le10^6$) the minimal-modulus eigenvalue of
-$R_n$ is $\Theta(1)$ and erratic (moduli $0.07$--$0.28$ across the grid, no
-decay, no $c/\log n$ law). Known results are upper bounds: Vaughan
-\cite{vaughanI,vaughanII} made a detailed study of the small eigenvalues
---- reported bounds include $\ll(\log n)^{2/5}$ unconditionally and
-$\ll\log\log n$ under RH, with nontrivial eigenvalues approaching $1$;
-Cardon disproved a naive modulus conjecture \cite{cardon}. Individual
-asymptotics remain open and are not pursued here.
-% cited from secondary accounts; verify against Vaughan I/II primary papers.
+$R_n$ is erratic on the tested grid (moduli $0.07$--$0.28$), with no visible
+decay or $c/\log n$ law.  Vaughan \cite{vaughanI,vaughanII} studied the small
+eigenvalues, and Cardon disproved a naive modulus conjecture \cite{cardon}.
+We do not use those results here, and we make no asymptotic claim about an
+individual small eigenvalue of $R_n$.
 \end{remark}
 
 \section{The interpolating family $\overline{H}^{(\sigma)}_n$}\label{sec:family}
@@ -2517,7 +2531,7 @@ Indeed, the classical zero-free line for $L(s,\chi)$ gives
 $\sum_{k\le x}\mu(k)\chi(k)=o_\chi(x)$ (with a de la Vall\'ee
 Poussin--Landau rate for fixed conductor); Abel summation gives convergence
 at $s=1$, and Abel's theorem identifies the limit with $1/L(1,\chi)$.
-See, for example, \cite{davenport}.  The constants here are allowed to
+See, for example, \cite[Chs.~15 and 20]{davenport}.  The constants here are allowed to
 depend on $\chi$; no conductor-uniform assertion is made.
 \end{fact}
 
@@ -2663,7 +2677,7 @@ Distinctness in the naturally indexed category is immediate because $p$ is
 the least positive integer at which $\chi_p$ vanishes.  The formula for
 $B_{\chi_p}$ removes the single Euler factor at $p$ from
 $\sum\mu(k)^2/k^2=15/\pi^2$; (C11) is (C5), and the final assertion is the
-analytic class-number formula \cite{davenport}.
+analytic class-number formula \cite[Ch.~7]{davenport}.
 \end{proof}
 
 \begin{remark}[scope, aliases, and the next boundary]\label{rem:character-scope}
@@ -3498,7 +3512,7 @@ kernel identity, $i=0$ (reused) & Lemma~\ref{lem:kernel} above & proved above \\
 $Q_R(0)=\pm M(n)$, $\det R_n=M(n)$ (Lemma~\ref{lem:redheffer-det}) & this note & proved; probe4 \\[2pt]
 $s_+s_- = -n+O(\log^2n)$ (Lemma~\ref{lem:dominant-product}) & this note & proved; probe4 \\[2pt]
 product theorem + corollaries (Theorem~\ref{thm:redheffer}) & this note & proved; probe4 \\[2pt]
-Vaughan bounds (Remark~\ref{rem:redheffer-3} only) & Vaughan I/II \cite{vaughanI,vaughanII} & cited, not used in proofs \\[2pt]
+prior study of individual small eigenvalues (Remark~\ref{rem:redheffer-3} only) & Vaughan I/II and Cardon \cite{vaughanI,vaughanII,cardon} & context only; not used in proofs \\[2pt]
 char.\ poly.\ + $d_{nk}(\sigma)$ identification & paper Thm.\ 9 + Thm.\ 12 proof ($f=f_\sigma$) & quoted (G1; same scope as Fact~F1, verified) \\[2pt]
 $\det = \sum g_\sigma$ & paper Lemma 7 & quoted (G2) \\[2pt]
 Dirichlet inverse $\mu f$ (Thm.~\ref{thm:famdet}a) & this note (one line) & proved \\[2pt]
@@ -3525,23 +3539,21 @@ maximal singular pair (Theorem~\ref{thm:maxpair}) & this note & proved; probe8 \
 one small singular value; trichotomy (Corollaries~\ref{cor:onesmall}--\ref{cor:trichotomy}) & this note (Weyl) & proved; probe8b \\[2pt]
 exact identity $\langle g_s,\bar w\rangle = M_2^{(s)}(n)-1$; near-orthogonality (Proposition~\ref{prop:orthopair}) & this note & proved; probe8 exact match $0.0279$ \\[2pt]
 $M_2^{(s)}(n) = o(\sqrt n)$, all $\sigma_0\in(1/2,1]$ & this note (one-line convolution bound) & proved \\
-fixed-character limit $m_\chi(n)\to1/L(1,\chi)$ (Fact~\ref{fact:dirichlet}) & classical zero-free line + Abel summation \cite{davenport} & cited; pinpoint locator pending \\[2pt]
+fixed-character limit $m_\chi(n)\to1/L(1,\chi)$ (Fact~\ref{fact:dirichlet}) & classical zero-free line + Abel summation \cite[Chs.~15 and 20]{davenport} & cited + derived \\[2pt]
 character determinant, inverse, extreme singular pairs (Theorem~\ref{thm:character-transfer}) & this note (complete multiplicativity + rank-one transfer) & proved; probe9 checks C1--C2, finite-$n$ C3, C4 scale, minimal-vector C6, and C10, including nonreal $\chi$ \\[2pt]
-quadratic prime-conductor supply and class-number limit (Corollary~\ref{cor:quadratic-transfer}) & Legendre characters + Dirichlet class-number formula \cite{davenport} & proved/cited; probe9 checks quadratic C1--C3 controls \\
+quadratic prime-conductor supply and class-number limit (Corollary~\ref{cor:quadratic-transfer}) & Legendre characters + Dirichlet class-number formula \cite[Ch.~7]{davenport} & proved/cited; probe9 checks quadratic C1--C3 controls \\
 \end{longtable}
 }
 
 \clearpage
 
-\begin{remark}
-The following are open write-up chores, not mathematical gaps: finalize the
-Fact~CL citation formatting (verify the Lee--Leong reference details;
-Walfisz for the stronger rate); state an explicit value of $n_0$ if an
-effective version of Theorem~\ref{thm:main1} is wanted (see the effectivity
-remark after Theorem~\ref{thm:main1} -- the as-proved thresholds are
-astronomical). The results of this paper have been checked against exact
-and high-precision numerical computations; the corresponding scripts and
-their outputs accompany this repository under \texttt{code/}.
+\begin{remark}[effectivity and computational scope]
+The proof gives an asymptotic threshold $n_0$ but no practical explicit value;
+the effectivity estimate after Theorem~\ref{thm:main1} explains why.  Exact
+and floating-point computations check the finite identities and representative
+cases stated in Section~\ref{sec:numerics}.  They do not test the unreachable
+asymptotic range or replace the proofs.  The scripts and recorded outputs
+accompany this repository under \texttt{code/}.
 \end{remark}
 
 \begin{thebibliography}{9}

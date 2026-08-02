@@ -1,70 +1,65 @@
 # Pre-publication validation
 
-A second, independent adversarial pass over this repository (complementing the
-per-statement record in [`../AUDIT.md`](../AUDIT.md) and
-[`ledger.md`](ledger.md)), covering not just the mathematics but reproducibility,
-the document build, privacy/history hygiene, the external-citation chain, and
-release readiness.
+This record summarizes the repository's accumulated mathematical, computational,
+document, and hygiene checks. Detailed statement-level outcomes are in
+[`ledger.md`](ledger.md). Process-separated model checks are not peer review.
 
-**Verdict: publishable.** Every central theorem is proved or rests on a
-primary-source–verified citation; the paper and proof notes agree at the claimed
-strength; the numerical layer reproduces; the paper builds; and no secret or
-private path appears in the tree or history.
+**Mathematical and computational verdict:** the stated main results are supported
+by the proof notes and the recorded checks. **Release verdict:** still a draft
+candidate until the version is frozen, tagged, archived, and verified.
 
 ## Mathematics
-All six proof families (E1, E2, E3, E5, E7, E8) were independently re-derived from
-definitions by fresh, blind verifiers and then cross-checked against the repository's
-own audit. Exact-arithmetic layers reproduce with zero error — `det = m(n)` and the
-characteristic-polynomial / kernel identities over exact rationals and integers, and
-the primorial witness `|(μ*³−μ*²)(P_r)| = 3^r − 2^r`. The exact inner-product
-identity `⟨g_s, w̄⟩ = M₂^{(s)}(n) − 1` was derived symbolically and corroborated
-numerically to ~2e-16 (it cannot be checked in exact rational arithmetic because
-`k^{−s}` is transcendental for complex `s` — so it is an exactly-derived identity
-with numeric corroboration, not an exact-arithmetic computation). Asymptotic-rate
-claims are treated as mechanism-proved with numerically unreachable thresholds, as
-the notes state.
 
-One cross-document strength gap was found and fixed during this pass: the E8
-bulk-window corollaries (E8.4/E8.5) had retained a weaker Schur exponent and now
-match the paper's `Φ_{σ₀}(n) = n^{o(1)}` window on the full `σ₀ ∈ (1/2, 1]`.
+Seven current proof-note families are present: E1, E2, E3, E5, E7, E8, and E12.
+They cover exact characteristic-polynomial and kernel identities, the two original
+conjectures, the interpolating family, extreme singular values and vectors, and
+the Liouville-twist limitation. Later E9–E12 delta audits and their corrections are
+recorded in the ledger.
 
-## External citations (load-bearing)
-All verified against primary sources:
+Exact-arithmetic checks include determinant and characteristic-polynomial
+identities and the primorial witness. Floating-point checks corroborate the
+finite computations and perturbative mechanisms but do not establish inaccessible
+asymptotic regimes. The E8 inner-product identity is derived algebraically and
+corroborated numerically; it is not presented as an exact-rational computation for
+complex `s`.
 
-- **Hilberdink** — section-norm growth `Φ_α(N) = N^{o(1)}` on `[1/2,1]`
-  (Fact H): *Multiplicative Toeplitz matrices and the Riemann zeta function*,
-  Four Faces of Number Theory (EMS, 2015), Theorem 3.1 and eq. (3.33), with proofs
-  in *An arithmetical mapping…*, Acta Arith. 139 (2009), Theorem 2.3.
-- **Kline**, LAA 584 (2020) — characteristic-polynomial / determinant / kernel
-  machinery used across E1–E3.
-- **Barrett–Jarvis**, LAA 162 (1992), and **Barrett–Forcade–Pollington**,
-  LAA 107 (1988) — the Redheffer characteristic-polynomial decomposition and the
-  dominant eigenvalues `s± = ±√n + ½ log n + …` (E3, Facts R1–R2).
-- **Walfisz** (1963), **Lee–Leong** (arXiv:2208.06141), **Rosser–Schoenfeld**
-  (Illinois J. Math. 6, 1962) — the classical/explicit Mertens bounds.
-- The Landau oscillation theorem (`n^{−1/2}` optimality) is standard.
+## External citations
 
-Cardon (a disproved modulus conjecture) and Vaughan I/II (E3 Remark 3 only) are
-cited but used in no proof.
+Load-bearing sources and pinpoints are recorded in the paper and ledger, including
+Kline; Barrett–Jarvis; Barrett–Forcade–Pollington; Hilberdink; Walfisz;
+Lee–Leong; Rosser–Schoenfeld; and Davenport. Vaughan and Cardon are cited only for
+context about individual Redheffer eigenvalues and are not used in a proof.
+
+The prior-work search is bounded and corpus-relative. It supports the comparison
+statements in `audit/PRIOR_WORK.md`; it does not prove universal priority.
 
 ## Reproducibility
-`code/run_all.py` re-runs all nine probes and checks each against its tracked
-reference, restoring `code/out/` afterwards: **9/9 PASS** in a fresh
-Python 3.9 / NumPy 2.0.2 environment (~150 s; the script's `TIMEOUT_S = 900` is a
-per-probe safety ceiling). The harness restores its reference outputs from a
-per-probe `finally` — so an interrupt (Ctrl-C) or unexpected error leaves
-`code/out/` untouched — and takes a repo-scoped exclusive lock (POSIX `fcntl`;
-macOS/Linux) so two runs cannot race; a second concurrent run exits with status 2.
-Both properties are exercised by `code/test_run_all.py`.
+
+The release-candidate harness completed **11/11 probes PASS** in 181.1 seconds with
+Python 3.9.6 and NumPy 2.0.2. A process-separated mechanics lane obtained the same
+verdict in 186.1 seconds. The harness restores `code/out/` after each probe and
+uses a POSIX lock to refuse concurrent runs. `code/test_run_all.py` checks both
+robustness properties. See [`reports/reproduction.md`](reports/reproduction.md).
 
 ## Document and hygiene
-The paper builds cleanly (44 pp) and is text-identical to the tracked PDF; its
-metadata carries no author path, username, or machine name, and no embedded
-files/JavaScript. The tree and history contain no credentials and no absolute local
-paths.
 
-## Method
-One independent verifier per proof family, each reconstructing the load-bearing
-statements in its own words and writing checks that import nothing from `code/`;
-a separate primary-source pass on every load-bearing citation; and an independent
-reproduction, build, and hygiene pass. Numerics **verify**; they do not prove.
+The current paper builds to 55 pages. With the source date fixed to August 2,
+2026, two clean pdfTeX builds were byte-identical; the tracked PDF had SHA-256
+`afc02c727ec947b81d6ae73ced03f86639b580f51e0d0d5e212102e4f9c51045`
+at this validation step. Pages 1–8 and the revised source-status table on page 52
+were rendered and inspected for clipping, overlap, broken glyphs, and section-flow
+defects; none were found. Final release
+hashes belong in `MANIFEST.sha256` and must be regenerated after the candidate is
+otherwise frozen.
+
+Repository scans found no credentials or unredacted private paths in tracked
+files. Build intermediates, virtual environments, and temporary renderings are
+ignored. Public scholarly identifiers and the intentional AI-assistance disclosure
+are not privacy defects.
+
+## Method and limits
+
+The audit combines proof reconstruction, exact and numerical checks, primary-source
+pinpoints, reproduction runs, PDF build/render inspection, and repository-hygiene
+scans. It supports a bounded admission decision; it is not a certificate of
+correctness or originality.

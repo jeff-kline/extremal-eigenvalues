@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite version 0.1.0. For corrections and later versions, see the living repository."
+title: "Extremal eigenvalues and singular values of sparse matrices related to the prime number theorem"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+repository-code: "https://github.com/jeff-kline/extremal-eigenvalues"
+url: "https://github.com/jeff-kline/extremal-eigenvalues"
+license: GPL-3.0-only
+abstract: >-
+  Proofs and reproducible computations settling two conjectures about sparse
+  divisor matrices whose determinants are weighted Möbius sums, together with
+  results on an interpolating family, extreme singular values and vectors,
+  fixed Dirichlet-character transfers, and a Liouville-twist obstruction.
+keywords:
+  - divisor matrix
+  - eigenvalue
+  - singular value
+  - Möbius function
+  - prime number theorem
+  - Redheffer matrix
+  - Dirichlet character

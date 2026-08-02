@@ -61,7 +61,7 @@ mechanism, not the asymptotic rate.
 | C2 | Corollary 2 (one eigenvalue must be small-ish) | PROVED | by hand |
 | Rm1 | Remark 1 (why `R_n` has no E1-type theorem) | PROVED (context) | standard fact |
 | Rm2 | Remark 2 (sharpness: all error from Lemma R2) | PROVED | — |
-| Rm3 | Remark 3 (individual small eigenvalues; Vaughan bounds) | SKETCH-with-gap | secondary-source citation, self-flagged, **unused** in any proof |
+| Rm3 | Remark 3 (individual small eigenvalues) | RESOLVED / OUT OF SCOPE | finite probe range and contextual sources only; no asymptotic claim and **unused** in any proof |
 
 ## E5 — σ-family + a-point obstruction  ·  [report](reports/E5.md)  ·  verdict: 12 audited, 11 PROVED, 1 CONJECTURE — **SOUND**
 
@@ -532,18 +532,18 @@ reviewer restricted to the diff.
 
 ## Totals
 
-60 enumerated statement-entries across the six documents (plus 29 further
-entries in the E12 pass of 2026-07-25, tallied in that section) (per-report verdict
+60 enumerated statement-entries across the six original proof notes, plus 29
+further entries for the seventh note, E12, in the 2026-07-25 pass (per-report verdict
 tallies are authoritative: E5's report counts 12 audited, splitting two of the
 rows below). Every entry carries an outcome above;
 no statement is in an unresolved ERROR state. The earlier E7.3/E8.2 range issue
 and all localized E9 mathematical/computational defects are reconciled.
-Remaining non-blocking items: E3 Remark 3's unused Vaughan citation (out of
-scope); labeled conjectures E5 F6/F7 and E7 §6.5 (correctly open); E9/E10
+Remaining non-blocking items: labeled conjectures E5 F6/F7 and E7 §6.5
+(correctly open); E9/E10
 publication priority (unresolved, with the exact C3--C6 theorem source-negative
-in the audited corpus); the Davenport pinpoint citation; and E9
-release-hygiene exclusion of generated
-build logs. E9--E11 add delta-only adversarial/release audits
+in the audited corpus). The E3 contextual wording, Davenport pinpoints, and
+generated-build-log exclusions were resolved during release preparation.
+E9--E11 add delta-only adversarial/release audits
 without changing the earlier
-per-report counts. Reproducibility of the numerical layer: **10/10 probes PASS** (see
+per-report counts. Reproducibility of the numerical layer: **11/11 probes PASS** (see
 [reproduction.md](reports/reproduction.md)).

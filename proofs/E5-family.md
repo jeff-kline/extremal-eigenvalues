@@ -272,8 +272,8 @@ whose zeros solve the **palindromic quadratic z λ² − (1+z) λ + z = 0**
   above is the correct one and is what matches probe5 at σ = 0.9.
 
 **A-point obstruction (downgrades F6/F7 as stated).** The finite-n eigencondition has the resolvent form
-Φₙ(λ) = λ − 1 − Sₙ(λ), where Sₙ(λ) := Σ_{2≤j≤n} j^{−σ}·[(ζ−1)/(λ−ζ)](j) is
-the j^{−σ}-weighted partial sum of the Dirichlet coefficients of
+Φₙ(λ) = λ − 1 − Sₙ(λ), where Sₙ(λ) := Σ_{2≤j≤n} j^{−σ} F_λ(j) and
+F_λ(j) denotes the jth Dirichlet coefficient of
 F_λ(s) := (ζ(s)−1)/(λ − ζ(s)). The singularities of F_λ are the λ-points of
 ζ (solutions of ζ(s) = λ). By Voronin universality (unconditional), for
 every λ ∉ {0, 1} there are λ-points with real part arbitrarily close to 1;
