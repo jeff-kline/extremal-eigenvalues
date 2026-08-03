@@ -1,13 +1,12 @@
 # Verification record
 
-**State:** CANDIDATE
+**State:** ADMITTED
 
-**Candidate version:** 0.1.0
+**Version:** 0.1.0
 
-**Planned tag:** `v0.1.0`
+**Tag:** `v0.1.0`
 
-This file records checks against the working release candidate. Final commit,
-manifest, tag, archive, and DOI fields remain empty until those objects exist.
+This file records candidate, tag, and public-archive checks for version 0.1.0.
 
 ## Tested environment
 
@@ -69,7 +68,7 @@ The source uses a literal draft date. With the build environment fixed by
 `SOURCE_DATE_EPOCH=1785646800` and `FORCE_SOURCE_DATE=1`, two clean three-pass
 pdfTeX builds were byte-identical.
 
-Validation-step PDF:
+Tagged-release PDF:
 
 ```text
 pages: 55
@@ -79,7 +78,18 @@ sha256: afc02c727ec947b81d6ae73ced03f86639b580f51e0d0d5e212102e4f9c51045
 Pages 1–8 were rendered and visually inspected after the abstract and
 introduction rewrite; page 52 was inspected after the final source-status edit.
 No clipping, overlap, broken glyphs, or section-flow defect was found. This
-candidate hash is pinned again in the complete release manifest.
+candidate hash is pinned in the immutable release manifest.
+
+After DOI activation, the living paper was rebuilt with the active version DOI.
+Two clean three-pass builds were again byte-identical:
+
+```text
+pages: 55
+sha256: b50012433809159302889ea589ff073c2c356c9cf51ccd45f051526420f87cc0
+```
+
+The tagged PDF remains unchanged; this second hash belongs to the
+postpublication living-metadata commit.
 
 ## Exact and adversarial checks
 
@@ -124,12 +134,39 @@ links, release-state metadata, and `git diff --check`.
 
 | Field | Value |
 |---|---|
-| Commit | Pending |
-| Tag | Pending |
-| GitHub Release | Pending |
-| Zenodo record | Pending |
-| DOI | Pending |
-| Provider-artifact byte check | Pending |
+| Commit | `77f01e07c08db048a96dbcb136456b008d01a504` |
+| Annotated tag | `v0.1.0` (tag object `401bc30dfb6a074482fae8ac996624ffcf85f548`) |
+| GitHub Release | [Version 0.1.0](https://github.com/jeff-kline/extremal-eigenvalues/releases/tag/v0.1.0), published 2026-08-02 21:42:17 UTC |
+| Zenodo record | [21764114](https://zenodo.org/records/21764114) |
+| Version DOI | [10.5281/zenodo.21764114](https://doi.org/10.5281/zenodo.21764114) |
+| Concept DOI | [10.5281/zenodo.21764113](https://doi.org/10.5281/zenodo.21764113) |
+| Published filename | `jeff-kline/extremal-eigenvalues-v0.1.0.zip` |
+| Published size | 947,730 bytes |
+| Zenodo checksum | `md5:4c48373d4ba1dc82442d1c0976b3f508` |
+| SHA-256 | `fb74afee03c81b5263fae3c89d3e2aa5293a0c6cb1aba65c8b1ef6d2e2e8b84f` |
+| Provider-artifact byte check | PASS: two GitHub API zipballs and the Zenodo download are byte-identical |
 
-The release must not be described as verified or admitted until these fields and
-the corresponding R1 checks are complete.
+The archived-state audit reported **10 PASS, 0 FAIL** and one expected warning
+for the repository's nonstandard paper path. The extracted Zenodo archive also
+passes all 80 entries in its internal manifest.
+
+The public result listing was committed to the site as
+`cba52dd560027ed343431befaa51bff84bc1de07` and verified live at
+[Experimental Mathematics](https://jeff-kline.github.io/). It links the
+canonical repository and exact-version DOI and uses the approved display title
+“Sparse Divisor-Matrix Spectra.”
+
+The final admitted-state mechanical audit reported **10 PASS, 0 FAIL** and one
+expected warning because the paper source is `paper/extremal-eigenvalues.tex`
+rather than the conventional `paper/main.tex` path.
+
+### Archive-representation note
+
+GitHub exposes more than one valid ZIP representation. The web
+`/archive/refs/tags/` file was initially pinned twice before release (945,416
+bytes, SHA-256 `c7e52f57...`) but is not the form Zenodo ingested. Zenodo used
+GitHub's canonical API `zipball/v0.1.0` representation. Two downloads from that
+endpoint and the Zenodo file match exactly at 947,730 bytes and the SHA-256
+recorded above. A separate deterministic `git archive` also matched across two
+runs (945,416 bytes, SHA-256 `77c16c642...`). These representations are kept
+distinct rather than incorrectly compared.

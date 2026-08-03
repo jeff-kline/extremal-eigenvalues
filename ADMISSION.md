@@ -1,19 +1,23 @@
 # Admission record
 
-**Current verdict:** NOT YET ADMITTED
+**Current verdict: ADMITTED**
 
-**Release state:** CANDIDATE
+**Release state:** ADMITTED
 
-**Candidate version:** 0.1.0
+**Version:** 0.1.0
 
-**Planned tag:** `v0.1.0`
+**Tag:** `v0.1.0`
 
-**Permanent archive:** Not yet created
+**Tagged commit:** `77f01e07c08db048a96dbcb136456b008d01a504`
 
-This is the live gate record for the first stable release. Admission will mean
-that the project passed its defined prior-work, consistency, reproducibility,
-and archive checks against one frozen commit. It will not mean peer review, a
-correctness certificate, or proof of global novelty.
+**Version DOI:** [10.5281/zenodo.21764114](https://doi.org/10.5281/zenodo.21764114)
+
+**Concept DOI:** [10.5281/zenodo.21764113](https://doi.org/10.5281/zenodo.21764113)
+
+This is the live gate record for the first stable release. The project passed
+its defined prior-work, consistency, reproducibility, archive, and public-
+listing checks against one frozen commit. Admission does not mean peer review,
+a correctness certificate, or proof of global novelty.
 
 ## Standard applied
 
@@ -25,14 +29,17 @@ Work”](https://jeff-kline.github.io/posts/research-program/index.html), versio
 
 **Selected route:** Zenodo GitHub integration.
 
-- The repository owner must enable `jeff-kline/extremal-eigenvalues` in Zenodo
-  before the GitHub Release is created.
-- The candidate contains no DOI because the integration mints it only after the
-  GitHub Release.
-- No separate manual Zenodo deposit may be created for this version.
-- Before the GitHub Release, the public GitHub tag zipball must be downloaded
-  twice and pinned with matching bytes. A separate deterministic `git archive`
-  will also be generated twice, but it is not the provider byte-identity target.
+- The repository owner enabled `jeff-kline/extremal-eigenvalues` in Zenodo; no
+  separate manual deposit was created.
+- GitHub Release `v0.1.0` triggered Zenodo record `21764114`.
+- Two canonical GitHub API zipball downloads and Zenodo's published file are
+  byte-identical: 947,730 bytes, SHA-256
+  `fb74afee03c81b5263fae3c89d3e2aa5293a0c6cb1aba65c8b1ef6d2e2e8b84f`.
+- Two secondary `git archive` files are byte-identical: 945,416 bytes, SHA-256
+  `77c16c642a9207fcd048d2000bfe636ad2733fe3df8849ba16b258ef5d0ccd1b`.
+- The web `/archive/refs/tags/` ZIP is a third valid tagged representation and
+  is not the provider-identity target; its SHA-256 is
+  `c7e52f57eb2809a3c10aaac6ce979742f1b719b285042b7ecdf482325c798741`.
 
 ## Gate status
 
@@ -40,7 +47,7 @@ Work”](https://jeff-kline.github.io/posts/research-program/index.html), versio
 |---|---|---|
 | P1 — prior work and credit | PASS | Known mechanisms, bounded source-negative findings, and supply limits are separated in `audit/PRIOR_WORK.md` and aligned with the local claim surfaces. |
 | A1 — claim and artifact consistency | PASS | Local prose, proof/parameter checks, reproduction records, candidate metadata, and the live GitHub description agree materially. |
-| R1 — release and stewardship | FAIL | Candidate verification, correction policy, CFF, and the complete 80-file manifest pass locally. The immutable tag, public archive, DOI, result page, and provider byte-identity checks do not yet exist. |
+| R1 — release and stewardship | PASS | Reproduction, integrity, hygiene, stewardship, tag, archive, DOI, metadata, provider byte identity, and the public result listing all pass. |
 
 ## Principal claim and evidence boundary
 
@@ -74,11 +81,11 @@ unresolved, and the construction creates no new matrix dimensions. See
 |---|---|
 | Local edits and tests | Coordinating Codex agent, within this checkout |
 | Review-branch push | User; not authorized or assigned yet |
-| Default-branch update | User; not authorized or assigned yet |
-| Public tag | User; not authorized or assigned yet |
-| GitHub Release | User; not authorized or assigned yet |
-| Zenodo integration/portal | User only; agent will not open or authenticate to the portal |
-| Result-site update | User; not authorized or assigned yet |
+| Default-branch update | Candidate commit pushed with explicit user authorization; this admission commit requires separate authorization before push |
+| Public tag | Completed with explicit user authorization |
+| GitHub Release | Completed with explicit user authorization |
+| Zenodo integration/portal | User enabled integration; agent used public read-only APIs only |
+| Result-site update | Completed with explicit user authorization; live site commit `cba52dd560027ed343431befaa51bff84bc1de07` verified |
 
 Permission for one action will not imply permission for any later action. The
 coordinating agent must stop at the execution checkpoint and obtain explicit
@@ -89,15 +96,14 @@ authority before the first public mutation.
 | State | Condition | Status |
 |---|---|---|
 | DRAFT → CANDIDATE | P1 and A1 pass; pre-freeze R1 artifacts and checks pass; claims are frozen. | Passed August 2, 2026 |
-| CANDIDATE → TAGGED | One clean audited commit; author/committer/tagger inspected; immutable semantic tag created. | Not started |
-| TAGGED → ARCHIVED | Exact tagged provider artifact is public; DOI and record metadata verified. | Not started |
-| ARCHIVED → ADMITTED | Provider bytes match the pinned GitHub zipball; living metadata is reconciled; all gates pass. | Not started |
+| CANDIDATE → TAGGED | One clean audited commit; author/committer/tagger inspected; immutable semantic tag created. | Passed August 2, 2026 |
+| TAGGED → ARCHIVED | Exact tagged provider artifact is public; DOI and record metadata verified. | Passed August 2, 2026 |
+| ARCHIVED → ADMITTED | Provider bytes match the canonical GitHub API zipball; living metadata and the public result listing are reconciled; all gates pass. | Passed August 2, 2026 |
 
 ## Named residual risks
 
 - Novelty is bounded by the recorded corpus and its access limits.
 - Global priority remains unresolved beyond the bounded corpus recorded in the
   prior-work audit.
-- Tag, archive, DOI, result page, and post-publication metadata remain pending.
-- The release is not stable or citable until the tag and public archive have
-  been verified.
+- The immutable tag retains honest prepublication “release candidate” wording
+  and omits the DOI; the living branch supplies the active archive metadata.

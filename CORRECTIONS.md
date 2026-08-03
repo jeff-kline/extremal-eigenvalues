@@ -9,7 +9,14 @@ silently replacing the citable object.
 
 | Version | Tag | Commit | DOI | Date | Status |
 |---|---|---|---|---|---|
-| 0.1.0 | `v0.1.0` | Pending | Pending | Pending | Candidate; frozen locally, not yet tagged or archived |
+| 0.1.0 | `v0.1.0` | `77f01e07c08db048a96dbcb136456b008d01a504` | [10.5281/zenodo.21764114](https://doi.org/10.5281/zenodo.21764114) | 2026-08-02 | Released, archived, and admitted |
+
+## Admission
+
+Version 0.1.0 was admitted on August 2, 2026, after its prior-work,
+consistency, reproducibility, archive, and stewardship gates passed. The public
+result listing is on [Experimental Mathematics](https://jeff-kline.github.io/).
+Admission is a process verdict, not peer review or a correctness certificate.
 
 ## Corrections
 
@@ -41,7 +48,7 @@ encode, and minimization of the twist constant.
 
 ## Archive-route disclosure
 
-Version 0.1.0 is planned for Zenodo through GitHub integration. The candidate
-tree therefore contains no DOI. If the tag is archived before a DOI exists, its
-honest prepublication wording will remain unchanged; living metadata will add
-the DOI only after the public archive has been verified.
+Version 0.1.0 was archived through the Zenodo GitHub integration. The immutable
+tag predates DOI creation and therefore honestly says “release candidate” and
+contains no DOI. The living metadata identifies the active version DOI; the tag
+has not been rewritten.

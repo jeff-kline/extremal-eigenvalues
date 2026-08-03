@@ -3,11 +3,13 @@ message: "Please cite version 0.1.0. For corrections and later versions, see the
 title: "Extremal eigenvalues and singular values of sparse matrices related to the prime number theorem"
 type: software
 version: 0.1.0
+date-released: 2026-08-02
+doi: 10.5281/zenodo.21764114
 authors:
   - family-names: Kline
     given-names: Jeffery
 repository-code: "https://github.com/jeff-kline/extremal-eigenvalues"
-url: "https://github.com/jeff-kline/extremal-eigenvalues"
+url: "https://doi.org/10.5281/zenodo.21764114"
 license: GPL-3.0-only
 abstract: >-
   Proofs and reproducible computations settling two conjectures about sparse

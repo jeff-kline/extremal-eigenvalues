@@ -1,9 +1,12 @@
 # Extremal eigenvalues and singular values of sparse matrices related to the prime number theorem
 
-**Status: Version 0.1.0 release candidate (CANDIDATE).** This repository is being prepared under
-the project's [public research
-standard](https://jeff-kline.github.io/posts/research-program/index.html). It
-does not yet have a stable release or permanent archive.
+**Status: Version 0.1.0, admitted August 2, 2026.** The immutable release is
+tagged [`v0.1.0`](https://github.com/jeff-kline/extremal-eigenvalues/releases/tag/v0.1.0)
+and permanently archived at
+[doi:10.5281/zenodo.21764114](https://doi.org/10.5281/zenodo.21764114).
+The release passed the project's [public research
+standard](https://jeff-kline.github.io/posts/research-program/index.html) and
+is listed on [Experimental Mathematics](https://jeff-kline.github.io/).
 
 This repository studies two sparse matrices introduced by Kline in 2020. Their
 entries come from divisibility and the harmonic weight `1/k`; changing the
@@ -216,7 +219,7 @@ The bibliography is inline, so no BibTeX step is needed.
 - [AUDIT.md](AUDIT.md) — the consolidated verification summary.
 - [ADMISSION.md](ADMISSION.md), [VERIFICATION.md](VERIFICATION.md), and
   [CORRECTIONS.md](CORRECTIONS.md) — release gate, reproduction, and stewardship
-  records. They remain drafts until a version is frozen and archived.
+  records.
 
 ## AI assistance and responsibility
 
@@ -228,19 +231,23 @@ and will record material corrections or withdrawals in the public history.
 
 ## Citation
 
-No stable release exists yet. Until one is archived, cite the living repository
-and manuscript:
+For reproducible citation, cite the archived version:
 
 ```bibtex
-@misc{kline2026extremal,
-  author       = {Kline, Jeffery},
-  title        = {Extremal eigenvalues and singular values of sparse matrices
-                  related to the prime number theorem},
-  year         = {2026},
-  note         = {Unpublished manuscript},
-  howpublished = {\url{https://github.com/jeff-kline/extremal-eigenvalues}}
+@software{kline2026extremal,
+  author  = {Kline, Jeffery},
+  title   = {Extremal eigenvalues and singular values of sparse matrices
+             related to the prime number theorem},
+  version = {0.1.0},
+  year    = {2026},
+  doi     = {10.5281/zenodo.21764114},
+  url     = {https://doi.org/10.5281/zenodo.21764114}
 }
 ```
+
+The concept DOI [10.5281/zenodo.21764113](https://doi.org/10.5281/zenodo.21764113)
+resolves to the latest archived version. Use the version DOI above when exact
+reproducibility matters.
 
 The source conjectures appear in:
 

@@ -547,3 +547,31 @@ E9--E11 add delta-only adversarial/release audits
 without changing the earlier
 per-report counts. Reproducibility of the numerical layer: **11/11 probes PASS** (see
 [reproduction.md](reports/reproduction.md)).
+
+## E13 — v0.1.0 release and archive verification (2026-08-02)
+
+| ID | Check | Outcome | Evidence |
+|---|---|---|---|
+| E13-R1 | Audited immutable tag | PASS | Annotated `v0.1.0` targets `77f01e07c08db048a96dbcb136456b008d01a504`; commit and tagger use the GitHub noreply identity. |
+| E13-R2 | GitHub Release | PASS | Public, non-draft, non-prerelease release `v0.1.0`, published 2026-08-02 21:42:17 UTC. |
+| E13-R3 | Zenodo metadata | PASS | Record `21764114`; title and creator match; version `v0.1.0`; date 2026-08-02; GPL-3.0 software; repository tag URL present. |
+| E13-R4 | DOI resolution | PASS | Version DOI `10.5281/zenodo.21764114` and concept DOI `10.5281/zenodo.21764113` resolve publicly. |
+| E13-R5 | Provider byte identity | PASS | Two GitHub API `zipball/v0.1.0` downloads and the Zenodo file are byte-identical: 947,730 bytes, SHA-256 `fb74afee03c81b5263fae3c89d3e2aa5293a0c6cb1aba65c8b1ef6d2e2e8b84f`; Zenodo MD5 `4c48373d4ba1dc82442d1c0976b3f508`. |
+| E13-R6 | Internal manifest | PASS | All 80 archived release files pass `MANIFEST.sha256`. |
+| E13-R7 | Secondary archives | PASS | Two `git archive` ZIPs match at 945,416 bytes, SHA-256 `77c16c642a9207fcd048d2000bfe636ad2733fe3df8849ba16b258ef5d0ccd1b`. The web tag ZIP is a distinct valid representation, SHA-256 `c7e52f57eb2809a3c10aaac6ce979742f1b719b285042b7ecdf482325c798741`. |
+| E13-R8 | Archived-state mechanical audit | PASS | `10 pass, 1 warning, 0 fail`; warning is the intentional paper path rather than `paper/main.tex`. |
+
+State after E13: **ARCHIVED**, not yet **ADMITTED**. Living DOI metadata and the
+public result listing remained to be published. Admission would not imply peer
+review, a correctness certificate, or proof of global novelty.
+
+## E14 — admission and public listing (2026-08-02)
+
+| ID | Check | Outcome | Evidence |
+|---|---|---|---|
+| E14-R1 | Public result listing | PASS | Site commit `cba52dd560027ed343431befaa51bff84bc1de07` was pushed with explicit authorization and verified live. The entry links the canonical repository and version DOI. |
+| E14-R2 | Living release metadata | PASS | README, CFF, paper, verification, corrections, and admission record identify version 0.1.0, the active version DOI, and the August 2 release date. |
+| E14-R3 | Admission boundary | PASS | The immutable tag remains unchanged; living metadata discloses its prepublication wording. Admission remains explicitly distinct from peer review, a correctness certificate, and proof of global novelty. |
+| E14-R4 | Admitted-state mechanical audit | PASS | `10 pass, 1 warning, 0 fail`; warning is the intentional paper source path rather than `paper/main.tex`. |
+
+State after E14: **ADMITTED**. P1, A1, and R1 pass.
